@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="IcebearHound 的个人主页，重点介绍 WaveformReviewer 波形工作台，也可浏览其他公开项目。">
+  <meta name="description" content="IcebearHound 的个人主页：体验 WaveformReviewer 网页版，浏览公开项目、课程作业、游戏与音乐。">
   <meta name="theme-color" content="#edf5f8">
   <title>IcebearHound · 个人主页</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
@@ -11,8 +11,16 @@
 </head>
 <body>
   <header class="masthead frame">
-    <img src="./assets/mark.svg" alt="" width="30" height="30">
-    <span>个人主页</span>
+    <a class="masthead-brand" href="./">
+      <img src="./assets/mark.svg" alt="" width="30" height="30">
+      <span>个人主页</span>
+    </a>
+    <nav class="masthead-nav" aria-label="页面导航">
+      <a href="#projects">项目</a>
+      <a href="#coursework">作业</a>
+      <a href="#games">游戏</a>
+      <a href="#music">音乐</a>
+    </nav>
   </header>
 
   <main class="frame">
@@ -34,17 +42,21 @@
 
     <section class="spotlight" id="waveformreviewer" aria-labelledby="waveform-title">
       <div class="spotlight-copy">
-        <p class="eyebrow">重点项目 · Windows</p>
+        <p class="eyebrow">重点项目 · Web 版</p>
         <h2 id="waveform-title">WaveformReviewer</h2>
-        <p class="spotlight-intro">用于研究的心电（ECG）与心内电图（EGM）波形工作台。质检和预测对照分开，切换时保留当前记录和采样位置。</p>
+        <p class="spotlight-intro">浏览器里的心电（ECG）与心内电图（EGM）波形工作台，用于研究波形质检与预测对照。</p>
+        <div class="spotlight-actions">
+          <a class="button" href="https://icebearhound.github.io/WaveformReviewer/">打开 Web 版</a>
+          <span>公开合成示例，无需登录</span>
+        </div>
         <dl class="feature-list">
           <div>
             <dt>原始波形质检</dt>
-            <dd>逐条或批量标记质量，记录分类与备注，回看判定变更。</dd>
+            <dd>查看合成记录，标记质量与备注。演示中的判定仅保存在当前浏览器。</dd>
           </div>
           <div>
             <dt>预测结果对照</dt>
-            <dd>叠加真实与预测 EGM，按采样点定位误差，并同步查看原始 ECG。</dd>
+            <dd>叠加参考与预测 EGM，按采样点定位误差，也可在图册查看全段波形。</dd>
           </div>
           <div>
             <dt>区间测量与导出</dt>
@@ -62,8 +74,8 @@
       </figure>
     </section>
 
-    <section class="projects" id="projects" aria-labelledby="projects-title">
-      <div class="projects-head">
+    <section class="collection" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
         <h2 id="projects-title">公开项目</h2>
         <a href="https://github.com/IcebearHound?tab=repositories">GitHub 全部仓库</a>
       </div>
@@ -84,6 +96,62 @@
           <span class="language">TypeScript</span>
         </li>
       </ul>
+    </section>
+
+    <section class="collection" id="coursework" aria-labelledby="coursework-title">
+      <div class="section-head">
+        <h2 id="coursework-title">作业</h2>
+      </div>
+      <ul class="project-list">
+        <li>
+          <h3 lang="en">Five-In-a-row</h3>
+          <p>五子棋课程练习。</p>
+          <span class="list-label">仓库未公开</span>
+        </li>
+        <li>
+          <h3 lang="en"><a href="https://github.com/IcebearHound/DesktopAssistant">DesktopAssistant</a></h3>
+          <p>2025 年春季 C++ 课程项目，包含课程提醒、记账等桌面工具。</p>
+          <span class="list-label">C++</span>
+        </li>
+        <li>
+          <h3><a href="https://github.com/IcebearHound/tabletop-studio">桌面成形 · Tabletop Studio</a></h3>
+          <p>从多视角照片重建 3D 桌面，可旋转查看、切换灰模，并与实拍对照。</p>
+          <span class="list-label">图形学大作业</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="collection collection-compact" id="games" aria-labelledby="games-title">
+      <div class="section-head">
+        <h2 id="games-title">游戏</h2>
+      </div>
+      <p class="empty-note">暂无发布的游戏。</p>
+    </section>
+
+    <section class="collection" id="music" aria-labelledby="music-title">
+      <div class="section-head">
+        <h2 id="music-title">音乐</h2>
+        <a href="https://music.163.com/#/artist?id=52881596">网易云音乐人主页</a>
+      </div>
+      <div class="music-layout">
+        <div class="music-artist">
+          <h3>白熊苍狗<span lang="en">Icebear&amp;Hound</span></h3>
+        </div>
+        <div class="music-works">
+          <h3 id="music-works-title">热门单曲</h3>
+          <ul class="track-list" aria-labelledby="music-works-title">
+            <li><a lang="en" href="https://music.163.com/song?id=3324356653">Crashing Hearts</a><time datetime="PT4M45S">04:45</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=2754207899">Let Me Break</a><time datetime="PT3M44S">03:44</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=2754756279">Where The Asphalt Ends</a><time datetime="PT5M4S">05:04</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=3313253056">Echoes in the Glow</a><time datetime="PT3M47S">03:47</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=3328594707">Stay The Same</a><time datetime="PT3M57S">03:57</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=2754748800">Let Me Break If</a><time datetime="PT4M3S">04:03</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=2759559606">Solace</a><time datetime="PT4M20S">04:20</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=1957244580">Centaurus</a><time datetime="PT4M18S">04:18</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=3322748102">Empty Skies</a><time datetime="PT3M24S">03:24</time></li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
 
