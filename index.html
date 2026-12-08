@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="IcebearHound 的个人主页，浏览 GitHub 上的公开项目和源代码。">
+  <meta name="description" content="IcebearHound 的个人主页，重点介绍 WaveformReviewer 波形工作台，也可浏览其他公开项目。">
   <meta name="theme-color" content="#edf5f8">
   <title>IcebearHound · 个人主页</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
@@ -20,12 +20,45 @@
       <div class="intro">
         <p class="eyebrow" lang="en">Hello, I’m</p>
         <h1 id="name">IcebearHound</h1>
-        <p class="lede">这里收录了我做过的一些小工具：从文件传输、Codex 用量查看，到日程安排。</p>
-        <a class="button" href="#projects">查看项目</a>
+        <p class="lede">我做的软件工具，从研究波形质检到文件传输、Codex 用量查看和日程安排。</p>
+        <div class="hero-actions">
+          <a class="button" href="#waveformreviewer">了解 WaveformReviewer</a>
+          <a href="#projects">查看公开项目</a>
+        </div>
       </div>
       <figure class="field">
         <img src="./assets/icefield.svg" alt="" width="600" height="600">
         <figcaption>冰原等高线<span lang="en">ICEFIELD</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="spotlight" id="waveformreviewer" aria-labelledby="waveform-title">
+      <div class="spotlight-copy">
+        <p class="eyebrow">重点项目 · Windows</p>
+        <h2 id="waveform-title">WaveformReviewer</h2>
+        <p class="spotlight-intro">用于研究的心电（ECG）与心内电图（EGM）波形工作台。质检和预测对照分开，切换时保留当前记录和采样位置。</p>
+        <dl class="feature-list">
+          <div>
+            <dt>原始波形质检</dt>
+            <dd>逐条或批量标记质量，记录分类与备注，回看判定变更。</dd>
+          </div>
+          <div>
+            <dt>预测结果对照</dt>
+            <dd>叠加真实与预测 EGM，按采样点定位误差，并同步查看原始 ECG。</dd>
+          </div>
+          <div>
+            <dt>区间测量与导出</dt>
+            <dd>用 A–B 测量区间并导出 CSV；当前波形视图可保存为 PNG 或 PDF。</dd>
+          </div>
+        </dl>
+      </div>
+      <figure class="signal-preview">
+        <div class="signal-legend" aria-hidden="true">
+          <span>参考波形</span>
+          <span>预测波形</span>
+        </div>
+        <img src="./assets/waveform-comparison.svg" alt="参考波形与预测波形叠加显示，A 和 B 标出测量区间。" width="520" height="240">
+        <figcaption>对照与测量示意 · 非真实记录</figcaption>
       </figure>
     </section>
 

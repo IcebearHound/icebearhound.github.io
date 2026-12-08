@@ -91,6 +91,22 @@ a:focus-visible {
   outline-offset: 5px;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+}
+
+.hero-actions a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-underline-offset: .22em;
+}
+
+.hero-actions a:not(.button):hover { color: var(--accent); }
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -116,7 +132,7 @@ a:focus-visible {
   background: #0b263c;
 }
 
-figcaption {
+.field figcaption {
   display: flex;
   justify-content: space-between;
   gap: .5rem;
@@ -125,10 +141,92 @@ figcaption {
   font-size: .875rem;
 }
 
-figcaption span {
+.field figcaption span {
   font-family: ui-monospace, "Cascadia Mono", monospace;
   letter-spacing: .12em;
 }
+
+.spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  padding-block: clamp(2.5rem, 6vw, 5.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.spotlight h2 {
+  margin: 0;
+  font-size: clamp(1.625rem, 4.2vw, 4rem);
+  font-weight: 760;
+  letter-spacing: -.065em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.spotlight-intro {
+  max-width: 33em;
+  margin: 1rem 0 1.5rem;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.45vw, 1.1875rem);
+  line-height: 1.75;
+}
+
+.feature-list { margin: 0; }
+
+.feature-list div {
+  padding: .75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.feature-list dt { font-weight: 700; }
+
+.feature-list dd {
+  margin: .25rem 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.signal-preview {
+  margin: 0;
+  padding: clamp(1rem, 2.25vw, 1.75rem);
+  border-radius: .375rem;
+  background: var(--ink);
+  color: #d5e8f1;
+}
+
+.signal-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: .75rem 0;
+}
+
+.signal-preview figcaption,
+.signal-legend {
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+.signal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.25rem;
+}
+
+.signal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.signal-legend span::before {
+  content: "";
+  width: 1.5rem;
+  border-top: 2px solid #89e1ff;
+}
+
+.signal-legend span + span::before { border-top: 2px dashed #fbc88d; }
 
 .projects {
   border-top: 1px solid var(--line);
@@ -200,7 +298,8 @@ figcaption span {
 }
 
 @media (max-width: 48rem) {
-  .hero {
+  .hero,
+  .spotlight {
     grid-template-columns: 1fr;
     align-content: center;
     gap: 2.125rem;
@@ -208,6 +307,7 @@ figcaption span {
 
   .intro { padding-top: .25rem; }
   h1 { font-size: clamp(2rem, 10.7vw, 5rem); }
+  .spotlight h2 { font-size: clamp(1.625rem, 7.7vw, 3.5rem); }
   .field { width: min(100%, 34rem); }
 }
 
