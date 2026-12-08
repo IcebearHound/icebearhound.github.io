@@ -366,18 +366,38 @@ a:focus-visible {
 }
 
 .track-list li {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
+  column-gap: 1rem;
   padding-block: .65rem;
   border-top: 1px solid var(--line);
 }
+
+.track-list a { justify-self: start; }
 
 .track-list time {
   color: var(--muted);
   font-family: ui-monospace, "Cascadia Mono", monospace;
   font-size: .875rem;
+}
+
+.track-list iframe {
+  grid-column: 1 / -1;
+  display: block;
+  max-width: 100%;
+  border: 0;
+}
+
+@media (min-width: 68rem) {
+  .track-list li {
+    grid-template-columns: minmax(0, 1fr) 330px auto;
+    align-items: center;
+    padding-block: .25rem;
+  }
+
+  .track-list time { grid-column: 3; }
+  .track-list iframe { grid-area: 1 / 2; }
 }
 
 .empty-note {
