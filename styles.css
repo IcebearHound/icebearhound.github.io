@@ -110,7 +110,8 @@ h1 {
 
 a { color: inherit; }
 
-a:focus-visible {
+a:focus-visible,
+.track-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 5px;
 }
@@ -368,11 +369,13 @@ a:focus-visible {
 .track-list li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: 1rem;
-  padding-block: .65rem;
+  align-items: center;
+  column-gap: .75rem;
+  padding-block: .35rem;
   border-top: 1px solid var(--line);
 }
+
+.track-list .track-interactive { grid-template-columns: minmax(0, 1fr) auto auto; }
 
 .track-list a { justify-self: start; }
 
@@ -382,22 +385,42 @@ a:focus-visible {
   font-size: .875rem;
 }
 
-.track-list iframe {
-  grid-column: 1 / -1;
+.track-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding-inline: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: .875rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.track-toggle::after {
+  content: "";
+  width: .4rem;
+  height: .4rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+
+.track-toggle:hover,
+.track-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+
+.track-toggle[aria-expanded="true"]::after { transform: translateY(.1rem) rotate(225deg); }
+
+.track-player { grid-column: 1 / -1; }
+
+.track-player iframe {
   display: block;
   max-width: 100%;
   border: 0;
-}
-
-@media (min-width: 68rem) {
-  .track-list li {
-    grid-template-columns: minmax(0, 1fr) 330px auto;
-    align-items: center;
-    padding-block: .25rem;
-  }
-
-  .track-list time { grid-column: 3; }
-  .track-list iframe { grid-area: 1 / 2; }
 }
 
 .empty-note {

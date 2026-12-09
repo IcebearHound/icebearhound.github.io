@@ -1,11 +1,12 @@
 # IcebearHound 个人主页
 
-用浏览器打开 `index.html` 即可预览。站点使用 HTML、CSS 和本地 SVG，不需要安装依赖或执行构建。
+用浏览器打开 `index.html` 即可预览。站点使用 HTML、CSS、原生 JavaScript 和本地 SVG，不需要安装依赖或执行构建。
 
 ## 更新主页
 
 - 页面文案和公开链接在 `index.html`。
 - 布局和颜色在 `styles.css`，插图和图标在 `assets/`。
+- 在 `index.html` 的「热门单曲」更新网易云歌曲链接；`music.js` 会从链接读取歌曲 ID。点击「播放器」才加载，切歌或收起时卸载。
 
 ## 首次发布到 GitHub Pages
 
