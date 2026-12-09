@@ -47,11 +47,14 @@
         </div>
       </div>
       <figure class="field">
-        <img src="./assets/icefield.svg" alt="" width="600" height="600">
+        <div class="ice-map depth-scene" aria-hidden="true">
+          <img class="ice-terrain depth-layer" src="./assets/icefield.svg" alt="" width="600" height="600">
+          <img class="ice-markings depth-layer" src="./assets/icefield-markings.svg" alt="" width="600" height="600">
+        </div>
         <figcaption><span data-en="Icefield contours">冰原等高线</span><span class="field-code" lang="en">ICEFIELD</span></figcaption>
       </figure>
     </section>
-    <section class="spotlight" id="waveformreviewer" aria-labelledby="waveform-title">
+    <section class="spotlight depth-scene" id="waveformreviewer" aria-labelledby="waveform-title">
       <div class="spotlight-copy">
         <p class="eyebrow" data-en="Featured project · Research tool · Web">重点项目 · 科研工具 · Web 版</p>
         <h2 id="waveform-title" lang="en">WaveformReviewer</h2>
@@ -64,7 +67,8 @@
         </dl>
         <p class="public-note" data-en="The demo illustrates a research workflow; it does not establish clinical diagnostic capability or model performance.">演示仅用于研究工作流展示，不代表临床诊断能力或模型性能结论。</p>
       </div>
-      <figure class="signal-preview">
+      <figure class="signal-preview depth-layer">
+        <div class="signal-light depth-layer" aria-hidden="true"></div>
         <div class="signal-legend" aria-hidden="true"><span data-en="Reference">参考波形</span><span data-en="Prediction">预测波形</span></div>
         <img src="./assets/waveform-comparison.svg" alt="参考波形与预测波形叠加，A 和 B 标出测量区间。" data-en-alt="Overlaid reference and prediction signals with an A–B measurement interval." width="520" height="240">
         <figcaption data-en="Comparison and measurement illustration · Not a real record">对照与测量示意 · 非真实记录</figcaption>
@@ -134,7 +138,13 @@
     <section class="collection" id="music" aria-labelledby="music-title">
       <div class="section-head"><h2 id="music-title" data-en="Music · Creative work">音乐 · 课外创作</h2><a href="https://music.163.com/#/artist?id=52881596" target="_blank" rel="noopener noreferrer" data-en="NetEase Cloud Music artist page">网易云音乐人主页</a></div>
       <div class="music-layout">
-        <div class="music-artist"><h3><span lang="zh-CN">白熊苍狗</span><span class="artist-alias" lang="en">Icebear&amp;Hound</span></h3></div>
+        <div class="music-artist">
+          <h3><span lang="zh-CN">白熊苍狗</span><span class="artist-alias" lang="en">Icebear&amp;Hound</span></h3>
+          <div class="record-art depth-scene" aria-hidden="true">
+            <div class="record-sleeve depth-layer"></div>
+            <div class="record-disc depth-layer"></div>
+          </div>
+        </div>
         <div class="music-works">
           <h3 id="music-works-title" data-en="Popular tracks">热门单曲</h3>
           <ul class="track-list" aria-labelledby="music-works-title">

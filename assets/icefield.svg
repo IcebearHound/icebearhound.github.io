@@ -31,16 +31,4 @@
     <use href="#island" transform="translate(323 271) rotate(4) scale(.27)" opacity=".84"/>
     <use href="#island" transform="translate(325 268) rotate(6) scale(.17)" opacity=".92"/>
   </g>
-  <g stroke="#d3f5ff" stroke-opacity=".46">
-    <path d="M326 42v452M84 265h460" stroke-dasharray="2 7"/>
-    <path d="M25 51V25h26m498 0h26v26m0 498v26h-26m-498 0H25v-26"/>
-    <circle cx="326" cy="265" r="29"/>
-    <circle cx="138" cy="157" r="3"/>
-    <circle cx="474" cy="394" r="3"/>
-  </g>
-  <path d="m326 248 4.4 12.6L343 265l-12.6 4.4-4.4 12.6-4.4-12.6L309 265l12.6-4.4Z" fill="#edfaff"/>
-  <g transform="translate(522 74)" fill="#d3f5ff" font-family="monospace" font-size="12" text-anchor="middle">
-    <text y="-15">N</text>
-    <path d="M0-8 6 10 0 6-6 10Z"/>
-  </g>
 </svg>

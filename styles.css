@@ -38,7 +38,23 @@ a:focus-visible, .track-toggle:focus-visible, .language-switch button:focus-visi
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .65rem 1.2rem; border-radius: .25rem; background: var(--ink); color: #fff; font-weight: 650; text-decoration: none; }
 .button:hover { background: var(--accent); }
 .field { margin: 0; }
-.field img { display: block; width: 100%; height: auto; border-radius: .375rem; background: #0b263c; }
+.ice-map, .record-art {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: .375rem;
+}
+.ice-map { aspect-ratio: 1; background: #0b263c; }
+.ice-map::after {
+  content: "";
+  position: absolute;
+  inset: 4.25%;
+  border: 1px solid rgb(211 245 255 / 18%);
+  pointer-events: none;
+}
+.ice-map img { position: absolute; inset: 0; display: block; width: 100%; height: auto; }
+.ice-terrain { --depth-start: 7%; --depth-end: -10%; }
+.ice-markings { --depth-start: -6%; --depth-end: 8%; }
 .field figcaption { display: flex; justify-content: space-between; gap: .5rem; margin-top: .75rem; color: var(--muted); font-size: .875rem; }
 .field figcaption .field-code { font-family: ui-monospace, "Cascadia Mono", monospace; letter-spacing: .12em; }
 .spotlight { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: clamp(1.75rem, 5vw, 4.5rem); padding-block: clamp(2.5rem, 6vw, 5.25rem); border-top: 1px solid var(--line); }
@@ -50,7 +66,27 @@ a:focus-visible, .track-toggle:focus-visible, .language-switch button:focus-visi
 .feature-list div { padding: .75rem 0; border-top: 1px solid var(--line); }
 .feature-list dt { font-weight: 700; }
 .feature-list dd { margin: .25rem 0 0; color: var(--muted); line-height: 1.6; }
-.signal-preview { margin: 0; padding: clamp(1rem, 2.25vw, 1.75rem); border-radius: .375rem; background: var(--ink); color: #d5e8f1; }
+.signal-preview {
+  --depth-start: clamp(.8rem, 2.4vw, 1.75rem);
+  --depth-end: calc(-1 * var(--depth-start));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
+  margin: 0;
+  padding: clamp(1rem, 2.25vw, 1.75rem);
+  border-radius: .375rem;
+  background: var(--ink);
+  color: #d5e8f1;
+}
+.signal-light {
+  --depth-start: -13%;
+  --depth-end: 15%;
+  position: absolute;
+  z-index: -1;
+  inset: -32% -16%;
+  background: radial-gradient(ellipse at 80% 40%, rgb(60 142 169 / 46%), transparent 64%);
+}
 .signal-preview img { display: block; width: 100%; height: auto; margin: .75rem 0; }
 .signal-preview figcaption, .signal-legend { font-size: .875rem; line-height: 1.6; }
 .signal-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
@@ -74,6 +110,44 @@ a:focus-visible, .track-toggle:focus-visible, .language-switch button:focus-visi
 .music-artist h3, .music-works h3 { margin: 0; }
 .music-artist h3 { font-size: clamp(1.625rem, 3.75vw, 3.25rem); line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
 .music-artist h3 .artist-alias { display: block; margin-top: .625rem; color: var(--muted); font-size: .65em; }
+.record-art {
+  width: min(100%, 20rem);
+  aspect-ratio: 1.52;
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  background: #dcebf2;
+}
+.record-sleeve {
+  --depth-start: -8%;
+  --depth-end: 13%;
+  position: absolute;
+  inset: -22% 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 19px, rgb(18 89 120 / 12%) 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, rgb(18 89 120 / 12%) 19px 20px);
+}
+.record-disc {
+  --depth-start: 13%;
+  --depth-end: -16%;
+  position: absolute;
+  inset: 11% auto auto 16%;
+  width: 68%;
+  aspect-ratio: 1;
+  border: 1px solid #0a1d33;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, transparent 0 3px, rgb(174 234 255 / 17%) 4px, transparent 5px),
+    conic-gradient(from 36deg, #102c40, #2d5369, #102c40 44%, #416e81, #102c40 92%);
+  box-shadow: 0 .65rem 1.5rem rgb(16 44 64 / 26%);
+}
+.record-disc::after {
+  content: "";
+  position: absolute;
+  inset: 35%;
+  border: 1px solid #c2edf8;
+  border-radius: 50%;
+  background: radial-gradient(circle, #102c40 0 9%, #aeeaff 10% 14%, #5396b4 15% 51%, #a8dbeb 52% 55%, #246382 56%);
+}
 .music-works h3 { margin-bottom: .75rem; font-size: 1.0625rem; }
 .track-list { margin: 0; padding: 0; border-bottom: 1px solid var(--line); list-style: none; }
 .track-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .75rem; padding-block: .35rem; border-top: 1px solid var(--line); }
@@ -136,4 +210,18 @@ section[id] { scroll-margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .button, .language-switch button { transition: background-color .15s ease, color .15s ease; }
+
+  /* Each stationary scene drives its depth layers as it crosses the viewport. */
+  @supports (view-timeline-name: --scene) and (animation-timeline: --scene) {
+    .depth-scene { view-timeline-name: --scene; }
+    .depth-layer {
+      animation: depth-drift 1ms linear both;
+      animation-timeline: --scene;
+    }
+    .ice-terrain { scale: 1.23; }
+  }
+}
+@keyframes depth-drift {
+  from { translate: 0 var(--depth-start); }
+  to { translate: 0 var(--depth-end); }
 }
