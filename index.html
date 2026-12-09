@@ -3,189 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="IcebearHound 的个人主页：体验 WaveformReviewer 网页版，浏览公开项目、课程作业、游戏与音乐。">
+  <meta name="description" content="IcebearHound 技术作品集：科研波形可视化、跨设备网络通信、开发者工具与三维重建。">
   <meta name="theme-color" content="#edf5f8">
-  <title>IcebearHound · 个人主页</title>
+  <title>IcebearHound · 技术作品集</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script src="./music.js" defer></script>
 </head>
 <body>
+  <a href="#main" class="skip-link button" data-en="Skip to main content">跳至主要内容</a>
   <header class="masthead frame">
-    <a class="masthead-brand" href="./">
-      <img src="./assets/mark.svg" alt="" width="30" height="30">
-      <span>个人主页</span>
-    </a>
-    <nav class="masthead-nav" aria-label="页面导航">
-      <a href="#projects">项目</a>
-      <a href="#coursework">作业</a>
-      <a href="#games">游戏</a>
-      <a href="#music">音乐</a>
-    </nav>
+    <a class="masthead-brand" href="./"><img src="./assets/mark.svg" alt="" width="30" height="30"><span data-en="Portfolio">技术作品集</span></a>
+    <div class="header-tools">
+      <nav class="masthead-nav" aria-label="页面导航" data-en-aria-label="Main navigation">
+        <a href="#waveformreviewer" data-en="Research tools">科研工具</a>
+        <a href="#projects" data-en="Projects">项目</a>
+        <a href="#coursework" data-en="Coursework">课程实践</a>
+        <a href="#games" data-en="Games">游戏</a>
+        <a href="#music" data-en="Music">音乐</a>
+      </nav>
+      <div class="language-switch" role="group" aria-label="语言选择 / Language" hidden>
+        <button type="button" data-language="zh-CN" lang="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </header>
-
-  <main class="frame">
+  <main class="frame" id="main">
     <section class="hero" aria-labelledby="name">
       <div class="intro">
         <p class="eyebrow" lang="en">Hello, I’m</p>
-        <h1 id="name">IcebearHound</h1>
-        <p class="lede">我做的软件工具，从研究波形质检到文件传输、Codex 用量查看和日程安排。</p>
+        <h1 id="name" lang="en">IcebearHound</h1>
+        <p class="profile-line" data-en="Computer science · Research tools &amp; software engineering">计算机科学 · 科研工具与软件工程</p>
+        <p class="lede" data-en="I build software for research and practical workflows. My projects span ECG/EGM waveform review, cross-device networking, developer tools, scheduling and 3D reconstruction, with an emphasis on interpretable data, reliable systems and interactive tools.">围绕科研与实际使用场景开发软件。从 ECG/EGM 波形审查，到跨设备通信、开发者工具、日程管理与三维重建，关注数据如何被理解、系统如何可靠运行，以及技术如何转化为可交互的作品。</p>
+        <ul class="focus-list" aria-label="技术方向" data-en-aria-label="Technical interests">
+          <li data-en="Physiological signal visualization">生理信号可视化</li>
+          <li data-en="P2P networking">P2P 网络通信</li>
+          <li data-en="Interactive software">交互式软件</li>
+        </ul>
         <div class="hero-actions">
-          <a class="button" href="#waveformreviewer">了解 WaveformReviewer</a>
-          <a href="#projects">查看公开项目</a>
+          <a href="#waveformreviewer" class="button" data-en="Explore featured project">了解重点项目</a>
+          <a href="#projects" data-en="Browse public projects">查看公开项目</a>
+          <a href="https://github.com/IcebearHound" target="_blank" rel="noopener noreferrer" data-en="GitHub">GitHub</a>
         </div>
       </div>
       <figure class="field">
         <img src="./assets/icefield.svg" alt="" width="600" height="600">
-        <figcaption>冰原等高线<span lang="en">ICEFIELD</span></figcaption>
+        <figcaption><span data-en="Icefield contours">冰原等高线</span><span class="field-code" lang="en">ICEFIELD</span></figcaption>
       </figure>
     </section>
-
     <section class="spotlight" id="waveformreviewer" aria-labelledby="waveform-title">
       <div class="spotlight-copy">
-        <p class="eyebrow">重点项目 · Web 版</p>
-        <h2 id="waveform-title">WaveformReviewer</h2>
-        <p class="spotlight-intro">浏览器里的心电（ECG）与心内电图（EGM）波形工作台，用于研究波形质检与预测对照。</p>
-        <div class="spotlight-actions">
-          <a class="button" href="https://icebearhound.github.io/WaveformReviewer/" target="_blank" rel="noopener">打开 Web 版</a>
-          <span>公开合成示例，无需登录</span>
-        </div>
+        <p class="eyebrow" data-en="Featured project · Research tool · Web">重点项目 · 科研工具 · Web 版</p>
+        <h2 id="waveform-title" lang="en">WaveformReviewer</h2>
+        <p class="spotlight-intro" data-en="A browser-based workspace for ECG and intracardiac electrogram (EGM) research, bringing data quality review, reference/prediction comparison, error inspection and interval measurement into one interface.">用于 ECG 与 EGM 信号研究的浏览器波形工作台，把数据质量审查、预测结果对照、误差定位与区间测量集中到同一个交互界面。</p>
+        <div class="spotlight-actions"><a href="https://icebearhound.github.io/WaveformReviewer/" class="button" target="_blank" rel="noopener noreferrer" data-en="Open interactive demo">打开交互演示</a><span data-en="Public synthetic examples · No sign-in">公开合成示例，无需登录</span></div>
         <dl class="feature-list">
-          <div>
-            <dt>原始波形质检</dt>
-            <dd>查看合成记录，标记质量与备注。演示中的判定仅保存在当前浏览器。</dd>
-          </div>
-          <div>
-            <dt>预测结果对照</dt>
-            <dd>叠加参考与预测 EGM，按采样点定位误差，也可在图册查看全段波形。</dd>
-          </div>
-          <div>
-            <dt>区间测量与导出</dt>
-            <dd>用 A–B 测量区间并导出 CSV；当前波形视图可保存为 PNG 或 PDF。</dd>
-          </div>
+          <div><dt data-en="Data quality review">数据质量审查</dt><dd data-en="Inspect synthetic records and annotate quality and notes; demo judgments are saved only in the current browser.">查看合成记录并添加质量判定与备注；演示判定仅保存在当前浏览器。</dd></div>
+          <div><dt data-en="Prediction and reference comparison">预测与参考信号对照</dt><dd data-en="Overlay reference and predicted EGM, inspect discrepancies at sample level, and review full waveform segments in the gallery.">叠加参考和预测 EGM，在采样点尺度定位误差，并通过图册查看全段波形。</dd></div>
+          <div><dt data-en="Interval measurement and export">区间测量与可复用输出</dt><dd data-en="Measure intervals with A–B markers, export CSV data, and save waveform views as PNG or PDF.">使用 A–B 标记测量区间并导出 CSV；波形视图支持 PNG 或 PDF 输出。</dd></div>
         </dl>
+        <p class="public-note" data-en="The demo illustrates a research workflow; it does not establish clinical diagnostic capability or model performance.">演示仅用于研究工作流展示，不代表临床诊断能力或模型性能结论。</p>
       </div>
       <figure class="signal-preview">
-        <div class="signal-legend" aria-hidden="true">
-          <span>参考波形</span>
-          <span>预测波形</span>
-        </div>
-        <img src="./assets/waveform-comparison.svg" alt="参考波形与预测波形叠加显示，A 和 B 标出测量区间。" width="520" height="240">
-        <figcaption>对照与测量示意 · 非真实记录</figcaption>
+        <div class="signal-legend" aria-hidden="true"><span data-en="Reference">参考波形</span><span data-en="Prediction">预测波形</span></div>
+        <img src="./assets/waveform-comparison.svg" alt="参考波形与预测波形叠加，A 和 B 标出测量区间。" data-en-alt="Overlaid reference and prediction signals with an A–B measurement interval." width="520" height="240">
+        <figcaption data-en="Comparison and measurement illustration · Not a real record">对照与测量示意 · 非真实记录</figcaption>
       </figure>
     </section>
-
     <section class="collection" id="projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <h2 id="projects-title">公开项目</h2>
-        <a href="https://github.com/IcebearHound?tab=repositories" target="_blank" rel="noopener">GitHub 全部仓库</a>
-      </div>
+      <div class="section-head"><h2 id="projects-title" data-en="Public engineering projects">公开工程项目</h2><a href="https://github.com/IcebearHound?tab=repositories" target="_blank" rel="noopener noreferrer" data-en="All public repositories">GitHub 全部公开仓库</a></div>
+      <p class="section-summary" data-en="From networking to data management: each entry highlights the problem, engineering approach and available implementation.">从网络通信到数据管理：项目介绍侧重问题、实现方案与可运行成果。</p>
       <ul class="project-list">
         <li>
-          <h3><a href="https://github.com/IcebearHound/CampusLink" target="_blank" rel="noopener">CampusLink</a></h3>
-          <p>用 IPv6 在 Windows 设备之间直传文件、共享剪贴板。</p>
-          <span class="language">C#</span>
+          <div class="project-name"><h3><a href="https://github.com/IcebearHound/CampusLink" target="_blank" rel="noopener noreferrer" lang="en">CampusLink</a></h3><p class="project-kind" data-en="Networking · Desktop engineering">网络通信 · 桌面工程</p></div>
+          <div class="project-details">
+            <p data-en="A cross-device workspace for direct file transfer and text/image clipboard sync between phones and computers, via a web client or Windows app. Supports rooms of up to eight devices and Windows remote desktop with explicitly authorized mouse and keyboard control.">面向手机与电脑的跨设备传输工具：通过网页或 Windows 客户端直传文件、同步文本与图片剪贴板，支持最多 8 台设备的房间，以及 Windows 远程桌面与经授权的键鼠控制。</p>
+            <p class="engineering" data-en="Engineering: encrypted WebRTC with IPv6-preferred peer-to-peer connections; Bluetooth-assisted offline discovery on a shared IPv4 LAN for Windows; resumable transfers and trusted-device reconnection; low-latency AV1/H.264 streaming and lossless region updates. A reachable direct path is required; remote desktop is Windows-only.">技术要点：加密 WebRTC 与 IPv6 优先直连；Windows 同一 IPv4 局域网内可借助蓝牙发现进行离线配对；支持断点续传、可信设备重连，以及 AV1/H.264 低延迟视频与无损区域更新。直连须满足网络可达条件，网页端不参与远程桌面。</p>
+            <div class="project-links"><a href="https://icebearhound.github.io/CampusLink/" class="button" target="_blank" rel="noopener noreferrer" data-en="Open web client">打开网页端</a><a href="https://github.com/IcebearHound/CampusLink" target="_blank" rel="noopener noreferrer" data-en="Source &amp; docs">源码与文档</a><a href="https://github.com/IcebearHound/CampusLink/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Windows download">Windows 下载</a></div>
+          </div>
+          <div class="project-stack" aria-label="技术栈" data-en-aria-label="Technology stack"><span lang="en">C# / .NET 10</span><span lang="en">WPF</span><span lang="en">WebRTC / libdatachannel</span><span lang="en">AV1 / H.264</span></div>
         </li>
         <li>
-          <h3><a href="https://github.com/IcebearHound/CodexQuota" target="_blank" rel="noopener">CodexQuota</a></h3>
-          <p>在桌面或任务栏上查看 Codex 额度和会话状态。</p>
-          <span class="language">C#</span>
+          <div class="project-name"><h3><a href="https://github.com/IcebearHound/CodexQuota" target="_blank" rel="noopener noreferrer" lang="en">CodexQuota</a></h3><p class="project-kind" data-en="Developer tools · Data visualization">开发者工具 · 数据可视化</p></div>
+          <div class="project-details">
+            <p data-en="A Windows desktop and taskbar monitor for Codex quotas across accounts, reset times, session issues and recent usage statistics.">Windows 桌面与任务栏监控工具，集中显示多账号 Codex 额度、重置时间、异常会话和近期使用统计。</p>
+            <p class="engineering" data-en="Engineering: separate short-term and weekly quota tracking, local session-log aggregation for runtime and token usage, per-account quota trends with measured versus estimated attribution, and in-place updates with rollback.">技术要点：短期与周额度独立跟踪；从本机会话日志汇总运行与 Token 使用情况，按账号展示额度趋势，并区分实际观测与估算归因；支持原地更新与回滚。</p>
+            <div class="project-links"><a href="https://github.com/IcebearHound/CodexQuota" target="_blank" rel="noopener noreferrer" data-en="Source &amp; docs">源码与文档</a><a href="https://github.com/IcebearHound/CodexQuota/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Download for Windows">下载 Windows 版</a></div>
+          </div>
+          <div class="project-stack" aria-label="技术栈" data-en-aria-label="Technology stack"><span lang="en">C#</span><span lang="en">.NET</span><span lang="en">Windows</span></div>
         </li>
         <li>
-          <h3><a href="https://github.com/IcebearHound/TimeScheduler" target="_blank" rel="noopener">TimeScheduler</a></h3>
-          <p>帮大学生自动安排课程、作业、实验和考试。</p>
-          <span class="language">TypeScript</span>
+          <div class="project-name"><h3><a href="https://github.com/IcebearHound/TimeScheduler" target="_blank" rel="noopener noreferrer" lang="en">TimeScheduler</a></h3><p class="project-kind" data-en="Web application · Scheduling &amp; data">Web 应用 · 日程与数据管理</p></div>
+          <div class="project-details">
+            <p data-en="A university scheduling workspace with timetable import, coursework tasks, reminders, event chains and groups, and rule-based batch creation and editing.">面向大学生日程管理，支持课表导入、课程任务、待办提醒、事件链/组和基于规则的批量创建与编辑。</p>
+            <p class="engineering" data-en="Engineering: conflict detection and overlap layout, undoable edits, and browser-local persistence; AI-generated scheduling previews, MCP integration, and optional account sync when the authorization service is configured.">技术要点：冲突检测与重叠布局、可撤销操作、浏览器本地持久化；提供 AI 日程操作预览、MCP 接入和可选的账号同步（需部署授权服务）。</p>
+            <div class="project-links"><a href="https://icebearhound.github.io/TimeScheduler/" class="button" target="_blank" rel="noopener noreferrer" data-en="Open web app">打开 Web 应用</a><a href="https://github.com/IcebearHound/TimeScheduler" target="_blank" rel="noopener noreferrer" data-en="Source &amp; docs">源码与文档</a></div>
+          </div>
+          <div class="project-stack" aria-label="技术栈" data-en-aria-label="Technology stack"><span lang="en">TypeScript / React</span><span lang="en">Vite / Zustand</span><span lang="en">Tailwind CSS</span></div>
         </li>
       </ul>
     </section>
-
     <section class="collection" id="coursework" aria-labelledby="coursework-title">
-      <div class="section-head">
-        <h2 id="coursework-title">作业</h2>
-      </div>
+      <div class="section-head"><h2 id="coursework-title" data-en="Coursework &amp; technical practice">课程与技术实践</h2></div>
+      <p class="section-summary" data-en="Applying computer graphics and software development concepts through publicly accessible coursework.">将课程中的计算机图形学和软件开发知识转化为可公开查看的实践成果。</p>
       <ul class="project-list">
         <li>
-          <h3 lang="en">Five-In-a-row</h3>
-          <p>五子棋课程练习。</p>
-          <span class="list-label">仓库未公开</span>
+          <div class="project-name"><h3><a href="https://github.com/IcebearHound/tabletop-studio" target="_blank" rel="noopener noreferrer" lang="en">Tabletop Studio</a></h3><p class="project-kind" data-en="Computer graphics · Multi-view 3D reconstruction">计算机图形学 · 多视角三维重建</p></div>
+          <div class="project-details">
+            <p data-en="An interactive showcase of tabletop reconstruction from multi-view photographs. Explore HILO 06 and HILO 28, orbit or inspect from above, toggle untextured geometry, compare reconstruction against photographs, and export GLB.">从多视角照片重建桌面场景，交互展台可切换 HILO 06 / HILO 28，旋转或俯视模型、切换灰模、滑动对照实拍与重建，并导出 GLB。</p>
+            <p class="engineering" data-en="Engineering: held-out-view evaluation using F@10 mm for surface matching and silhouette IoU for projection overlap. The public repository contains showcase code, exhibit assets and attribution, plus a separate Kitchen geometry exhibit.">技术要点：用留出视角复测；F@10 mm 衡量表面匹配，轮廓 IoU 衡量投影重叠。公开仓库包含展台源码、展件及素材署名，另有 Kitchen 几何展台。</p>
+            <div class="project-links"><a href="https://icebearhound.github.io/tabletop-studio/" class="button" target="_blank" rel="noopener noreferrer" data-en="Interactive demo">在线交互演示</a><a href="https://github.com/IcebearHound/tabletop-studio" target="_blank" rel="noopener noreferrer" data-en="Source &amp; attribution">源码与素材说明</a><a href="https://icebearhound.github.io/tabletop-studio/kitchen/" target="_blank" rel="noopener noreferrer" data-en="Kitchen geometry">Kitchen 几何展台</a></div>
+          </div>
+          <div class="project-stack" aria-label="技术栈" data-en-aria-label="Technology stack"><span lang="en">JavaScript</span><span lang="en">Web 3D / GLB</span><span lang="en">Python / NumPy</span></div>
         </li>
         <li>
-          <h3 lang="en"><a href="https://github.com/IcebearHound/DesktopAssistant" target="_blank" rel="noopener">DesktopAssistant</a></h3>
-          <p>2025 年春季 C++ 课程项目，包含课程提醒、记账等桌面工具。</p>
-          <span class="list-label">C++</span>
-        </li>
-        <li>
-          <h3><a href="https://github.com/IcebearHound/tabletop-studio" target="_blank" rel="noopener">桌面成形 · Tabletop Studio</a></h3>
-          <p>从多视角照片重建 3D 桌面，可旋转查看、切换灰模，并与实拍对照。</p>
-          <span class="list-label">图形学大作业</span>
+          <div class="project-name"><h3><a href="https://github.com/IcebearHound/DesktopAssistant" target="_blank" rel="noopener noreferrer" lang="en">DesktopAssistant</a></h3><p class="project-kind" data-en="C++ coursework · Spring 2025">C++ 课程项目 · 2025 春</p></div>
+          <div class="project-details">
+            <p data-en="A C++ coursework project with desktop utilities for course reminders and expense tracking.">包含课程提醒、记账等桌面工具的 C++ 课程项目。</p>
+            <p class="engineering" data-en="Early coursework; the public README provides basic project information.">早期课程实践；公开 README 提供项目基本说明。</p>
+            <div class="project-links"><a href="https://github.com/IcebearHound/DesktopAssistant" target="_blank" rel="noopener noreferrer" data-en="View public source">查看公开源码</a></div>
+          </div>
+          <div class="project-stack" aria-label="技术栈" data-en-aria-label="Technology stack"><span lang="en">C++</span></div>
         </li>
       </ul>
     </section>
-
     <section class="collection collection-compact" id="games" aria-labelledby="games-title">
-      <div class="section-head">
-        <h2 id="games-title">游戏</h2>
-      </div>
-      <p class="empty-note">暂无发布的游戏。</p>
+      <div class="section-head"><h2 id="games-title" data-en="Games">游戏</h2></div>
+      <p class="empty-note" data-en="No games published yet.">暂无发布的游戏。</p>
     </section>
-
     <section class="collection" id="music" aria-labelledby="music-title">
-      <div class="section-head">
-        <h2 id="music-title">音乐</h2>
-        <a href="https://music.163.com/#/artist?id=52881596" target="_blank" rel="noopener">网易云音乐人主页</a>
-      </div>
+      <div class="section-head"><h2 id="music-title" data-en="Music · Creative work">音乐 · 课外创作</h2><a href="https://music.163.com/#/artist?id=52881596" target="_blank" rel="noopener noreferrer" data-en="NetEase Cloud Music artist page">网易云音乐人主页</a></div>
       <div class="music-layout">
-        <div class="music-artist">
-          <h3>白熊苍狗<span lang="en">Icebear&amp;Hound</span></h3>
-        </div>
+        <div class="music-artist"><h3><span lang="zh-CN">白熊苍狗</span><span class="artist-alias" lang="en">Icebear&amp;Hound</span></h3></div>
         <div class="music-works">
-          <h3 id="music-works-title">热门单曲</h3>
+          <h3 id="music-works-title" data-en="Popular tracks">热门单曲</h3>
           <ul class="track-list" aria-labelledby="music-works-title">
-            <li>
-              <a lang="en" href="https://music.163.com/song?id=3324356653" target="_blank" rel="noopener">Crashing Hearts</a>
-              <time datetime="PT4M45S">04:45</time>
-            </li>
-            <li>
-              <a lang="en" href="https://music.163.com/song?id=2754207899" target="_blank" rel="noopener">Let Me Break</a>
-              <time datetime="PT3M44S">03:44</time>
-            </li>
-            <li>
-              <a lang="en" href="https://music.163.com/song?id=2754756279" target="_blank" rel="noopener">Where The Asphalt Ends</a>
-              <time datetime="PT5M4S">05:04</time>
-            </li>
-            <li>
-              <a lang="en" href="https://music.163.com/song?id=3313253056" target="_blank" rel="noopener">Echoes in the Glow</a>
-              <time datetime="PT3M47S">03:47</time>
-            </li>
-            <li>
-              <a lang="en" href="https://music.163.com/song?id=3328594707" target="_blank" rel="noopener">Stay The Same</a>
-              <time datetime="PT3M57S">03:57</time>
-            </li>
-            <li>
-              <a lang="en" href="https://music.163.com/song?id=2754748800" target="_blank" rel="noopener">Let Me Break If</a>
-              <time datetime="PT4M3S">04:03</time>
-            </li>
-            <li>
-              <a lang="en" href="https://music.163.com/song?id=2759559606" target="_blank" rel="noopener">Solace</a>
-              <time datetime="PT4M20S">04:20</time>
-            </li>
-            <li>
-              <a lang="en" href="https://music.163.com/song?id=1957244580" target="_blank" rel="noopener">Centaurus</a>
-              <time datetime="PT4M18S">04:18</time>
-            </li>
-            <li>
-              <a lang="en" href="https://music.163.com/song?id=3322748102" target="_blank" rel="noopener">Empty Skies</a>
-              <time datetime="PT3M24S">03:24</time>
-            </li>
+            <li><a lang="en" href="https://music.163.com/song?id=3324356653" target="_blank" rel="noopener noreferrer">Crashing Hearts</a><time datetime="PT4M45S">04:45</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=2754207899" target="_blank" rel="noopener noreferrer">Let Me Break</a><time datetime="PT3M44S">03:44</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=2754756279" target="_blank" rel="noopener noreferrer">Where The Asphalt Ends</a><time datetime="PT5M4S">05:04</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=3313253056" target="_blank" rel="noopener noreferrer">Echoes in the Glow</a><time datetime="PT3M47S">03:47</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=3328594707" target="_blank" rel="noopener noreferrer">Stay The Same</a><time datetime="PT3M57S">03:57</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=2754748800" target="_blank" rel="noopener noreferrer">Let Me Break If</a><time datetime="PT4M3S">04:03</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=2759559606" target="_blank" rel="noopener noreferrer">Solace</a><time datetime="PT4M20S">04:20</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=1957244580" target="_blank" rel="noopener noreferrer">Centaurus</a><time datetime="PT4M18S">04:18</time></li>
+            <li><a lang="en" href="https://music.163.com/song?id=3322748102" target="_blank" rel="noopener noreferrer">Empty Skies</a><time datetime="PT3M24S">03:24</time></li>
           </ul>
         </div>
       </div>
     </section>
   </main>
-
-  <footer class="footer frame">
-    <span>IcebearHound</span>
-    <a href="https://github.com/IcebearHound" target="_blank" rel="noopener">GitHub 个人资料</a>
-  </footer>
+  <footer class="footer frame"><span>IcebearHound</span><span data-en="Public technical portfolio · 2026">公开技术作品集 · 2026</span><a href="https://github.com/IcebearHound" target="_blank" rel="noopener noreferrer" data-en="GitHub profile">GitHub 个人资料</a></footer>
+  <script>
+    // Preserve the site's plain HTML/CSS architecture. English links can be shared with ?lang=en.
+    (() => {
+      const switcher = document.querySelector('.language-switch');
+      const strings = [...document.querySelectorAll('[data-en]')].map(node => ({node, zh: node.textContent, en: node.dataset.en}));
+      const attributes = ['aria-label', 'alt'].flatMap(attr => [...document.querySelectorAll(`[data-en-${attr}]`)].map(node => ({node, attr, zh: node.getAttribute(attr), en: node.getAttribute(`data-en-${attr}`)})));
+      let language = 'zh-CN';
+      const supported = value => value === 'en' || value === 'zh-CN';
+      const url = new URL(location.href);
+      let preference = null;
+      try { preference = localStorage.getItem('icebear-portfolio-language'); } catch {}
+      const initial = supported(url.searchParams.get('lang')) ? url.searchParams.get('lang') : supported(preference) ? preference : 'zh-CN';
+      const translateMusic = () => {
+        for (const button of document.querySelectorAll('.track-toggle')) {
+          const name = button.closest('li').querySelector('a').textContent.trim();
+          const text = language === 'en' ? 'Player' : '播放器';
+          if (button.textContent !== text) button.textContent = text;
+          button.setAttribute('aria-label', `${name} · ${text}`);
+        }
+        for (const frame of document.querySelectorAll('.track-player iframe')) {
+          const name = frame.closest('li').querySelector('a').textContent.trim();
+          frame.title = `${name} · ${language === 'en' ? 'NetEase Cloud Music player' : '网易云音乐播放器'}`;
+        }
+      };
+      function apply(next, persist = false) {
+        language = next;
+        const english = next === 'en';
+        document.documentElement.lang = next;
+        document.title = english ? 'IcebearHound · Technical Portfolio' : 'IcebearHound · 技术作品集';
+        document.querySelector('meta[name="description"]').content = english ? 'IcebearHound technical portfolio: research signal visualization, peer-to-peer networking, developer tools and 3D reconstruction.' : 'IcebearHound 技术作品集：科研波形可视化、跨设备网络通信、开发者工具与三维重建。';
+        for (const item of strings) item.node.textContent = english ? item.en : item.zh;
+        for (const item of attributes) item.node.setAttribute(item.attr, english ? item.en : item.zh);
+        for (const button of switcher.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.language === next));
+        translateMusic();
+        if (persist) {
+          try { localStorage.setItem('icebear-portfolio-language', next); } catch {}
+          try { const current = new URL(location.href); current.searchParams.set('lang', next); history.replaceState(null, '', current); } catch {}
+        }
+      }
+      for (const button of switcher.querySelectorAll('button')) button.addEventListener('click', () => apply(button.dataset.language, true));
+      switcher.hidden = false;
+      apply(initial);
+      // music.js still creates players lazily; update its dynamic labels without replacing its behavior.
+      const music = document.querySelector('.track-list');
+      new MutationObserver(translateMusic).observe(music, { childList: true, subtree: true });
+      document.addEventListener('DOMContentLoaded', translateMusic, { once: true });
+    })();
+  </script>
 </body>
 </html>
