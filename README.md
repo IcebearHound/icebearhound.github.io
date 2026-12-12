@@ -19,7 +19,7 @@ python -m http.server 8000 --bind 127.0.0.1
 - `index.html`：中文内容、英文 `data-en` 和 `data-en-aria-label`、项目链接及歌曲列表。保留各板块的锚点；分享英文链接时可加 `?lang=en`。
 - `styles.css`：响应式布局、插画裁切、过渡和滚动动效。
 - `site.js`：语言、导航、动态效果偏好和合成波形区间尺。波形仅为交互示意。
-- [WR 项目卡](https://icebearhound.github.io/#waveformreviewer)的封面 `assets/one-beat.webp` 使用原生懒加载。《一拍之间》的播放器和两档 MP4 由同一域名下的 `/WaveformReviewer/film/` 提供。点击后才请求视频，打开时通过 `wr-film-open` 停止站内音频。播放器脚本不可用时，链接直接打开轻量版短片。
+- [WR 项目卡](https://icebearhound.github.io/#waveformreviewer)的封面 `assets/one-beat.webp` 使用原生懒加载。《一拍之间》的播放器和两档 MP4 由同一域名下的 `/WaveformReviewer/film/` 提供。点击后才请求视频，打开时通过 `wr-film-open` 停止站内音频。播放器脚本不可用时，链接直接打开1080p60 短片。
 - `landscape.js`：三幅风景、切换手势、粒子和着色器。动效区域按 1672 × 941 原图的归一化坐标定位，更换构图时需同步调整。无 WebGL 时保留插画切换。
 - `music.js`：Web Audio 环境音、网易云播放器及星间回响。歌曲 ID 来自列表链接，仅展开时加载一个播放器。游戏支持触屏、鼠标和 1–5 键，Esc 退出。
 - `jopixel.js`、`jopixel.css`：游戏页签、维度插画、合成手册和成就图鉴。游戏区默认打开 [JoPixelEX](https://icebearhound.github.io/#jopixelex)，也可直达 [合成手册](https://icebearhound.github.io/#recipes) 或 [星间回响](https://icebearhound.github.io/#star-echo)。
