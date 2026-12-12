@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040e22">
-  <meta name="description" content="IcebearHound（白熊苍狗）的个人主页。探索科研波形可视化、跨设备通信、开发工具、三维重建与原创音乐。">
+  <meta name="description" content="IcebearHound（白熊苍狗）的个人主页。探索科研波形可视化、跨设备通信、开发工具、三维重建、原创音乐与《我的世界》模组 JoPixelEX。">
   <meta property="og:title" content="IcebearHound · 白熊苍狗">
   <meta property="og:image" content="https://icebearhound.github.io/assets/aurora.webp">
   <title>IcebearHound · 白熊苍狗</title>
@@ -12,9 +12,11 @@
   <link rel="preload" as="image" href="./assets/aurora.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./jopixel.css">
   <script defer src="./site.js"></script>
   <script defer src="./landscape.js"></script>
   <script defer src="./music.js"></script>
+  <script defer src="./jopixel.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,6 +29,9 @@
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4.2" ry="9.8"/><path d="M2.2 12h19.6"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4a1 1 0 0 1 1.53-.85l12 8a1 1 0 0 1 0 1.7l-12 8A1 1 0 0 1 7 20Z"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5M3 7l9 5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h0m8 0h0m-4 4h0m4 4h0m-8 0h0"/></symbol>
   </svg>
   <a class="skip button" href="#main" data-en="Skip to content">跳至主要内容</a>
   <header>
@@ -37,7 +42,7 @@
         <a href="#projects" data-en="Projects">精选项目</a>
         <a href="#coursework" data-en="Coursework">课程实践</a>
         <a href="#music" data-en="Music">音乐</a>
-        <a href="#games" data-en="Play">小游戏</a>
+        <a href="#games" data-en="Games">游戏</a>
       </nav>
       <div class="tools">
         <button id="sound" class="sound" aria-label="环境音" data-en-aria-label="Ambient sound" aria-pressed="false" hidden>
@@ -239,27 +244,175 @@
         </div>
       </div>
     </section>
-    <section class="game" id="games" aria-labelledby="game-title">
-      <div class="wrap">
-        <div class="game-intro reveal">
-          <p class="kicker" lang="en"><svg aria-hidden="true"><use href="#star"/></svg>Mini game</p>
-          <h2 id="game-title" data-en="Star Echo">星间回响</h2>
-          <p data-en="Watch the stars play a melody, then tap them in the same order. Each round adds a note. Can you remember all seven?">星星会依次亮起，奏出一段旋律。按相同的顺序点亮它们，每轮多一个音符。你能记住全部七个吗？</p>
-          <button class="button" id="start" hidden><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Play">开始游戏</span></button>
+    <section class="section" id="games" aria-labelledby="games-title">
+      <div class="wrap section-head">
+        <div>
+          <p class="kicker" lang="en"><svg aria-hidden="true"><use href="#star"/></svg>Playground</p>
+          <h2 id="games-title" data-en="Games">游戏</h2>
         </div>
-        <div class="playfield" hidden>
-          <p class="level" aria-live="polite"></p>
-          <div class="constellation">
-            <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M10 20 30 6 50 16 70 24 90 8"/></svg>
-            <button style="--y: 66.66%" aria-label="1"><svg aria-hidden="true"><use href="#star"/></svg>1</button>
-            <button style="--y: 20%" aria-label="2"><svg aria-hidden="true"><use href="#star"/></svg>2</button>
-            <button style="--y: 53.33%" aria-label="3"><svg aria-hidden="true"><use href="#star"/></svg>3</button>
-            <button style="--y: 80%" aria-label="4"><svg aria-hidden="true"><use href="#star"/></svg>4</button>
-            <button style="--y: 26.66%" aria-label="5"><svg aria-hidden="true"><use href="#star"/></svg>5</button>
+        <div class="game-tabs" role="tablist" aria-labelledby="games-title" hidden>
+          <button id="mod-tab" role="tab" aria-controls="jopixelex" aria-selected="true"><svg aria-hidden="true"><use href="#cube"/></svg><span data-en="Minecraft mod">我的世界模组</span></button>
+          <button id="echo-tab" role="tab" aria-controls="star-echo" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Star Echo">星间回响</span></button>
+        </div>
+      </div>
+      <div class="wrap" id="jopixelex" role="tabpanel" aria-labelledby="mod-tab">
+        <div class="mod-cover reveal" data-place="home">
+          <div class="mod-art" aria-hidden="true">
+            <img src="./assets/jopixel/overworld.webp" width="1984" height="794" alt="" loading="lazy">
+            <img src="./assets/jopixel/moon.webp" width="1984" height="794" alt="" loading="lazy">
+            <img src="./assets/jopixel/underworld.webp" width="1984" height="794" alt="" loading="lazy">
+            <canvas width="992" height="397"></canvas>
+            <div class="motes"></div>
           </div>
-          <div class="game-controls">
-            <button class="button" id="again" hidden data-en="Play again">再来一次</button>
-            <button class="button secondary" id="stop" data-en="Exit game">退出游戏</button>
+          <div class="mod-copy">
+            <p class="mod-meta" lang="en">Minecraft 1.12.2 <span>×</span> Forge <i></i> 2020–2021</p>
+            <h3><img src="./assets/jopixel/wordmark.svg" width="455" height="84" alt="JoPixelEX" loading="lazy"></h3>
+            <div class="mod-story" aria-live="polite">
+              <p data-en="One summer in middle school, my friends and I ran a Minecraft server. To keep survival interesting, I made my first mod. It started with a pink alloy. Somehow, hot pot became the key to another dimension.">初中时，我和朋友趁暑假开了个《我的世界》服务器。生存玩久了，想添点新花样，就试着做了第一个模组。从一块粉色合金开始，后来连火锅都能拿来开传送门了。</p>
+              <p hidden data-en="For the Mid-Autumn Festival, I added mooncakes, then a whole Moon. In V8.0, lunar soil forms the portal frame, and a sprig of osmanthus makes the key. I named the landing achievement “Armstrong.”">做中秋更新时，除了月饼，我还把月球做成了一个维度。到了 V8.0，用月壤搭门框，再用一枝桂花合成传送器，就能去月球。登月成就叫「阿姆斯特朗」。</p>
+              <p hidden data-en="A pot of beef and lettuce, two magma blocks and a bucket of water. That was my hot pot recipe. In V8.0, put the hot pot back on the crafting table to make a key to the crimson forests of the Underworld.">把牛肉、生菜、岩浆块和一桶水摆上工作台，能做出两锅火锅。留一锅吃，另一锅放回工作台，做成炼狱传送器。门那头是一片绯红色的树林。</p>
+            </div>
+            <div class="mod-links">
+              <a href="#recipes" class="button"><svg aria-hidden="true"><use href="#book"/></svg><span data-en="Recipe book">翻开合成手册</span></a>
+              <a class="link" href="https://archives.mcbbs.co/read.php?tid=1110765" target="_blank" rel="noopener noreferrer"><span data-en="MCBBS post">MCBBS 原帖</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </div>
+          <div class="places" hidden>
+            <span data-en="Scene illustrations">场景插画</span>
+            <div role="group" aria-label="切换维度插画" data-en-aria-label="Switch dimension illustrations">
+              <button data-place="home" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#975e4e" d="M1 5h14v10H1z"/><path fill="#6e3e43" d="M1 9h4v2H1zm5 3h3v3H6zm6-2h3v3h-3z"/><path fill="#68b74b" d="M1 1h14v6h-2v2h-2V6H7v2H5V6H1z"/><path fill="#b1ed69" d="M1 1h14v2H6v1H3V3H1z"/></svg><span data-en="Overworld">主世界</span></button>
+              <button data-place="moon" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#ffe6a4" d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z"/><path fill="#f3b966" d="M3 6h3v3H3zm3 4h2v2H6zm5-7h1v2h-1zm1 5h3v3h-3z"/></svg><span data-en="Moon">月球</span></button>
+              <button data-place="ember" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#fb6042" d="M7 1h2v2h2v3h2V5h1v7h-2v2h-2v1H5v-1H3v-2H2V7h2V5h2V3h1z"/><path fill="#ffcc64" d="M7 7h2v2h2v4h-1v2H6v-1H5v-4h2z"/></svg><span data-en="Underworld">炼狱</span></button>
+            </div>
+          </div>
+        </div>
+        <section id="recipes" aria-labelledby="recipe-title" hidden>
+          <div class="mod-heading">
+            <h3 id="recipe-title" data-en="Recipe book">合成手册</h3>
+            <button class="link" id="shuffle"><svg aria-hidden="true"><use href="#dice"/></svg><span data-en="Random recipe">随机翻一页</span></button>
+          </div>
+          <div class="workbench">
+            <div class="inventory">
+              <div class="shelves" role="group" aria-label="配方分类" data-en-aria-label="Recipe categories">
+                <button data-en="Kitchen">日常料理</button>
+                <button data-en="Mid-Autumn">中秋特辑</button>
+                <button data-en="Exploration">生存探索</button>
+              </div>
+              <div class="items" role="group" aria-label="选择配方" data-en-aria-label="Choose a recipe"></div>
+            </div>
+            <div class="recipe">
+              <div class="formula">
+                <div class="matrix"></div>
+                <svg viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 6h14V1h3v3h3v2h3v4h-3v2h-3v3h-3v-5H0z"/></svg>
+                <div class="result" aria-hidden="true"></div>
+              </div>
+              <div class="ingredients"></div>
+              <div class="recipe-copy" aria-live="polite" aria-atomic="true">
+                <h4></h4>
+                <p></p>
+                <button class="link" id="continue-recipe"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <p class="credit" data-en="24 recipes from JoPixelEX V8.0 · Original mod textures with illustrated base ingredients">收录 JoPixelEX V8.0 的 24 张配方。模组物品沿用当年的贴图，原版材料为示意图。</p>
+        </section>
+        <section class="badges" aria-labelledby="badges-title" hidden>
+          <h3 id="badges-title" data-en="Advancements">成就图鉴</h3>
+          <div class="badge-list" role="group" aria-labelledby="badges-title">
+            <button aria-pressed="true"><img src="./assets/jopixel/items/mooncake.png" alt="" loading="lazy"><span data-en="Homesick">思乡</span></button>
+            <button><img src="./assets/jopixel/items/syrup.png" alt="" loading="lazy"><span data-en="Sweet">甜蜜蜜</span></button>
+            <button><img src="./assets/jopixel/items/oil.png" alt="" loading="lazy"><span data-en="Greasy">油腻腻</span></button>
+            <button><img src="./assets/jopixel/items/medal.png" alt="" loading="lazy"><span data-en="Medal">月饼奖章！</span></button>
+            <button><img src="./assets/jopixel/items/badFloss.png" alt="" loading="lazy"><span data-en="Delicious">真·美味</span></button>
+            <button><img src="./assets/jopixel/items/badCake.png" alt="" loading="lazy"><span data-en="Delicious II">真·美味Ⅱ</span></button>
+            <button><img src="./assets/jopixel/items/moonrock.png" alt="" loading="lazy"><span data-en="Armstrong">阿姆斯特朗</span></button>
+          </div>
+          <div class="badge-info" aria-live="polite">
+            <p><b data-en="“Happy Mid-Autumn Festival!”">「中秋快乐！」</b><span data-en="Eat a red bean mooncake">吃下一块豆沙月饼</span><em>+1 XP</em></p>
+            <p hidden><b data-en="“JOJO syrup”">「JOJO 牌糖浆」</b><span data-en="Collect syrup">获得糖浆</span><em>+1 XP</em></p>
+            <p hidden><b data-en="“JOJO cooking oil!”">「JOJO 牌食用油！」</b><span data-en="Collect cooking oil">获得食用油</span><em>+1 XP</em></p>
+            <p hidden><b data-en="“Shiny!”">「闪闪亮」</b><span data-en="Collect a mooncake medal">获得月饼奖章</span><em>+1 XP</em></p>
+            <p hidden><b data-en="“Spoiled meat floss”">「坏掉的肉松」</b><span data-en="Eat spoiled meat floss">吃下腐烂的肉松</span><em>+1 XP</em></p>
+            <p hidden><b data-en="“My mouth is already watering”">「我已经开始咽口水了」</b><span data-en="Eat a spoiled meat floss mooncake">吃下腐烂肉松蛋黄月饼</span><em>+1 XP</em></p>
+            <p hidden><b data-en="“First on the Moon”">「登月第一人」</b><span data-en="Lunar exploration">月球探索</span><em>+10 XP</em></p>
+          </div>
+        </section>
+        <div class="mod-archive">
+          <section class="releases" aria-labelledby="versions-title">
+            <div class="mod-heading">
+              <h3 id="versions-title" data-en="Version notes">版本手记</h3>
+              <a class="link" href="https://gitee.com/IcebearHound/JPE" target="_blank" rel="noopener noreferrer"><span data-en="Gitee archive">Gitee 存档</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <details open>
+              <summary><b>V0.1–0.4</b><span data-en="More pink alloy than diamonds">粉色合金比钻石还多</span></summary>
+              <p data-en="The first build added pink alloy and a set of gear. I kept adjusting how often it spawned. In V0.2 it was easier to find than diamonds. By V0.3 it was almost gone. It took until V0.4 to get it about right.">第一版只有粉色合金和一套装备。为了调矿石的生成概率，我改了好几版。V0.2 时比钻石还多，V0.3 又几乎挖不到。到了 V0.4，才终于在日志里写下「正常」。</p>
+            </details>
+            <details>
+              <summary><b>V1.1–2.0</b><span data-en="Hot pot and a use for rotten flesh">火锅上桌，腐肉也有了用处</span></summary>
+              <p data-en="Hot pot arrived in V1.1, long before it opened portals. In V2.0 I added a furnace recipe that turns rotten flesh into leather and started experimenting with potions.">V1.1 加入了火锅，那时候还没有炼狱。到 V2.0，背包里攒下的腐肉可以丢进熔炉烧成皮革了，我也开始试做药水。</p>
+            </details>
+            <details>
+              <summary><b>V3.0–3.1</b><span data-en="Other worlds and a jukebox">新维度和唱片机</span></summary>
+              <p data-en="The first Underworld appeared in V3.0 Alpha, alongside a few new records. In V3.1 I cleared out unused resources to save memory, then squeezed in another record.">V3.0 Alpha 里第一次有了炼狱，也多了几张唱片。下一版的日志里，一边在清理没用的资源、减少内存占用，一边又塞进了一张《Only One》。</p>
+            </details>
+            <details>
+              <summary><b>V5.0</b><span data-en="Making mooncakes for the festival">在方块世界过中秋</span></summary>
+              <p data-en="The Mid-Autumn update brought peanuts, red beans, syrup and a grinder for making meat floss. Eat a red bean mooncake to earn “Homesick”. Even spoiled meat floss had its own achievement.">从种花生、收红豆，到熬糖浆、磨肉松，中秋更新把做月饼的过程拆成了一道道配方。吃下豆沙月饼能拿到「思乡」，连吃掉坏肉松都有成就。</p>
+            </details>
+            <details>
+              <summary><b>V6.0</b><span data-en="Why the Moon looked bare">月球为什么光秃秃的</span></summary>
+              <p data-en="The entity update broke tree generation in some biomes. That's why the Moon was so bare in this build. The explanation is still there in my old forum post.">当年的帖子里特意解释了一句：实体更新后，生物群系里的树没能正常生成。所以那一版的月球才光秃秃的。</p>
+            </details>
+            <details>
+              <summary><b>V7.0–7.31</b><span data-en="A thirst meter shared by everyone">全服共用一条口渴值</span></summary>
+              <p data-en="I added tea, boiled water, copper and aluminum. The thirst meter used a global variable, so everyone on a server got thirsty together. I added a switch to turn it off.">这几版加了茶、纯净水、铜和铝。饮水度用的是全局变量，结果服务器里的玩家一起口渴、一起解渴。最后还给服主留了个开关，可以关掉这套系统。</p>
+            </details>
+            <details>
+              <summary><b>V8.0</b><span data-en="Back to the crimson forest">重回绯红森林</span></summary>
+              <p data-en="I rebuilt the Underworld, made its crimson logs usable for planks, stairs and fences, and simplified the portal recipes. I also fixed a small but important bug: you could finally eat the egg yolk and pork floss mooncake.">重做了炼狱，绯红原木能做木板、楼梯和栅栏了，传送器的配方也简单了不少。还有一条重要修复：蛋黄肉松月饼终于能吃了。</p>
+            </details>
+          </section>
+          <section class="siblings" aria-labelledby="siblings-title">
+            <div class="mod-heading"><h3 id="siblings-title" data-en="Two more mods from 2020">同年做的两个模组</h3></div>
+            <a href="https://archives.mcbbs.co/read.php?tid=1121654" class="addon record" target="_blank" rel="noopener noreferrer">
+              <span class="addon-art" aria-hidden="true"><i></i></span>
+              <time datetime="2020-09-25">2020.09.25 · V1.0 Alpha</time>
+              <h4 data-en="JoPixel Music Addon">JO 音乐扩展</h4>
+              <p data-en="I turned 24 Marshmello tracks into records for the in-game jukebox.">把 24 首 Marshmello 的歌做成唱片，放进游戏里的唱片机。</p>
+              <span class="link"><span data-en="MCBBS post">MCBBS 原帖</span><svg aria-hidden="true"><use href="#out"/></svg></span>
+            </a>
+            <a href="https://archives.mcbbs.co/read.php?tid=1125416" class="addon cuisine" target="_blank" rel="noopener noreferrer">
+              <span class="addon-art" aria-hidden="true"><img alt="" src="./assets/jopixel/items/tea.png" width="96" height="96" loading="lazy"></span>
+              <time datetime="2020-10-06">2020.10.06 · V0.21</time>
+              <h4 data-en="Chinese Cuisine">华夏料理</h4>
+              <p data-en="Grow rice, cook mixed grains and pick tea leaves. There was even a whole green tea dimension.">种水稻、煮五谷米饭、摘茶叶。那时候还专门做了一个绿茶世界。</p>
+              <span class="link"><span data-en="MCBBS post">MCBBS 原帖</span><svg aria-hidden="true"><use href="#out"/></svg></span>
+            </a>
+          </section>
+        </div>
+      </div>
+      <div class="game" id="star-echo" role="tabpanel" aria-labelledby="echo-tab" hidden>
+        <div class="wrap">
+          <div class="game-intro reveal">
+            <p class="kicker" lang="en"><svg aria-hidden="true"><use href="#star"/></svg>Mini game</p>
+            <h3 id="game-title" data-en="Star Echo">星间回响</h3>
+            <p data-en="Watch the stars play a melody, then tap them in the same order. Each round adds a note. Can you remember all seven?">星星会依次亮起，奏出一段旋律。按相同的顺序点亮它们，每轮多一个音符。你能记住全部七个吗？</p>
+            <button class="button" id="start" hidden><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Play">开始游戏</span></button>
+          </div>
+          <div class="playfield" hidden>
+            <p class="level" aria-live="polite"></p>
+            <div class="constellation">
+              <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M10 20 30 6 50 16 70 24 90 8"/></svg>
+              <button style="--y: 66.66%" aria-label="1"><svg aria-hidden="true"><use href="#star"/></svg>1</button>
+              <button style="--y: 20%" aria-label="2"><svg aria-hidden="true"><use href="#star"/></svg>2</button>
+              <button style="--y: 53.33%" aria-label="3"><svg aria-hidden="true"><use href="#star"/></svg>3</button>
+              <button style="--y: 80%" aria-label="4"><svg aria-hidden="true"><use href="#star"/></svg>4</button>
+              <button style="--y: 26.66%" aria-label="5"><svg aria-hidden="true"><use href="#star"/></svg>5</button>
+            </div>
+            <div class="game-controls">
+              <button class="button" id="again" hidden data-en="Play again">再来一次</button>
+              <button class="button secondary" id="stop" data-en="Exit game">退出游戏</button>
+            </div>
           </div>
         </div>
       </div>

@@ -171,7 +171,7 @@
     status('idle');
     field.hidden = true;
     intro.hidden = false;
-    start.focus({preventScroll:true});
+    if (!start.closest('[hidden]')) start.focus({preventScroll:true});
   }
   function choose(i) {
     if (phase !== 'echo') return;
@@ -199,6 +199,9 @@
   start.addEventListener('click', begin);
   again.addEventListener('click', begin);
   exit.addEventListener('click', finish);
+  $('#games').addEventListener('gamechange', () => {
+    if (phase !== 'idle' && $('#star-echo').hidden) finish();
+  });
   document.addEventListener('translate', () => status());
   window.addEventListener('pagehide', () => {
     silence();

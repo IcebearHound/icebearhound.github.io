@@ -21,10 +21,17 @@ python -m http.server 8000 --bind 127.0.0.1
 - `site.js`：语言、导航、动态效果偏好和合成波形区间尺。波形仅为交互示意。
 - `landscape.js`：三幅风景、切换手势、粒子和着色器。动效区域按 1672 × 941 原图的归一化坐标定位，更换构图时需同步调整。无 WebGL 时保留插画切换。
 - `music.js`：Web Audio 环境音、网易云播放器及星间回响。歌曲 ID 来自列表链接，仅展开时加载一个播放器。游戏支持触屏、鼠标和 1–5 键，Esc 退出。
+- `jopixel.js`、`jopixel.css`：游戏页签、维度插画、合成手册和成就图鉴。游戏区默认打开 [JoPixelEX](https://icebearhound.github.io/#jopixelex)，也可直达 [合成手册](https://icebearhound.github.io/#recipes) 或 [星间回响](https://icebearhound.github.io/#star-echo)。
+
+### JoPixelEX 素材与内容
+
+版本手记依据 [MCBBS 发布帖](https://archives.mcbbs.co/read.php?tid=1110765)。24 张合成配方、物品贴图与 7 项成就来自 [Gitee 存档](https://gitee.com/IcebearHound/JPE) 中的 V8.0 包，分别对应 `assets/jpe8/` 下的 `recipes`、`models/item`、`textures`、`advancements` 和 `lang`。配方按工作台从左到右、从上到下排列，`-` 表示空位。
+
+`assets/jopixel/items/` 保留模组物品贴图；`ingredients.svg` 是为原版材料另绘的示意图。三幅场景为本页创作的概念插画，不是游戏截图。页面不依赖外站脚本，也不托管旧模组包或音乐扩展的音频。
 
 ## 发布检查
 
 1. 检查手机与桌面的中英文版、三幅风景、菜单和减少动态效果。
 2. 拖动 A、B 标记并检查毫秒差值；打开项目演示、仓库与下载链接。
-3. 切换音乐播放器并收起，确认没有叠播；在小游戏内测试重试和退出。
+3. 切换音乐播放器并收起，确认没有叠播；在星间回响内测试重试、退出和切换页签。检查火锅 → 炼狱传送器 → 炼狱的联动、成就切换和中英文显示。
 4. 发布源为 `main` 分支根目录，保留 `.nojekyll`。推送后确认 Pages 部署成功并复查公开主页。

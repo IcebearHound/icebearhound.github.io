@@ -19,7 +19,7 @@
   function translate(english) {
     root.lang = english ? 'en' : 'zh-CN';
     document.title = english ? 'IcebearHound · Software & Music' : zhTitle;
-    description.content = english ? 'IcebearHound’s portfolio of research software, developer tools, networking, 3D reconstruction and original music.' : zhDescription;
+    description.content = english ? 'IcebearHound’s portfolio of research software, developer tools, networking, 3D reconstruction, original music and the JoPixelEX Minecraft mod.' : zhDescription;
     for (const [node, zh] of strings) node.textContent = english ? node.dataset.en : zh;
     for (const [node, zh] of labels) node.setAttribute('aria-label', english ? node.dataset.enAriaLabel : zh);
     document.dispatchEvent(new Event('translate'));

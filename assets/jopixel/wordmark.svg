@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 65 12">
+  <defs>
+    <path id="name" fill-rule="evenodd" d="
+      M1 0H7V9H6V10H1V9H0V6H2V8H5V2H1Z
+      M9 3H14V4H15V9H14V10H9V9H8V4H9ZM10 5V8H13V5Z
+      M16 0H22V1H23V5H22V6H18V10H16ZM18 2V4H21V2Z
+      M24 0H26V2H24ZM24 3H26V10H24Z
+      M27 3H29V4H30V5H31V4H32V3H34V5H33V6H32V7H33V8H34V10H32V9H31V8H30V9H29V10H27V8H28V7H29V6H28V5H27Z
+      M36 3H41V4H42V7H37V8H42V9H41V10H36V9H35V4H36ZM37 4.5V5.5H40V4.5Z
+      M43 0H45V8H46V10H44V9H43Z"/>
+    <path id="ex" d="M48 0H55V2H50V4H54V6H50V8H55V10H48Z
+      M56 0H58V2H59V3H61V2H62V0H64V3H63V4H62V6H63V7H64V10H62V8H61V7H59V8H58V10H56V7H57V6H58V4H57V3H56Z"/>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".59" stop-color="#fff"/>
+      <stop offset=".59" stop-color="#e4f4ff"/><stop offset="1" stop-color="#c3e8ff"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff0a7"/><stop offset=".59" stop-color="#ffce66"/>
+      <stop offset=".59" stop-color="#ffb542"/><stop offset="1" stop-color="#ff9440"/>
+    </linearGradient>
+  </defs>
+  <use xlink:href="#name" y=".9" fill="#5173a8"/>
+  <use xlink:href="#ex" y=".9" fill="#aa4533"/>
+  <use xlink:href="#name" fill="url(#ice)"/>
+  <use xlink:href="#ex" fill="url(#sun)"/>
+</svg>
