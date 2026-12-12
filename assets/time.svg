@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="210" viewBox="0 0 420 210" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#8effcd" stop-opacity=".65"/>
+      <stop offset=".45" stop-color="#089493" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#089493" stop-opacity=".07"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".55" stop-color="#8effcd"/>
+      <stop offset="1" stop-color="#089493"/>
+    </linearGradient>
+    <filter id="bloom" width="200%" height="200%" x="-50%" y="-50%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <g transform="translate(210 102) skewY(-12)" stroke="url(#edge)">
+    <rect x="-102" y="-29" width="158" height="102" rx="14" fill="url(#glass)" opacity=".32"/>
+    <rect x="-87" y="-44" width="158" height="102" rx="14" fill="url(#glass)" opacity=".66"/>
+    <rect x="-72" y="-59" width="158" height="102" rx="14" fill="#043533"/>
+    <rect x="-72" y="-59" width="158" height="102" rx="14" fill="url(#glass)" stroke-width="2"/>
+    <path d="M-72-32H86" opacity=".6"/>
+    <path d="M-43-49v-19m98 19v-19" stroke="#c5ffec" stroke-width="6"/>
+    <g stroke-width="8" stroke="#b1ffdf">
+      <path d="M-51-14h10m10 0h27M34 0h22m-97 13h31" opacity=".82"/>
+      <path d="M2 0h19M12 13h11M3-14h46M-20 0h8M-44 27h48" opacity=".3"/>
+    </g>
+  </g>
+  <circle cx="291" cy="130" r="30" fill="#12eaae" filter="url(#bloom)" opacity=".58"/>
+  <circle cx="291" cy="130" r="27" fill="#b5ffe6"/>
+  <path d="m280 131 7 7 14-16" stroke="#0e6156" stroke-width="4"/>
+</svg>
