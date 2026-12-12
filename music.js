@@ -203,9 +203,11 @@
     if (phase !== 'idle' && $('#star-echo').hidden) finish();
   });
   document.addEventListener('translate', () => status());
-  window.addEventListener('pagehide', () => {
+  function stopAudio() {
     silence();
     closePlayer();
     if (phase !== 'idle') finish();
-  });
+  }
+  document.addEventListener('wr-film-open', stopAudio);
+  window.addEventListener('pagehide', stopAudio);
 })();

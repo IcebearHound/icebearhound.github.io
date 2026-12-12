@@ -275,6 +275,33 @@ h3 { font-size: clamp(1.45rem, 2vw, 2rem); letter-spacing: -.04em; font-weight: 
 }
 .kind { color: var(--accent); font-weight: 550; font-size: .86rem; margin-bottom: .6rem; }
 .feature h3 { font-size: clamp(1.65rem, 2.9vw, 2.9rem); }
+.wr-trailer {
+  display: flex; position: relative; isolation: isolate; overflow: hidden;
+  margin-top: 1rem; padding: 1rem 1.15rem; min-height: 96px; align-items: center; gap: 1rem;
+  border-radius: 16px; border: 1px solid #80eace4d; background: #0b2835; color: #fff;
+}
+.wr-trailer img, .wr-trailer::before { position: absolute; right: 0; inset-block: 0; height: 100%; pointer-events: none; }
+.wr-trailer img { z-index: -2; width: 72%; object-fit: cover; object-position: 52% 37%; }
+.wr-trailer::before {
+  content: ""; width: 100%; z-index: -1;
+  background: linear-gradient(100deg, #124253, #0b2835 35%, #082135cc 49%, #0314230d 88%);
+}
+.wr-trailer svg {
+  width: 44px; height: 44px; padding: 10px; color: var(--accent); fill: currentColor; stroke: none;
+  background: #6fffe91c; border: 1px solid #87fce8a6; border-radius: 50%;
+}
+.wr-trailer strong, .wr-trailer small { display: block; }
+.wr-trailer strong { font-size: 1.12rem; letter-spacing: .04em; }
+.wr-trailer small { color: #bce6ea; margin-top: 3px; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.wr-trailer:hover, .wr-trailer:focus-visible { border-color: var(--accent); color: white; }
+.wr-trailer:is(:hover,:focus-visible) svg { color: #082330; background: var(--accent); }
+html:not(.reduced) .wr-trailer img { transition: transform .65s var(--ease); }
+html:not(.reduced) .wr-trailer:is(:hover,:focus-visible) img { transform: scale(1.06); }
+@media (max-width: 480px) {
+  .wr-trailer { padding: .8rem; gap: .7rem; min-height: 84px; }
+  .wr-trailer::before { background: linear-gradient(100deg, #104050, #082135ea 49%, #03142320 95%); }
+  .wr-trailer svg { width: 40px; height: 40px; }
+}
 .project-copy > h3 + p, .game-intro > h3 + p { color: #bdcadc; margin-top: 1rem; font-size: 1rem; line-height: 1.86; }
 .project-links { display: flex; align-items: center; flex-wrap: wrap; gap: .15rem 1.15rem; font-size: .92rem; font-weight: 600; padding-top: 1.25rem; }
 .project-links > span { font-size: .83rem; color: var(--muted); font-weight: 450; }
