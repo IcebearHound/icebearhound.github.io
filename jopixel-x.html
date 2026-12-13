@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040d1e">
+  <meta name="description" content="JoPixelEx X 10.0 inside0 更新手记：铅和钛、两台实验设备、太空服，以及从 V8.0 升级前要知道的事。" data-english="JoPixelEx X 10.0 inside0: lead and titanium, two experimental machines, spacesuits and what changed since V8.0.">
+  <title data-en="JoPixelEx X · 10.0 release notes">JoPixelEx X · 10.0 更新手记</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./jopixel-x.css">
+  <script defer src="./language.js"></script>
+  <script defer src="./jopixel-x.js"></script>
+</head>
+<body>
+  <main>
+    <div class="trail">
+      <a href="./index.html#jopixelex" data-local-page data-en="← Back to JoPixelEX">← 返回模组介绍</a>
+      <button id="lang" aria-label="Switch to English" data-en-aria-label="切换到中文" data-en="中文" hidden>EN</button>
+    </div>
+    <div class="cover">
+      <div class="intro">
+        <div class="edition" lang="en">Minecraft 1.12.2 · Forge</div>
+        <h1>JoPixelEx <em>X</em></h1>
+        <h2 data-en="10.0 release notes · inside0">10.0 更新手记 · inside0</h2>
+        <p data-en="I made the Moon before I made a spacesuit. In the build I forgot to write up in middle school, I added lead and titanium and tried to turn a 4 × 4 workbench into a sewing table.">月球比太空服先来了好几个版本。初中时漏写日志的这一版里，我加了铅和钛，还试着把一张 4 × 4 的工作台当成缝纫台。</p>
+        <a data-local-page href="./index.html#recipes" data-en="Open the recipe book →">翻开合成手册 →</a>
+      </div>
+      <figure class="wardrobe" hidden>
+        <div class="turntable" role="group" aria-label="护甲预览，拖动或按左右方向键旋转" data-en-aria-label="Armor preview. Drag or use the left and right arrows to rotate." tabindex="0">
+          <div class="suit" aria-hidden="true"></div>
+        </div>
+        <div class="outfits" role="group" aria-label="选择护甲" data-en-aria-label="Choose armor">
+          <button data-suit="lead" aria-pressed="false" data-en="Lead">铅甲</button>
+          <button data-suit="titanium" aria-pressed="false" data-en="Titanium">钛甲</button>
+          <button data-suit="space" aria-pressed="true" data-en="Space">太空服</button>
+        </div>
+        <figcaption data-en="Drag or use ← → to rotate · Mod textures">拖动或按 ← → 旋转 · 原贴图试穿</figcaption>
+      </figure>
+    </div>
+    <article>
+      <div class="tally" aria-label="工作台配方对比" data-en-aria-label="Crafting recipe comparison">
+        <div><small data-en="V8.0 recipes">V8.0 配方</small><b>101</b></div>
+        <div><small data-en="Added">新增</small><b>+29</b></div>
+        <div><small data-en="Removed">移除</small><b>−14</b></div>
+        <div><small data-en="X recipes">X 版配方</small><b>116</b></div>
+      </div>
+      <p class="basis" data-en="Reconstructed by comparing V8.0 and inside0 files, without running Minecraft. Totals count crafting JSON files only, not smelting or machine code. All 87 shared recipes retain their patterns and yields.">这份手记根据 V8.0 和 inside0 两个模组包补写，未在游戏中实测。上面只统计普通合成配方文件，不含熔炉和机器逻辑。两版共有的 87 张配方，材料、摆法和产量都没变。</p>
+      <aside>
+        <strong data-en="Before opening an old save">打开旧存档之前</strong>
+        <p data-en="The mod ID changed from jpe8 to jpex. I found no automatic remapping for old entries. Keep a backup, use a separate profile and try a fresh world first.">模组 ID 从 jpe8 改为 jpex，没有找到旧 ID 的自动迁移逻辑。原来的方块和物品可能无法识别。先备份存档，用独立配置开新世界测试，别直接覆盖旧档。</p>
+      </aside>
+
+      <section>
+        <h2><i>01</i><span data-en="Two new ores and a frozen lake">两种新矿和一湖冻结熔岩</span></h2>
+        <div class="entry">
+          <img src="./assets/jopixel/items/leadOre.png" alt="">
+          <div>
+            <h3 data-en="Lead · 11 new recipes">铅 · 11 张新配方</h3>
+            <p data-en="Lead veins can start at Y 1–116 in the Overworld, with 20 attempts per chunk. The harvest level is 1. A normal drop gives three portions of lead dust. Smelting an intact ore block gives one instead. The dust makes tools and armor, and nine portions pack into a reversible block.">主世界每个区块尝试生成 20 次铅矿，起点在 Y=1–116，采集等级为 1。普通开采掉 3 份铅粉；如果拿到完整的铅矿石，放进熔炉只出 1 份。铅粉可以直接做工具和护甲，9 份压成一个铅块，也能拆回来。</p>
+          </div>
+        </div>
+        <div class="entry">
+          <img src="./assets/jopixel/items/tiOre.png" alt="">
+          <div>
+            <h3 data-en="Titanium and its alloy · 12 new recipes">钛与钛合金 · 12 张新配方</h3>
+            <p data-en="Titanium veins start deeper, at Y 1–14, with two attempts per Overworld chunk. The harvest level is 4. An intact ore block smelts into one ingot. Nine ingots make a reversible titanium block. Tools and armor use alloy instead: put one aluminum ingot beside one titanium ingot to get one alloy.">钛矿更深，主世界每区块只尝试 2 次，起点在 Y=1–14，采集等级为 4。完整的钛矿石可烧出 1 块钛锭，9 锭与 1 个钛块可以互换。做工具和护甲用的是钛合金：铝锭与钛锭各 1 块并排放，合成 1 块。</p>
+            <p class="issue" data-en="Known issue: the titanium drop routine returns one aluminum ore block. It never supplies the titanium ore that the furnace recipe expects.">已知问题：钛矿的普通掉落写成了 1 块铝矿石。熔炉配方虽然存在，直接挖钛矿却拿不到它要的原料。</p>
+          </div>
+        </div>
+        <div class="entry">
+          <img src="./assets/jopixel/items/lava.png" alt="">
+          <div>
+            <h3 data-en="Frozen Lava">冻结熔岩 · FrozenLava</h3>
+            <p data-en="A new fluid with a bucket and lake generation in the Overworld. Despite the name, it is still a liquid. The HL Maker checks for a regular lava bucket instead.">新增一种能装桶的流体，会在主世界尝试生成湖泊。名字里虽然有「冻结」，它仍然是液体。下面那台合金炉检查的是普通岩浆桶，用的并不是它。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><i>02</i><span data-en="Two machines, two experiments">两台设备，两次试验</span></h2>
+        <p data-en="Both blocks have crafting recipes. The operations inside them are experimental: their code runs as the interface opens, but I found no recalculation when the ingredients change.">两台设备各有一张普通合成配方。设备内部的加工流程还在试验阶段：打开界面时会调用处理代码，但没找到放入材料后重新计算的逻辑。</p>
+        <div class="entry">
+          <img src="./assets/jopixel/items/maker.png" alt="">
+          <div>
+            <h3 data-en="HL Maker Block">HL 合金炉 · HL Maker Block</h3>
+            <p data-en="Surround a furnace with eight diamonds. The prototype takes aluminum and titanium in either order and one lava bucket. It is meant to produce one alloy and return the empty bucket. The ordinary alloy recipe needs no lava.">用 8 颗钻石围住熔炉。按代码里的设计，前两格放铝锭和钛锭，顺序不限，第三格放岩浆桶。预期产出 1 块钛合金，退回空桶。普通工作台上的合金配方不用岩浆。</p>
+          </div>
+        </div>
+        <div class="entry">
+          <img src="./assets/jopixel/items/workbench.png" alt="">
+          <div>
+            <h3 data-en="High Level Workbench">高级工作台 · High Level Workbench</h3>
+            <p data-en="Put a crafting table in the middle instead. On the experimental 4 × 4 grid, twelve blocks of Human Made Wool surround four titanium alloys. The intended result is one Space Suit M, a material rather than wearable armor.">把中心换成工作台。按 4 × 4 的实验布局，外圈 12 格放人造羊毛，中间 4 格放钛合金，预期得到 1 份 Space Suit M。这是太空服的材料，不能直接穿。</p>
+            <p data-en="Human Made Wool and Leab Pad appear in the creative inventory. Neither has a normal crafting or smelting recipe in this build.">创造物品栏里还多了人造羊毛和 Leab Pad（包内原名）。这一版没找到它们的普通合成或熔炼配方。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><i>03</i><span data-en="A spacesuit in four pieces">一套太空服，四张配方</span></h2>
+        <p data-en="Once you have Space Suit M, all four pieces have ordinary crafting recipes. The full set takes 24 units. Getting the material in survival is the unresolved step.">有了 Space Suit M，四件护甲都有普通工作台配方，整套用 24 份。生存模式下还没打通的，是前面取得材料的那一步。</p>
+        <ul class="parts">
+          <li><img src="./assets/jopixel/items/spaceHead.png" alt=""><span data-en="Helmet">头盔</span><b>×5</b></li>
+          <li><img src="./assets/jopixel/items/spaceBody.png" alt=""><span data-en="Chestplate">胸甲</span><b>×8</b></li>
+          <li><img src="./assets/jopixel/items/spaceLegs.png" alt=""><span data-en="Leggings">护腿</span><b>×7</b></li>
+          <li><img src="./assets/jopixel/items/spaceBoots.png" alt=""><span data-en="Boots">靴子</span><b>×4</b></li>
+        </ul>
+        <p data-en="The Moon still uses a lunar soil frame and an osmanthus key. No spacesuit check was added. Hot pot still makes the Underworld key, and the seven advancements keep their original conditions.">登月还是用月壤搭门框、桂花做传送器，没有新增穿戴检查。火锅也照样能做炼狱传送器，原来的 7 项成就保留了触发条件。</p>
+      </section>
+
+      <section>
+        <h2><i>04</i><span data-en="What changed or disappeared">旧物品和生存改动</span></h2>
+        <ul class="changes">
+          <li data-en="The old pink alloy ore, ingots, block, gear and alloy beef are gone. The 14 retired recipes include nine for gear, four for converting dust, ingots and blocks, and one for beef. The old smelting recipe is gone too.">移除了旧粉红合金矿石、锭、块、装备和合金牛肉。撤下的 14 张配方里，装备占 9 张，粉末、锭和块之间的双向转换占 4 张，合金牛肉占 1 张。旧矿石的熔炼配方也移除了。</li>
+          <li data-en="Pink alloy dust and its ore are separate items and still exist. The longer Moon key recipe still calls for two portions of dust.">粉红合金粉末矿石和粉红合金粉末是另一组物品，仍然保留。月球传送器的复杂配方还要用 2 份粉末。</li>
+          <li data-en="Copper and aluminum now drop one ore block each instead of ingots. Smelt the ore for ingots. Uranium ore’s harvest level changed from 3 to 2.">铜矿和铝矿不再直接掉锭，改为各掉 1 块对应的矿石，再进熔炉烧成锭。铀矿石的采集等级从 3 调到 2。</li>
+          <li data-en="The login tip about boiling water remains, but logging in no longer gives you a free drink.">登录时还会提示先做水瓶、烧水喝，但不再额外送一份纯净水。</li>
+          <li data-en="The archive now includes a second armor texture layer for the Mid-Autumn leggings.">资源包里补上了中秋护腿使用的第二层护甲贴图。</li>
+        </ul>
+      </section>
+      <details>
+        <summary data-en="Build and comparison notes">版本依据与核对位置</summary>
+        <p data-en="The package metadata and Forge annotation identify JoPixelEx X 10.0 for Minecraft 1.12.2. “inside0” is the filename tag. The archive timestamp, 2021-03-12, is not a confirmed release date. Changes are relative to V8.0, with namespace and recipe group names normalized.">mcmod.info 和 Forge 注解都标明 JoPixelEx X 10.0，适配 Minecraft 1.12.2。inside0 取自文件名。包内文件时间为 2021-03-12，不作为公开发布日期。以 V8.0 为对照，比较配方时统一了命名空间和分组名。</p>
+        <p data-en="Recipe and advancement data: assets/jpex/recipes and assets/jpex/advancements. For titanium, compare BlockTitaniumOre.getDrops in the BlockCustom inner class with RecipeTitaniumOreSmelting. The experimental layouts come from ProcedureHLmakerP and ProcedureHLWKBGUIP.">配方和成就见 assets/jpex/recipes 与 assets/jpex/advancements。钛矿掉落与熔炼分别见 BlockTitaniumOre 的内部类 BlockCustom.getDrops 和 RecipeTitaniumOreSmelting。两套实验流程见 ProcedureHLmakerP 与 ProcedureHLWKBGUIP。</p>
+      </details>
+      <div class="trail">
+        <a href="./index.html#jopixelex" data-local-page data-en="← Back to JoPixelEX">← 返回模组介绍</a>
+        <a href="./index.html#recipes" data-local-page data-en="Recipe book →">合成手册 →</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

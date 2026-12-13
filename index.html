@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040e22">
-  <meta name="description" content="IcebearHound（白熊苍狗）的个人主页。探索科研波形可视化、跨设备通信、开发工具、三维重建、原创音乐与《我的世界》模组 JoPixelEX。">
+  <meta name="description" content="IcebearHound（白熊苍狗）的个人主页。探索科研波形可视化、跨设备通信、开发工具、三维重建、原创音乐与《我的世界》模组 JoPixelEX。" data-english="IcebearHound’s portfolio of research software, developer tools, networking, 3D reconstruction, original music and the JoPixelEX Minecraft mod.">
   <meta property="og:title" content="IcebearHound · 白熊苍狗">
   <meta property="og:image" content="https://icebearhound.github.io/assets/aurora.webp">
-  <title>IcebearHound · 白熊苍狗</title>
+  <title data-en="IcebearHound · Software &amp; Music">IcebearHound · 白熊苍狗</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./assets/aurora.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./jopixel.css">
+  <script defer src="./language.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./landscape.js"></script>
   <script defer src="./music.js"></script>
@@ -276,16 +277,16 @@
             <div class="motes"></div>
           </div>
           <div class="mod-copy">
-            <p class="mod-meta" lang="en">Minecraft 1.12.2 <span>×</span> Forge <i></i> 2020–2021</p>
+            <p class="mod-meta" lang="en">Minecraft 1.12.2 <span>×</span> Forge <i></i> X · 10.0 inside0</p>
             <h3><img src="./assets/jopixel/wordmark.svg" width="455" height="84" alt="JoPixelEX" loading="lazy"></h3>
             <div class="mod-story" aria-live="polite">
-              <p data-en="One summer in middle school, my friends and I ran a Minecraft server. To keep survival interesting, I made my first mod. It started with a pink alloy. Somehow, hot pot became the key to another dimension.">初中时，我和朋友趁暑假开了个《我的世界》服务器。生存玩久了，想添点新花样，就试着做了第一个模组。从一块粉色合金开始，后来连火锅都能拿来开传送门了。</p>
-              <p hidden data-en="For the Mid-Autumn Festival, I added mooncakes, then a whole Moon. In V8.0, lunar soil forms the portal frame, and a sprig of osmanthus makes the key. I named the landing achievement “Armstrong.”">做中秋更新时，除了月饼，我还把月球做成了一个维度。到了 V8.0，用月壤搭门框，再用一枝桂花合成传送器，就能去月球。登月成就叫「阿姆斯特朗」。</p>
-              <p hidden data-en="A pot of beef and lettuce, two magma blocks and a bucket of water. That was my hot pot recipe. In V8.0, put the hot pot back on the crafting table to make a key to the crimson forests of the Underworld.">把牛肉、生菜、岩浆块和一桶水摆上工作台，能做出两锅火锅。留一锅吃，另一锅放回工作台，做成炼狱传送器。门那头是一片绯红色的树林。</p>
+              <p data-en="One summer in middle school, my friends and I ran a Minecraft server. I made my first mod to spice up survival. I started with a pink alloy. By the time I got to X, I was trying to sew a spacesuit out of wool and titanium alloy.">初中那年暑假，我和朋友开了个《我的世界》服务器。想给生存添点花样，我试着做了第一个模组。起初只加了一种粉色合金，到了 X 版，已经在琢磨怎么用人造羊毛和钛合金缝太空服了。</p>
+              <p hidden data-en="For the Mid-Autumn Festival, I added mooncakes, then a whole Moon. The portal still takes a lunar soil frame and a key made from a sprig of osmanthus. The spacesuit came later, in X. The portal works without it.">做中秋更新时，除了月饼，我还把月球做成了一个维度。用月壤搭门框，一枝桂花就能做传送器。太空服是 X 版才加的，不穿也能去月球。</p>
+              <p hidden data-en="Beef, lettuce, two magma blocks and a bucket of water make two hot pots. Eat one and put the other back on the crafting table. It becomes a key to the crimson forests of the Underworld.">把牛肉、生菜、岩浆块和一桶水摆上工作台，能做出两锅火锅。留一锅吃，另一锅放回工作台，做成炼狱传送器。门那头是一片绯红色的树林。</p>
             </div>
             <div class="mod-links">
               <a href="#recipes" class="button"><svg aria-hidden="true"><use href="#book"/></svg><span data-en="Recipe book">翻开合成手册</span></a>
-              <a class="link" href="https://archives.mcbbs.co/read.php?tid=1110765" target="_blank" rel="noopener noreferrer"><span data-en="MCBBS post">MCBBS 原帖</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+              <a class="link" href="./jopixel-x.html" data-local-page><span data-en="10.0 notes">10.0 更新手记</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
           </div>
           <div class="places" hidden>
@@ -305,9 +306,10 @@
           <div class="workbench">
             <div class="inventory">
               <div class="shelves" role="group" aria-label="配方分类" data-en-aria-label="Recipe categories">
-                <button data-en="Kitchen">日常料理</button>
-                <button data-en="Mid-Autumn">中秋特辑</button>
-                <button data-en="Exploration">生存探索</button>
+                <button data-en="X Lab">X 工坊</button>
+                <button data-en="Kitchen">料理</button>
+                <button data-en="Festival">中秋</button>
+                <button data-en="Explore">探索</button>
               </div>
               <div class="items" role="group" aria-label="选择配方" data-en-aria-label="Choose a recipe"></div>
             </div>
@@ -319,13 +321,14 @@
               </div>
               <div class="ingredients"></div>
               <div class="recipe-copy" aria-live="polite" aria-atomic="true">
+                <strong class="prototype" data-en="4 × 4 · Prototype" hidden>4 × 4 · 实验示意</strong>
                 <h4></h4>
                 <p></p>
                 <button class="link" id="continue-recipe"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
               </div>
             </div>
           </div>
-          <p class="credit" data-en="24 recipes from JoPixelEX V8.0 · Original mod textures with illustrated base ingredients">收录 JoPixelEX V8.0 的 24 张配方。模组物品沿用当年的贴图，原版材料为示意图。</p>
+          <p class="credit" data-en="JoPixelEx X 10.0 · 31 crafting recipes and one experimental layout. Original mod textures with illustrated base ingredients.">选自 JoPixelEx X 10.0：31 张普通合成配方和 1 张高级工作台实验示意。模组物品沿用原贴图，原版材料为示意图。</p>
         </section>
         <section class="badges" aria-labelledby="badges-title" hidden>
           <h3 id="badges-title" data-en="Advancements">成就图鉴</h3>
@@ -352,9 +355,12 @@
           <section class="releases" aria-labelledby="versions-title">
             <div class="mod-heading">
               <h3 id="versions-title" data-en="Version notes">版本手记</h3>
-              <a class="link" href="https://gitee.com/IcebearHound/JPE" target="_blank" rel="noopener noreferrer"><span data-en="Gitee archive">Gitee 存档</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+              <div class="archive-links">
+                <a class="link" href="https://archives.mcbbs.co/read.php?tid=1110765" target="_blank" rel="noopener noreferrer"><span data-en="MCBBS post">MCBBS 原帖</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+                <a class="link" href="https://gitee.com/IcebearHound/JPE" target="_blank" rel="noopener noreferrer"><span data-en="Old builds">旧版存档</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
             </div>
-            <details open>
+            <details>
               <summary><b>V0.1–0.4</b><span data-en="More pink alloy than diamonds">粉色合金比钻石还多</span></summary>
               <p data-en="The first build added pink alloy and a set of gear. I kept adjusting how often it spawned. In V0.2 it was easier to find than diamonds. By V0.3 it was almost gone. It took until V0.4 to get it about right.">第一版只有粉色合金和一套装备。为了调矿石的生成概率，我改了好几版。V0.2 时比钻石还多，V0.3 又几乎挖不到。到了 V0.4，才终于在日志里写下「正常」。</p>
             </details>
@@ -381,6 +387,11 @@
             <details>
               <summary><b>V8.0</b><span data-en="Back to the crimson forest">重回绯红森林</span></summary>
               <p data-en="I rebuilt the Underworld, made its crimson logs usable for planks, stairs and fences, and simplified the portal recipes. I also fixed a small but important bug: you could finally eat the egg yolk and pork floss mooncake.">重做了炼狱，绯红原木能做木板、楼梯和栅栏了，传送器的配方也简单了不少。还有一条重要修复：蛋黄肉松月饼终于能吃了。</p>
+            </details>
+            <details open>
+              <summary><b>X · 10.0</b><span data-en="A spacesuit for the Moon">给月球配一套太空服</span></summary>
+              <p data-en="In inside0, the old pink alloy gear gave way to lead and titanium. I added four pieces of space armor and two machines. One detail I missed: titanium ore drops aluminum ore. The 4 × 4 workbench is still a prototype.">翻出当年没写日志的 inside0，才发现粉色合金装备已经换成了铅和钛，还多了两台设备和太空服四件套。有个小疏漏：钛矿挖出来是铝矿石。那张 4 × 4 的高级工作台也还停在试验阶段。</p>
+              <a class="link" href="./jopixel-x.html" data-local-page><span data-en="Try on the armor &amp; read the notes">试穿三套护甲，查看完整更新手记</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             </details>
           </section>
           <section class="siblings" aria-labelledby="siblings-title">

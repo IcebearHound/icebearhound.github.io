@@ -3,37 +3,6 @@
   const $ = selector => document.querySelector(selector);
   root.classList.add('js');
 
-  // Translate text nodes in place, keeping focus, links and interactive state intact.
-  const strings = [...document.querySelectorAll('[data-en]')].map(node => [node, node.textContent]);
-  const labels = [...document.querySelectorAll('[data-en-aria-label]')].map(node => [node, node.getAttribute('aria-label')]);
-  const zhTitle = document.title;
-  const description = $('meta[name="description"]');
-  const zhDescription = description.content;
-  const lang = $('#lang');
-  const preference = 'icebear-portfolio-language';
-  let initial = new URL(location.href).searchParams.get('lang');
-  if (!['zh-CN', 'en'].includes(initial)) {
-    try { initial = localStorage.getItem(preference); } catch {}
-  }
-
-  function translate(english) {
-    root.lang = english ? 'en' : 'zh-CN';
-    document.title = english ? 'IcebearHound · Software & Music' : zhTitle;
-    description.content = english ? 'IcebearHound’s portfolio of research software, developer tools, networking, 3D reconstruction, original music and the JoPixelEX Minecraft mod.' : zhDescription;
-    for (const [node, zh] of strings) node.textContent = english ? node.dataset.en : zh;
-    for (const [node, zh] of labels) node.setAttribute('aria-label', english ? node.dataset.enAriaLabel : zh);
-    document.dispatchEvent(new Event('translate'));
-  }
-  lang.hidden = false;
-  lang.addEventListener('click', () => {
-    translate(root.lang !== 'en');
-    try { localStorage.setItem(preference, root.lang); } catch {}
-    const url = new URL(location.href);
-    url.searchParams.set('lang', root.lang);
-    try { history.replaceState(null, '', url); } catch {}
-  });
-  if (initial === 'en') translate(true);
-
   const motion = $('#motion');
   const system = matchMedia('(prefers-reduced-motion: reduce)');
   let reduce = false;

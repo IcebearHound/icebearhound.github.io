@@ -5,6 +5,24 @@
     <path id="shine" fill="#e7fcff" d="M2 6h2v5h1v2H4v-1H3V8H2zm4 2h1v3H6z"/>
     <path id="cut" d="M2 6h2V4h3V3h6v1h1v2h1v5h-2v1h-3v1H3v-1H1V8h1z"/>
   </defs>
+  <g id="diamond">
+    <path fill="#177b98" d="M1 6h1V4h2V2h8v2h2v2h1v2h-2v2h-2v2H9v2H7v-2H5v-2H3V8H1z"/>
+    <path fill="#56e8ed" d="M2 6h1V4h2V3h6v1h2v2h1v1h-2v2h-2v2H9v1H7v-2H5V8H3V7H2z"/>
+    <path fill="#d5fffb" d="M3 5h2V4h2v1H6v1H5v1H3zm4 2h3v2H9v2H8V9H7z"/>
+    <path fill="#21b4cc" d="M9 3h2v2h1v1h-2V5H9zM5 7h2v3H6V9H5zm6 0h2v1h-2z"/>
+  </g>
+  <g id="table">
+    <path fill="#703c25" d="M1 1h14v14H1z"/>
+    <path fill="#d99450" d="M2 2h12v12H2z"/>
+    <path fill="#89412b" d="M3 3h10v10H3z"/>
+    <path fill="#ffbb6d" d="M4 4h2v2H4zm3 0h2v2H7zm3 0h2v2h-2zM4 7h2v2H4zm3 0h2v2H7zm3 0h2v2h-2zM4 10h2v2H4zm3 0h2v2H7zm3 0h2v2h-2z"/>
+  </g>
+  <g id="furnace">
+    <path fill="#646978" d="M1 1h14v14H1z"/>
+    <path fill="#bfc7cf" d="M1 1h14v2H2v5H1zm2 6h10v1H3zm-1 5h2v2H2zm10 0h2v2h-2z"/>
+    <path fill="#333541" d="M3 3h10v3H3zm0 8h1V9h8v2h1v2H3z"/>
+    <path fill="#0e1221" d="M4 4h8v1H4zm1 7h6v2H5z"/>
+  </g>
   <g id="raw">
     <use xlink:href="#cut" y="1" fill="#9f4141"/><use xlink:href="#cut" fill="#ffb5a5"/>
     <path fill="#de5051" d="M2 9h1V7h2V5h3V4h4v1h1v2h-3v1H8v2H7v2H4v-1H2zm7 1h2V8h3v2h-2v1H9z"/>

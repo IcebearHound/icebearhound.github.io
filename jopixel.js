@@ -146,9 +146,35 @@
     syncLight();
   }).observe(cover);
 
-  // JoPixelEX V8.0 shaped recipes. Each group of three slots is one row;
-  // short patterns can be placed anywhere on the table. A dash is an empty slot.
+  // JoPixelEx X 10.0: shaped recipes, plus the 16-slot ProcedureHLWKBGUIP
+  // layout. A dash is an empty slot; short patterns start at the top left.
   const shelves = [
+    [
+      ['spaceSuit', '太空服材料', 'Suit fabric', 1, 'wool wool wool wool wool tiAlloy tiAlloy wool wool tiAlloy tiAlloy wool wool wool wool wool',
+        '人造羊毛包住四块钛合金。代码里的产物叫 Space Suit M，是做太空服的材料。这一步还没在游戏里验证。',
+        'Wrap four titanium alloys in synthetic wool. The code calls the output Space Suit M. This step is untested in game.', 'spaceHead'],
+      ['tiAlloy', '钛合金', 'Ti alloy', 1, 'aluminum titanium',
+        '铝锭和钛锭并排放就行。普通工作台上就能合成，不必给合金炉添岩浆。',
+        'Put aluminum and titanium ingots side by side. A regular crafting table works, no lava required.', 'spaceSuit'],
+      ['workbench', '高级工作台', 'High-level bench', 1, 'diamond diamond diamond diamond table diamond diamond diamond diamond',
+        '八颗钻石围住工作台。做出这张台子用的是普通配方，台子上的 4 × 4 合成还在试验。',
+        'Ring a crafting table with eight diamonds. The bench has a regular recipe, but its 4 × 4 grid is experimental.', 'spaceSuit'],
+      ['maker', 'HL 合金炉', 'HL Maker', 1, 'diamond diamond diamond diamond furnace diamond diamond diamond diamond',
+        '把中间换成熔炉。原本想让它用一桶岩浆把铝和钛熔成合金，再退回空桶。这套流程还没实机验证。',
+        'Use a furnace at the center. The prototype uses lava to fuse aluminum and titanium, returning the bucket. Untested in game.', 'tiAlloy'],
+      ['spaceHead', '太空头盔', 'Helmet', 1, 'spaceSuit spaceSuit spaceSuit spaceSuit - spaceSuit',
+        '头盔用五份材料。把头盔、胸甲、护腿和靴子都算上，整套刚好要二十四份。',
+        'The helmet takes five pieces of fabric. Add the chestplate, leggings and boots and the whole suit takes 24.', 'spaceBody'],
+      ['spaceBody', '太空胸甲', 'Space vest', 1, 'spaceSuit - spaceSuit spaceSuit spaceSuit spaceSuit spaceSuit spaceSuit spaceSuit',
+        '第一排中间留空，其他格子都填满。八份材料，四件里数它用得最多。',
+        'Leave just the top middle slot open. The chestplate uses eight pieces, more than any other part.', 'spaceLegs'],
+      ['spaceLegs', '太空护腿', 'Leggings', 1, 'spaceSuit spaceSuit spaceSuit spaceSuit - spaceSuit spaceSuit - spaceSuit',
+        '上面三格做腰带，两侧各向下延伸两格。护腿一共用七份材料。',
+        'Three across the belt, two more down each side. Seven pieces of fabric make the leggings.', 'spaceBoots'],
+      ['spaceBoots', '太空靴', 'Boots', 1, 'spaceSuit - spaceSuit spaceSuit - spaceSuit',
+        '最后四份，左右各叠两格。其实不穿太空服，搭好门框、备好传送器也能登月。',
+        'Stack two pieces on each side. The Moon portal works even without these boots.', 'lunar']
+    ],
     [
       ['hotpot', '火锅', 'Hot pot', 2, 'raw raw raw lettuce lettuce lettuce magma waterBucket magma',
         '岩浆块在两边，水桶放中间。一次出两锅，其中一锅可以拿去开门。',
@@ -159,9 +185,9 @@
       ['tea', '茶饮', 'Tea', 1, 'water leaves',
         '把水烧开得到纯净水，再配一片自己种的茶叶。喝下去会短暂获得「JOJO」效果。',
         'Boil water, then add homegrown tea leaves. Drinking it gives you a brief JOJO effect.'],
-      ['beef', '合金牛肉', 'Alloy beef', 10, 'alloy alloy alloy alloy steak alloy alloy alloy alloy',
-        'V0.2 就有了粉色合金牛肉。把熟牛肉围起来，一块变十块。',
-        'Pink alloy beef goes back to V0.2. Surround one steak with ingots and out come ten.'],
+      ['lettuceSeed', '生菜种子', 'Lettuce seed', 1, 'lettuce',
+        '生菜最初叫「白菜」。V7.0 修复了堆叠问题，顺便给它换了名字。',
+        'Lettuce used to be called cabbage. I renamed it in V7.0 while fixing a stacking bug.', 'burger'],
       ['grinder', '研磨机', 'Grinder', 1, 'iron flint iron iron iron iron',
         '五块铁锭围住一块燧石。接下来就可以把熟肉磨成月饼馅了。',
         'Five iron ingots around a piece of flint. Now you can grind cooked meat for mooncakes.', 'floss'],
@@ -186,8 +212,8 @@
         '上面红豆，下面鸡蛋，能做三个月饼胚。吃下做好的豆沙月饼会解锁「思乡」。',
         'Red beans above and eggs below make three filled pastries. Eat a finished red bean mooncake to earn “Homesick”.'],
       ['flossCake', '肉松月饼胚', 'Floss filling', 1, 'floss floss floss dough dough dough henEgg henEgg henEgg',
-        '把红豆换成肉松。虽然摆了三个胚，V8.0 的这张配方只出一个。',
-        'Swap red beans for meat floss. Even with three portions of dough, this V8.0 recipe yields just one.'],
+        '把红豆换成肉松。虽然摆了三个胚，这张配方只出一个。',
+        'Swap red beans for meat floss. Even with three portions of dough, this recipe yields just one.'],
       ['egg', '彩蛋', 'Dyed egg', 1, '- dye - dye henEgg dye - dye -',
         '鸡蛋放正中，四周用染料围起来。多做几颗，就能给月饼上色。',
         'Place an egg at the center with dye on four sides. Make a few more to color a mooncake.', 'colorCake'],
@@ -203,32 +229,33 @@
     ],
     [
       ['portal', '炼狱传送器', 'Infernal key', 1, 'hotpot',
-        'V8.0 简化了配方。一锅火锅变成一把钥匙，连物品栏里的图标也没换。',
-        'V8.0 simplified this to just one hot pot. The key even kept the same inventory icon.', 'ember'],
+        '一锅火锅变成一把钥匙，连物品栏里的图标也没换。',
+        'One hot pot becomes a key. It even keeps the same inventory icon.', 'ember'],
       ['lunar', '月球传送器', 'Lunar key', 1, 'flower',
-        '一枝桂花就是最简单的做法。门框在 V8.0 改成了月壤，不再需要中秋宝石块。',
-        'One sprig of osmanthus is the short recipe. In V8.0 lunar soil replaced blocks of festival gems in the frame.', 'moon'],
+        '一枝桂花就能合成传送器。另一张配方还用到了粉红合金粉末、两种月饼和矿物。',
+        'One sprig of osmanthus is enough. The longer recipe still uses pink alloy dust, two kinds of mooncake and minerals.', 'moon'],
       ['helmet', '铜头盔', 'Copper helm', 1, 'copper copper copper copper - copper',
-        '铜在 V7.1 加入。按当时的设定，铜比铁常见，做出的装备也比铁制的稍弱。',
-        'Copper arrived in V7.1 as a common metal with gear a little weaker than iron.'],
+        '现在挖铜矿掉的是矿石，不再直接掉铜锭。先去熔炉烧出五块铜锭，再来做头盔。',
+        'Copper now drops as ore rather than ingots. Smelt five ingots before making the helmet.'],
       ['pick', '铝镐', 'Aluminum pick', 1, 'aluminum aluminum aluminum - stick - - stick -',
-        '铜和铝在同一版加入。我把铝制装备放在了铁制装备的上一级。',
-        'Aluminum arrived alongside copper. I put aluminum gear one tier above iron.'],
+        '和铜一样，铝矿现在也要先烧成锭。多留一块，还能和钛锭合成钛合金。',
+        'Like copper, aluminum ore now needs smelting. Save an extra ingot to mix with titanium.', 'tiAlloy'],
       ['chest', '中秋胸甲', 'Festival vest', 1, 'gem - gem gem gem gem gem gem gem',
         '中秋宝石不光能做工具。当时还给它做了一整套金灿灿的护甲。',
         'Festival gems went into more than tools. I made a whole set of golden armor for them.'],
-      ['block', '粉色合金块', 'Alloy block', 1, 'alloy alloy alloy alloy alloy alloy alloy alloy alloy',
-        '把最早加入模组的粉色合金攒成一块。需要时，放回工作台又能拆出九块锭。',
-        'Pack the very first alloy in the mod into a block. It breaks back down into nine ingots.'],
-      ['lettuceSeed', '生菜种子', 'Lettuce seed', 1, 'lettuce',
-        '生菜最初叫「白菜」。V7.0 修复了堆叠问题，顺便给它换了名字。',
-        'Lettuce used to be called cabbage. I renamed it in V7.0 while fixing a stacking bug.', 'burger'],
+      ['leadBlock', '铅块', 'Lead block', 1, 'lead lead lead lead lead lead lead lead lead',
+        '一块铅矿掉三份铅粉，挖三块就够压成一个铅块。需要用铅时还能拆回来。',
+        'One ore drops three portions of lead dust. Three ores fill the grid. The block unpacks into nine portions.'],
+      ['tiBlock', '钛块', 'Ti block', 1, 'titanium titanium titanium titanium titanium titanium titanium titanium titanium',
+        '钛块用的是钛锭，不是钛合金。这个版本有个小问题：普通开采钛矿，掉的却是铝矿石。',
+        'The block takes titanium ingots, not alloy. A quirk in this build: mining titanium ore drops aluminum ore.', 'tiAlloy'],
       ['peanutSeed', '花生种子', 'Peanut seed', 1, 'peanut',
         '留一颗花生做种子。收成里拿出八颗，就可以给下一批月饼备油了。',
         'Save a peanut for planting. Eight from the next harvest will make oil for mooncakes.', 'oil']
     ]
   ];
   const base = {
+    diamond: ['钻石', 'Diamond'], table: ['工作台', 'Crafting table'], furnace: ['熔炉', 'Furnace'],
     raw: ['生牛肉', 'Raw beef'], magma: ['岩浆块', 'Magma block'], waterBucket: ['水桶', 'Water bucket'],
     bread: ['面包', 'Bread'], potato: ['土豆', 'Potato'], steak: ['熟牛肉', 'Steak'],
     iron: ['铁锭', 'Iron ingot'], flint: ['燧石', 'Flint'], bucket: ['空桶', 'Bucket'],
@@ -237,9 +264,10 @@
   };
   const names = {
     ...base, lettuce: ['生菜', 'Lettuce'], water: ['纯净水', 'Purified water'], leaves: ['茶', 'Tea leaves'],
-    alloy: ['粉色合金锭', 'Pink ingot'], peanut: ['花生', 'Peanut'], bean: ['红豆', 'Red bean'],
+    wool: ['人造羊毛', 'Synthetic wool'], titanium: ['钛锭', 'Titanium ingot'], lead: ['铅粉', 'Lead dust'],
+    peanut: ['花生', 'Peanut'], bean: ['红豆', 'Red bean'],
     badFloss: ['腐烂的肉松', 'Spoiled floss'], flower: ['桂花', 'Osmanthus'], copper: ['铜锭', 'Copper ingot'],
-    aluminum: ['铝', 'Aluminum'], gem: ['中秋宝石', 'Festival gem']
+    aluminum: ['铝锭', 'Aluminum ingot'], gem: ['中秋宝石', 'Festival gem']
   };
   const recipes = new Map();
   shelves.forEach((shelf, group) => {
@@ -287,7 +315,11 @@
     }
     const counts = new Map();
     matrix.replaceChildren();
-    for (let i = 0; i < 9; i++) {
+    const prototype = id === 'spaceSuit';
+    matrix.classList.toggle('advanced', prototype);
+    $('.prototype').hidden = !prototype;
+    const capacity = prototype ? 16 : 9;
+    for (let i = 0; i < capacity; i++) {
       const slot = document.createElement('div');
       const key = slots[i];
       if (key && key !== '-') {
@@ -318,7 +350,7 @@
     nextStep.hidden = !next;
     if (next) {
       nextStep.firstElementChild.textContent = recipes.has(next)
-        ? local('接着做', 'Next: ') + label(next)
+        ? local('查看', 'View: ') + label(next)
         : next === 'moon' ? local('去月球看看', 'Visit the Moon') : local('去炼狱看看', 'Visit the Underworld');
     }
   }
@@ -336,11 +368,11 @@
     select(others[Math.floor(Math.random() * others.length)]);
   });
   $('.mod-links .button').addEventListener('click', () => {
-    select({home: 'hotpot', moon: 'lunar', ember: 'portal'}[cover.dataset.place]);
+    select({home: 'spaceSuit', moon: 'lunar', ember: 'portal'}[cover.dataset.place]);
   });
   document.addEventListener('translate', () => select(current));
   $('#recipes').hidden = false;
-  select('hotpot');
+  select('spaceSuit');
 
   const badges = [...games.querySelectorAll('.badge-list button')];
   const notes = [...games.querySelectorAll('.badge-info p')];

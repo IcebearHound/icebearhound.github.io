@@ -1,0 +1,110 @@
+main { --gold: #ffda8a; width: min(90%, 1100px); margin: auto; }
+.trail { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding-block: 1.15rem; font-size: .95rem; color: #c4d4ea; }
+.trail > * { display: inline-flex; min-height: 44px; align-items: center; }
+.trail button { justify-content: center; min-width: 44px; border: 1px solid var(--line); border-radius: 50%; }
+.trail > :hover, .intro a:hover { color: var(--accent); }
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 1.5rem;
+  border: 1px solid var(--line);
+  padding: 1.8rem 6%;
+  background: linear-gradient(90deg,#06132bf5,#06132b9e 45%,transparent 75%),
+    linear-gradient(0deg,#040e27 1%,transparent 40%),url("./assets/jopixel/moon.webp") 72% center / cover;
+}
+.intro { width: 56%; max-width: 30rem; padding-block: 1.5rem; }
+.edition { letter-spacing: .13em; text-transform: uppercase; font-size: .81rem; font-weight: 650; color: var(--gold); }
+h1 { font-size: clamp(3.3rem,6.6vw,5.25rem); letter-spacing: -.06em; margin: .25em 0 .12em; }
+h1 em { font-style: normal; color: var(--gold); }
+.intro h2 { font-size: clamp(1.2rem,2vw,1.62rem); letter-spacing: -.01em; }
+.intro p { margin-top: 1.45rem; font-size: 1.04rem; line-height: 1.85; color: #e0edff; text-shadow: 0 2px 5px #040d1e; }
+.intro a { margin-top: 1.1rem; display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-weight: 640; }
+
+/* One em on the model is one pixel in the mod's 64 × 32 armor atlases. */
+.wardrobe { width: 38%; min-width: 17rem; text-align: center; }
+.turntable { position: relative; cursor: grab; touch-action: pan-y; user-select: none; font-size: 8px; height: 39em; }
+.turntable:active { cursor: grabbing; }
+.turntable::before {
+  content: ""; position: absolute; width: 29em; height: 6em; left: 50%; bottom: .5em;
+  transform: translateX(-50%); border-radius: 50%; border: 1px solid #9decff88;
+  background: radial-gradient(ellipse,#03102cff 16%,#1f498baa 56%,#b0fbffb0);
+  box-shadow: 0 0 20px #43ddff66, inset 0 0 16px #7afaffad;
+}
+.suit, .suit div { position: absolute; }
+.suit { left: 50%; top: 50%; isolation: isolate; }
+.suit i {
+  position: absolute; image-rendering: pixelated;
+  background-color: #10243c; background-image: var(--layers); background-size: 64em 32em; background-repeat: no-repeat;
+}
+.suit .visor { background-color: #122343; background-image: var(--layers),linear-gradient(135deg,#52c9ee,#174465 52%,#16395e 53%,#4686a4); background-size: 64em 32em,cover; }
+.outfits { display: inline-flex; gap: .2rem; padding: 4px; border-radius: 2rem; background: #03102ad9; border: 1px solid #d5e9ff44; }
+.outfits button { font-size: .9rem; padding-inline: .95rem; min-height: 40px; border-radius: 2rem; font-weight: 620; }
+.outfits [aria-pressed=true] { color: #051020; background: var(--accent); }
+.outfits [aria-pressed=false]:hover { color: var(--accent); }
+figcaption { color: #c4d9f2; margin-top: .7rem; font-size: .82rem; }
+
+article { max-width: 46rem; margin: auto; font-size: 1.04rem; line-height: 1.9; color: #c3d1e5; overflow-wrap: anywhere; text-wrap: pretty; }
+.tally { display: grid; grid-template-columns: repeat(4,1fr); margin: 2.75rem 0 1rem; text-align: center; }
+.tally div + div { border-left: 1px solid var(--line); }
+.tally b { display: block; margin-top: .36rem; font-size: clamp(1.6rem,3vw,2.2rem); line-height: 1.25; color: white; font-variant-numeric: tabular-nums; }
+.tally div:nth-child(2) b, h2 i, .parts b { color: var(--accent); }
+.tally div:nth-child(3) b { color: #ffa896; }
+.basis { font-size: .9rem; color: var(--muted); }
+aside { margin-top: 1.5rem; border-left: 3px solid var(--gold); padding: 1rem 1.4rem; background: #ffdc8e0a; font-size: .97rem; }
+aside strong { color: var(--gold); }
+section { margin-block: 3rem; padding-top: 2.3rem; border-top: 1px solid var(--line); }
+article h2 { display: flex; gap: .9rem; align-items: baseline; color: white; font-size: clamp(1.4rem,2.55vw,1.85rem); margin-bottom: 1.3rem; letter-spacing: -.025em; }
+h2 i { font-style: normal; font-size: .71em; font-variant-numeric: tabular-nums; }
+.entry { display: flex; gap: 1.3rem; margin-top: 2rem; }
+.entry img, .parts img { width: 48px; height: 48px; image-rendering: pixelated; filter: drop-shadow(0 4px 3px #02081866); }
+article h3 { font-size: 1.13rem; margin-bottom: .6rem; letter-spacing: 0; color: #f3f8ff; }
+.entry p + p { margin-top: .75rem; }
+.issue { color: var(--gold); }
+.parts { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: .8rem; margin: 1.4rem 0; padding: 1.3rem 0; background: var(--panel); border-radius: 1rem; font-size: .95rem; text-align: center; }
+.parts img { display: block; margin: 0 auto .6rem; }
+.parts b { margin-left: .4em; }
+.changes { padding-left: 1.2rem; }
+.changes li + li { margin-top: .85rem; }
+.changes li::marker { color: var(--accent); }
+article details { border-bottom: 1px solid var(--line); }
+article .trail { margin-bottom: 2rem; }
+@media (max-width: 880px) {
+  .cover { padding-inline: 4%; }
+  .intro p, article { font-size: 1rem; }
+  .turntable { font-size: 7px; }
+  .intro { width: 51%; }
+}
+@media (max-width: 720px) {
+  .cover {
+    flex-direction: column; padding: 0 6% 1.5rem;
+    background: linear-gradient(#06132b,#06132b05 50%,#06132b) bottom / 100% 23rem no-repeat,
+      #06132b url("./assets/jopixel/moon.webp") 81% bottom / auto 23rem no-repeat;
+  }
+  .intro, .wardrobe { width: 100%; min-width: 0; }
+  .intro { padding: 1.8rem 0 0; }
+  h1 { font-size: clamp(2.5rem,9vw,3.65rem); }
+  .intro p { margin-top: 1rem; font-size: .95rem; }
+  .intro a { margin-top: .3rem; }
+  .turntable { font-size: 6px; }
+  .outfits button { font-size: .83rem; padding-inline: .8rem; }
+  .tally { margin-top: 2rem; }
+  .tally small { font-size: .8rem; }
+  .entry { gap: .85rem; display: grid; grid-template-columns: 36px 1fr; align-items: center; }
+  .entry div { display: contents; }
+  .entry h3 { margin: 0; font-size: 1.05rem; }
+  .entry p { grid-column: 1/-1; }
+  .entry p + p { margin: 0; }
+  .entry img, .parts img { width: 36px; height: 36px; }
+  .parts { font-size: .82rem; gap: .25rem; }
+  .parts:lang(en) b { display: block; margin: 0; }
+  .trail { font-size: .86rem; padding-block: .65rem; }
+  section { margin-block: 2.2rem; padding-top: 1.8rem; }
+}
+@media print {
+  :root, main * { background: white; color: black !important; }
+  .trail, .wardrobe, .intro a { display: none; }
+  .intro, main, article { width: 100%; max-width: none; }
+  .cover, .intro { padding: 0; }
+  .entry, aside, .parts { break-inside: avoid; }
+}
