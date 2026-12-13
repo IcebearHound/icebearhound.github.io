@@ -2,7 +2,7 @@ main { --gold: #ffda8a; width: min(90%, 1100px); margin: auto; }
 .trail { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding-block: 1.15rem; font-size: .95rem; color: #c4d4ea; }
 .trail > * { display: inline-flex; min-height: 44px; align-items: center; }
 .trail button { justify-content: center; min-width: 44px; border: 1px solid var(--line); border-radius: 50%; }
-.trail > :hover, .intro a:hover { color: var(--accent); }
+.trail > :hover, .notes-intro a:hover { color: var(--accent); }
 .cover {
   display: flex;
   align-items: center;
@@ -13,13 +13,13 @@ main { --gold: #ffda8a; width: min(90%, 1100px); margin: auto; }
   background: linear-gradient(90deg,#06132bf5,#06132b9e 45%,transparent 75%),
     linear-gradient(0deg,#040e27 1%,transparent 40%),url("./assets/jopixel/moon.webp") 72% center / cover;
 }
-.intro { width: 56%; max-width: 30rem; padding-block: 1.5rem; }
+.notes-intro { width: 56%; max-width: 30rem; padding-block: 1.5rem; }
 .edition { letter-spacing: .13em; text-transform: uppercase; font-size: .81rem; font-weight: 650; color: var(--gold); }
 h1 { font-size: clamp(3.3rem,6.6vw,5.25rem); letter-spacing: -.06em; margin: .25em 0 .12em; }
 h1 em { font-style: normal; color: var(--gold); }
-.intro h2 { font-size: clamp(1.2rem,2vw,1.62rem); letter-spacing: -.01em; }
-.intro p { margin-top: 1.45rem; font-size: 1.04rem; line-height: 1.85; color: #e0edff; text-shadow: 0 2px 5px #040d1e; }
-.intro a { margin-top: 1.1rem; display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-weight: 640; }
+.notes-intro h2 { font-size: clamp(1.2rem,2vw,1.62rem); letter-spacing: -.01em; }
+.notes-intro p { margin-top: 1.45rem; font-size: 1.04rem; line-height: 1.85; color: #e0edff; text-shadow: 0 2px 5px #040d1e; }
+.notes-intro a { margin-top: 1.1rem; display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-weight: 640; }
 
 /* One em on the model is one pixel in the mod's 64 × 32 armor atlases. */
 .wardrobe { width: 38%; min-width: 17rem; text-align: center; }
@@ -71,9 +71,9 @@ article details { border-bottom: 1px solid var(--line); }
 article .trail { margin-bottom: 2rem; }
 @media (max-width: 880px) {
   .cover { padding-inline: 4%; }
-  .intro p, article { font-size: 1rem; }
+  .notes-intro p, article { font-size: 1rem; }
   .turntable { font-size: 7px; }
-  .intro { width: 51%; }
+  .notes-intro { width: 51%; }
 }
 @media (max-width: 720px) {
   .cover {
@@ -81,11 +81,11 @@ article .trail { margin-bottom: 2rem; }
     background: linear-gradient(#06132b,#06132b05 50%,#06132b) bottom / 100% 23rem no-repeat,
       #06132b url("./assets/jopixel/moon.webp") 81% bottom / auto 23rem no-repeat;
   }
-  .intro, .wardrobe { width: 100%; min-width: 0; }
-  .intro { padding: 1.8rem 0 0; }
+  .notes-intro, .wardrobe { width: 100%; min-width: 0; }
+  .notes-intro { padding: 1.8rem 0 0; }
   h1 { font-size: clamp(2.5rem,9vw,3.65rem); }
-  .intro p { margin-top: 1rem; font-size: .95rem; }
-  .intro a { margin-top: .3rem; }
+  .notes-intro p { margin-top: 1rem; font-size: .95rem; }
+  .notes-intro a { margin-top: .3rem; }
   .turntable { font-size: 6px; }
   .outfits button { font-size: .83rem; padding-inline: .8rem; }
   .tally { margin-top: 2rem; }
@@ -103,8 +103,8 @@ article .trail { margin-bottom: 2rem; }
 }
 @media print {
   :root, main * { background: white; color: black !important; }
-  .trail, .wardrobe, .intro a { display: none; }
-  .intro, main, article { width: 100%; max-width: none; }
-  .cover, .intro { padding: 0; }
+  .trail, .wardrobe, .notes-intro a { display: none; }
+  .notes-intro, main, article { width: 100%; max-width: none; }
+  .cover, .notes-intro { padding: 0; }
   .entry, aside, .parts { break-inside: avoid; }
 }
