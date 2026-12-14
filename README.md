@@ -20,7 +20,8 @@ python -m http.server 8000 --bind 127.0.0.1
 - `styles.css`：响应式布局、插画裁切、过渡和滚动动效。
 - `language.js`：主页、游戏展厅和模组手记共用的中英文切换，`data-local-page` 链接保留语言。标题用 `data-en`，页面描述用 `data-english`。
 - `site.js`：导航、动态效果偏好和合成波形区间尺。波形仅为交互示意。
-- [WR 项目卡](https://icebearhound.github.io/#waveformreviewer)的封面 `assets/one-beat.webp` 使用原生懒加载。《一拍之间》的播放器和两档 MP4 由同一域名下的 `/WaveformReviewer/film/` 提供。点击后才请求视频，打开时通过 `wr-film-open` 停止站内音频。播放器脚本不可用时，链接直接打开1080p60 短片。
+- [WR 项目卡](https://icebearhound.github.io/#waveformreviewer)：`assets/wr-logo.svg` 来自 [WR 的品牌图标](https://icebearhound.github.io/WaveformReviewer/brand.svg)。`wr-field.svg` 和 `wr-heart.svg` 与内联 SVG 组成动态插画。轨道与区间尺共用 0–1000 毫秒的 A、B 位置；关闭动效后仍可拖动标记或用方向键调整。
+- 《一拍之间》的封面 `assets/one-beat.webp` 使用原生懒加载。播放器和两档 MP4 由同一域名下的 `/WaveformReviewer/film/` 提供。点击后才请求视频，打开时通过 `wr-film-open` 停止站内音频。播放器脚本不可用时，链接直接打开 1080p60 短片。
 - `landscape.js`：三幅风景、切换手势、粒子和着色器。动效区域按 1672 × 941 原图的归一化坐标定位，更换构图时需同步调整。无 WebGL 时保留插画切换。
 - `music.js`：Web Audio 环境音、网易云播放器及星间回响。歌曲 ID 来自列表链接，仅展开时加载一个播放器。游戏支持触屏、鼠标和 1–5 键，Esc 退出。
 - `jopixel.js`、`jopixel.css`：游戏页签、维度插画、合成手册和成就图鉴。[游戏区](https://icebearhound.github.io/#games)默认展示精选游戏，保留 [JoPixelEX](https://icebearhound.github.io/#jopixelex)、[合成手册](https://icebearhound.github.io/#recipes) 和 [星间回响](https://icebearhound.github.io/#star-echo) 的直达链接。
@@ -43,7 +44,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ## 发布检查
 
 1. 检查手机与桌面的中英文版、三幅风景、菜单和减少动态效果。
-2. 拖动 A、B 标记并检查毫秒差值；打开项目演示、仓库与下载链接。
+2. 拖动 A、B 标记，检查插画光点、区间高亮和毫秒差值同步变化；打开宣传片、项目演示、仓库与下载链接。
 3. 切换音乐播放器并收起，确认没有叠播；在星间回响内测试重试、退出和切换页签。检查合成手册中 4 × 4 实验布局 → 太空服四件 → 月球、火锅 → 炼狱传送器 → 炼狱的联动，以及成就切换。打开更新手记，检查三套护甲切换、拖动与方向键旋转、中英文往返。
 4. 从首页两张 PC 海报进入展厅，试用滑动和方向键切换，检查 99.9 MHz 锁频、报时、两种来电的开门判断、重试和 Esc 退出。逐一打开三款小游戏，确认与海报对应。
 5. 发布源为 `main` 分支根目录，保留 `.nojekyll`。推送后确认 Pages 部署成功并复查公开主页和展厅。

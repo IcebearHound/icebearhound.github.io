@@ -11,11 +11,11 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./assets/aurora.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
   <link rel="stylesheet" href="./jopixel.css">
   <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
-  <script defer src="./site.js"></script>
+  <script defer src="./site.js?v=3"></script>
   <script defer src="./landscape.js"></script>
   <script defer src="./music.js"></script>
   <script defer src="./jopixel.js?v=2"></script>
@@ -105,9 +105,54 @@
       <article class="feature reveal" id="waveformreviewer" aria-labelledby="waveform-title">
         <div class="project-copy">
           <p class="kind" data-en="Research tool  ·  Web">科研工具 · Web</p>
-          <h3 id="waveform-title" lang="en">WaveformReviewer</h3>
+          <h3 id="waveform-title" lang="en"><img src="./assets/wr-logo.svg" width="56" height="56" alt="">WaveformReviewer</h3>
           <p data-en="Review ECG and EGM signals in the browser. Overlay predicted and reference waveforms, inspect individual samples and measure intervals.">在浏览器中审查 ECG 与 EGM 信号，叠加参考波形与预测结果，把误差定位到采样点。</p>
           <div class="project-links"><a class="button" href="https://icebearhound.github.io/WaveformReviewer/" target="_blank" rel="noopener noreferrer"><span data-en="Try the demo">打开交互演示</span><svg aria-hidden="true"><use href="#out"/></svg></a><span data-en="Synthetic data · No sign-in">合成示例 · 无需登录</span></div>
+        </div>
+        <div class="wr-visual">
+          <svg class="wr-art" viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="wr-light">
+                <stop stop-color="#37dfff" stop-opacity="0"/>
+                <stop offset=".24" stop-color="#56f7ed"/>
+                <stop offset=".43" stop-color="#fff"/>
+                <stop offset=".57" stop-color="#fff"/>
+                <stop offset=".78" stop-color="#64ddff"/>
+                <stop offset="1" stop-color="#59aaff" stop-opacity="0"/>
+              </linearGradient>
+              <path id="wr-amber" pathLength="100" d="M0 62C125 44 119 188 262 134S454 198 543 135C591 101 596 78 640 86"/>
+              <path id="wr-current" pathLength="100" d="M0 146C78 185 114 72 203 111Q225 121 251 121H280L302 84L326 154L346 115H382C453 115 476 59 538 94S608 151 640 136"/>
+              <path id="wr-arc" pathLength="1000" d="M130 157C136 191 226 196 332 176C438 156 517 111 510 79"/>
+            </defs>
+            <image href="./assets/wr-field.svg" width="640" height="240"/>
+            <use href="#wr-amber" stroke="#ffc594" stroke-width="1.5" opacity=".75"/>
+            <use class="wr-spark wr-echo" href="#wr-amber" stroke="#ffe6bf" stroke-width="5"/>
+            <image class="wr-heart" href="./assets/wr-heart.svg" x="208" y="16" width="224" height="208"/>
+            <use class="wr-current" href="#wr-current" stroke="url(#wr-light)" stroke-width="2.5"/>
+            <use class="wr-spark" href="#wr-current" stroke="#fff" stroke-width="4"/>
+            <use href="#wr-arc" stroke="#8efeff" stroke-width="1" opacity=".4"/>
+            <g class="wr-selection">
+              <use class="wr-span" href="#wr-arc" stroke-width="2"/>
+              <use class="wr-a" href="#wr-arc" stroke-width="8"/>
+              <use class="wr-b" href="#wr-arc" stroke-width="8"/>
+            </g>
+          </svg>
+          <figure class="signal">
+            <div class="readout">
+              <span data-en="Reference">参考波形</span><span data-en="Prediction">预测波形</span><output for="a b">350 ms</output>
+            </div>
+            <div class="plot">
+              <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+                <path class="reference"/><path class="prediction"/>
+              </svg>
+              <div class="interval" aria-hidden="true"><b>A</b><b>B</b></div>
+              <input type="range" min="0" max="1000" value="290" id="a" aria-label="起点 A，毫秒" data-en-aria-label="Start A in milliseconds">
+              <input type="range" min="0" max="1000" value="640" id="b" aria-label="终点 B，毫秒" data-en-aria-label="End B in milliseconds">
+            </div>
+            <figcaption data-en="Drag A and B to measure an interval · Illustration only">拖动 A、B 测量区间 · 仅为示意，非真实记录</figcaption>
+          </figure>
+        </div>
+        <div class="wr-more">
           <a class="wr-trailer" data-wr-film href="https://icebearhound.github.io/WaveformReviewer/film/one-beat-1080.mp4"
              target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="观看宣传片《一拍之间》，49 秒"
              data-en-aria-label="Watch One Beat, a 49-second film">
@@ -128,20 +173,6 @@
             <p class="public-note" data-en="The demo illustrates a research workflow; it does not establish clinical diagnostic capability or model performance.">演示仅用于研究工作流展示，不代表临床诊断能力或模型性能结论。</p>
           </details>
         </div>
-        <figure class="signal">
-          <div class="readout">
-            <span data-en="Reference">参考波形</span><span data-en="Prediction">预测波形</span><output for="a b">350 ms</output>
-          </div>
-          <div class="plot">
-            <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
-              <path class="reference"/><path class="prediction"/>
-            </svg>
-            <div class="interval" aria-hidden="true"><b>A</b><b>B</b></div>
-            <input type="range" min="0" max="1000" value="290" id="a" aria-label="起点 A，毫秒" data-en-aria-label="Start A in milliseconds">
-            <input type="range" min="0" max="1000" value="640" id="b" aria-label="终点 B，毫秒" data-en-aria-label="End B in milliseconds">
-          </div>
-          <figcaption data-en="Drag A and B to measure an interval · Illustration only">拖动 A、B 测量区间 · 仅为示意，非真实记录</figcaption>
-        </figure>
       </article>
       <div class="grid">
         <article class="project reveal">

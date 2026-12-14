@@ -102,12 +102,16 @@
   }
   $('.reference').setAttribute('d', trace(0, 1));
   $('.prediction').setAttribute('d', trace(-4, .83));
+  const visual = plot.closest('.wr-visual');
+  new IntersectionObserver(([entry]) => {
+    visual.classList.toggle('in-view', entry.isIntersecting);
+  }).observe(visual);
   const a = $('#a'), b = $('#b');
   function measure(event) {
     if (event?.target === a) a.value = Math.min(+a.value, +b.value - 100);
     else b.value = Math.max(+b.value, +a.value + 100);
-    plot.style.setProperty('--a', a.value / 10 + '%');
-    plot.style.setProperty('--b', b.value / 10 + '%');
+    visual.style.setProperty('--start', a.value);
+    visual.style.setProperty('--end', b.value);
     $('.readout output').value = b.value - a.value + ' ms';
   }
   plot.addEventListener('input', measure);

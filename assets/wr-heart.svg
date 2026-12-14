@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 208" fill="none" stroke-linejoin="round">
+  <defs>
+    <path id="heart" d="M112 51C86 5 23 13 15 65C7 114 57 155 105 190Q112 195 119 190C167 155 217 114 209 65C201 13 138 5 112 51Z"/>
+    <clipPath id="glass"><use href="#heart"/></clipPath>
+    <linearGradient id="body" x1=".18" y1="0" x2=".75" y2="1">
+      <stop stop-color="#72ffff"/>
+      <stop offset=".17" stop-color="#21b9c8"/>
+      <stop offset=".38" stop-color="#08689c"/>
+      <stop offset=".68" stop-color="#1b3f92"/>
+      <stop offset="1" stop-color="#639dff"/>
+    </linearGradient>
+    <radialGradient id="depth" cx=".47" cy=".52" r=".56">
+      <stop stop-color="#021943"/>
+      <stop offset=".58" stop-color="#082457" stop-opacity=".75"/>
+      <stop offset=".87" stop-color="#15befa" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#9dffff" stop-opacity=".55"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".27" y1="0" x2=".6" y2="1">
+      <stop stop-color="#eaffff"/>
+      <stop offset=".36" stop-color="#48ffd9"/>
+      <stop offset=".62" stop-color="#7dcdff"/>
+      <stop offset=".85" stop-color="#b3cdff"/>
+      <stop offset="1" stop-color="#f2ffff"/>
+    </linearGradient>
+    <linearGradient id="facet">
+      <stop stop-color="#9ffffa"/>
+      <stop offset=".48" stop-color="#72faff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#bef2ff"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <!-- Curved meridians and slices, mirrored across the two lobes. -->
+    <g id="mesh">
+      <path d="M112 51C64 -27 -53 62 112 194M112 51C59 -20 -28 63 112 194M112 51C56 -10 -4 63 112 194M112 51C59 3 16 68 112 194M112 51C63 13 35 73 112 194M112 51C68 24 51 74 112 194M112 51C74 32 65 79 112 194M112 51C81 39 77 87 112 194M112 51C90 44 89 93 112 194M112 51C100 49 101 100 112 194"/>
+      <path d="M9 53Q57 -6 112 52M9 57Q58 6 112 58M9 61Q58 18 112 65M9 66Q56 29 112 72M9 72Q55 43 112 79M9 78Q54 57 112 87M9 84Q53 72 112 95M9 90Q56 87 112 103M9 96Q59 101 112 111M9 102Q64 117 112 119M9 108Q70 131 112 127M9 114Q74 144 112 135M9 120Q80 157 112 143M9 126Q88 168 112 151M9 132Q91 178 112 159M9 138Q96 188 112 167M9 144Q101 195 112 175"/>
+    </g>
+  </defs>
+  <g transform="rotate(-8 112 106)">
+    <use href="#heart" stroke="#4dffff" stroke-width="8" opacity=".5" filter="url(#blur)"/>
+    <use href="#heart" fill="url(#body)"/>
+    <use href="#heart" fill="url(#depth)"/>
+    <g clip-path="url(#glass)">
+      <g stroke="url(#facet)" stroke-width=".82" opacity=".56">
+        <use href="#mesh"/>
+        <use href="#mesh" transform="translate(224 0) scale(-1 1)"/>
+      </g>
+      <path d="M17 83C33 6 96 33 112 51C91 3 12 -3 17 83M116 52C162 17 203 44 208 86C210 20 153 0 116 52" fill="#ccffff" opacity=".27"/>
+      <path d="M32 122Q70 157 112 174Q165 151 201 102Q173 161 112 196Z" fill="#79cfff" opacity=".22"/>
+      <path d="M21 78C18 26 79 6 110 51M118 46Q164 3 198 48M60 146Q100 186 112 186T166 149" stroke="#acfffd" stroke-width="9" filter="url(#blur)"/>
+      <path d="M30 51Q49 24 75 30M121 46Q145 24 168 29M100 181L110 187Q112 188 115 187L123 182" stroke="#efffff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <use href="#heart" stroke="url(#rim)" stroke-width="2.4"/>
+  </g>
+</svg>
