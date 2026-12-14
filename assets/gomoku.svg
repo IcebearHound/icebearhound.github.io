@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" fill="none">
+  <defs>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#73ffe0" stop-opacity=".48"/>
+      <stop offset=".5" stop-color="#148d90" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#00405a" stop-opacity=".6"/>
+    </linearGradient>
+    <radialGradient id="ink" cx=".33" cy=".22" r=".8">
+      <stop stop-color="#486081"/>
+      <stop offset=".48" stop-color="#11233b"/>
+      <stop offset="1" stop-color="#020919"/>
+    </radialGradient>
+    <radialGradient id="pearl" cx=".35" cy=".2" r=".86">
+      <stop stop-color="white"/>
+      <stop offset=".6" stop-color="#e1fffc"/>
+      <stop offset="1" stop-color="#78c4ce"/>
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0h24" stroke="#c7fff4" stroke-width="2"/>
+    </pattern>
+    <rect id="slab" x="-182" y="-182" width="364" height="364" rx="16"/>
+    <g id="black">
+      <circle r="10.5" fill="#031020" opacity=".8"/>
+      <circle cy="-4" r="10" fill="url(#ink)" stroke="#a0f9ef" stroke-opacity=".7"/>
+    </g>
+    <g id="white">
+      <circle r="10.5" fill="#063442" opacity=".8"/>
+      <circle cy="-4" r="10" fill="url(#pearl)" stroke="#eeffff"/>
+    </g>
+  </defs>
+  <g transform="translate(210 102) matrix(.73 -.075 .2 .41 0 0)">
+    <use href="#slab" x="-5" y="16" fill="#0a3146" stroke="#54dcca"/>
+    <use href="#slab" fill="url(#glass)" stroke="#adfff0" stroke-width="2.6"/>
+    <rect x="-168" y="-168" width="336" height="336" fill="url(#grid)" stroke="#c7fff4" opacity=".47"/>
+    <g fill="#c7fff4" opacity=".8">
+      <circle cx="-96" cy="-96" r="3"/><circle cx="96" cy="-96" r="3"/>
+      <circle cx="-96" cy="96" r="3"/><circle cx="96" cy="96" r="3"/>
+    </g>
+    <use href="#white" x="72" y="-72"/>
+    <use href="#black" x="48" y="-48"/>
+    <use href="#black" x="24" y="-48"/>
+    <use href="#black" x="-24" y="-24"/>
+    <use href="#black" x="24" y="-24"/>
+    <use href="#white" x="48" y="-24"/>
+    <use href="#black" x="-96"/>
+    <use href="#white" x="-72"/>
+    <use href="#white" x="-48"/>
+    <use href="#white" x="-24"/>
+    <use href="#white"/>
+    <use href="#black" x="24"/>
+    <use href="#black" x="48"/>
+    <use href="#black" x="-48" y="24"/>
+    <use href="#white" y="24"/>
+    <use href="#black" x="24" y="24"/>
+    <use href="#white" x="48" y="24"/>
+    <use href="#white" x="-72" y="48"/>
+    <use href="#black" x="0" y="48"/>
+    <use href="#white" x="72" y="48"/>
+    <use href="#black" x="96" y="72"/>
+    <circle cx="24" cy="-4" r="11" stroke="#76ffda" stroke-width="4"/>
+    <circle cx="24" cy="-4" r="9.5" stroke="#76ffda" stroke-width="7" opacity=".32"/>
+  </g>
+</svg>

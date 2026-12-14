@@ -398,7 +398,6 @@ html:not(.js) .game { display: none; }
 .signal figcaption { color: var(--muted); text-align: center; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1.5rem; }
 #projects .grid { margin-top: 1.5rem; }
-#coursework .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .project-copy { min-width: 0; overflow-wrap: anywhere; }
 .project-copy > h3 + p, .game-intro > h3 + p { text-wrap: pretty; }
 .project .project-copy > h3 + p:lang(zh-CN) { text-wrap: balance; }
@@ -429,6 +428,26 @@ html:not(.js) .game { display: none; }
 .time { --light: #06585d; --art: url("./assets/time.svg"); }
 .studio { --light: #422767; --art: url("./assets/studio.svg"); }
 .desktop { --light: #153d7a; --art: url("./assets/desktop.svg"); }
+.gomoku { --light: #075254; --art: url("./assets/gomoku.svg"); }
+.move-note {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  min-height: calc(44px + 1.25rem);
+  color: var(--muted);
+  font-size: .86rem;
+}
+.move-note::before {
+  content: "";
+  flex: none;
+  width: .65rem;
+  height: .65rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px #79f5df66;
+}
 @media (min-width: 661px) and (max-width: 1180px) {
   .project .project-links { column-gap: .7rem; font-size: .86rem; }
   .project .project-links a:not(.button) { gap: .1rem; }
@@ -533,13 +552,13 @@ footer .wrap > span { margin-right: auto; }
   .music-layout { gap: 6%; }
 }
 @media (min-width: 661px) and (max-width: 1030px) {
-  #projects .grid article:last-child {
+  .grid > .project:last-child:nth-child(odd) {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: 1fr 1.15fr;
     align-items: center;
   }
-  .art.time { height: 100%; border: 0; border-right: 1px solid var(--line); }
+  .grid > .project:last-child:nth-child(odd) .art { height: 100%; border: 0; border-right: 1px solid var(--line); }
 }
 @media (max-width: 790px) {
   .feature { grid-template-columns: 100%; gap: 2.5rem; }
@@ -568,7 +587,7 @@ footer .wrap > span { margin-right: auto; }
   .plot { height: 136px; }
   .readout { flex-wrap: wrap; }
   .readout output { font-size: .82rem; }
-  .grid, #coursework .grid { grid-template-columns: 100%; }
+  .grid { grid-template-columns: 100%; }
   .track-list li { gap: .7rem; font-size: .94rem; }
   .game .wrap { min-height: max(580px, 144vw); align-items: start; padding-top: 1rem; }
   .game { background: linear-gradient(var(--night), var(--night) 22%, #040d1eb0 36%, transparent 56%, transparent 82%, var(--night)), url("./assets/orbit.webp") 91% bottom / auto 72% no-repeat; }
