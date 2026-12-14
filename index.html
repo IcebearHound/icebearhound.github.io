@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040e22">
-  <meta name="description" content="IcebearHound（白熊苍狗）的个人主页。探索科研波形可视化、跨设备通信、开发工具、三维重建、原创音乐与《我的世界》模组 JoPixelEX。" data-english="IcebearHound’s portfolio of research software, developer tools, networking, 3D reconstruction, original music and the JoPixelEX Minecraft mod.">
+  <meta name="description" content="IcebearHound（白熊苍狗）的个人主页。探索科研波形可视化、跨设备通信、开发工具、三维重建、原创音乐、独立游戏与《我的世界》模组 JoPixelEX。" data-english="IcebearHound’s portfolio of research software, developer tools, networking, 3D reconstruction, original music, indie games and the JoPixelEX Minecraft mod.">
   <meta property="og:title" content="IcebearHound · 白熊苍狗">
   <meta property="og:image" content="https://icebearhound.github.io/assets/aurora.webp">
   <title data-en="IcebearHound · Software &amp; Music">IcebearHound · 白熊苍狗</title>
@@ -13,11 +13,13 @@
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./jopixel.css">
+  <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./landscape.js"></script>
   <script defer src="./music.js"></script>
-  <script defer src="./jopixel.js"></script>
+  <script defer src="./jopixel.js?v=2"></script>
+  <script defer src="./game-art.js"></script>
   <script async fetchpriority="low" src="https://icebearhound.github.io/WaveformReviewer/film/player.js?v=2"></script>
 </head>
 <body>
@@ -29,6 +31,8 @@
       <path fill="currentColor" stroke="none" d="M12 .5A11.8 11.8 0 0 0 8.27 23.49c.59.11.81-.26.81-.57v-2.19c-3.29.72-3.98-1.39-3.98-1.39-.54-1.36-1.31-1.73-1.31-1.73-1.07-.73.08-.72.08-.72 1.19.08 1.81 1.22 1.81 1.22 1.05 1.81 2.77 1.29 3.45.98.1-.77.41-1.29.75-1.58-2.63-.3-5.39-1.31-5.39-5.84 0-1.29.46-2.34 1.22-3.17-.12-.3-.53-1.5.12-3.13 0 0 .99-.32 3.25 1.21a11.16 11.16 0 0 1 5.92 0c2.25-1.53 3.24-1.21 3.24-1.21.65 1.63.24 2.83.12 3.13.76.83 1.22 1.88 1.22 3.17 0 4.54-2.77 5.54-5.4 5.83.43.37.81 1.09.81 2.2v3.22c0 .32.21.69.81.57A11.8 11.8 0 0 0 12 .5Z"/>
     </symbol>
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4.2" ry="9.8"/><path d="M2.2 12h19.6"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2.5"/><path d="M12 17.5V21m-4 0h8"/></symbol>
+    <symbol id="pad" viewBox="0 0 24 24"><path d="M7 5.5h10c3.2 0 4.3 4.6 5.1 9.5.7 4.8-2.3 5.8-5.2 2.6L15.5 16h-7l-1.4 1.6C4.2 20.8 1.2 19.8 1.9 15 2.7 10.1 3.8 5.5 7 5.5Z"/><path d="M5.3 11H10M7.65 8.65v4.7m7.3-1.15h.1m2.85-2.4h.1" stroke-width="2"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4a1 1 0 0 1 1.53-.85l12 8a1 1 0 0 1 0 1.7l-12 8A1 1 0 0 1 7 20Z"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
     <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5M3 7l9 5"/></symbol>
@@ -277,8 +281,65 @@
           <h2 id="games-title" data-en="Games">游戏</h2>
         </div>
         <div class="game-tabs" role="tablist" aria-labelledby="games-title" hidden>
-          <button id="mod-tab" role="tab" aria-controls="jopixelex" aria-selected="true"><svg aria-hidden="true"><use href="#cube"/></svg><span data-en="Minecraft mod">我的世界模组</span></button>
+          <button id="library-tab" role="tab" aria-controls="game-library" aria-selected="true"><svg aria-hidden="true"><use href="#pad"/></svg><span data-en="Featured">精选游戏</span></button>
+          <button id="mod-tab" role="tab" aria-controls="jopixelex" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#cube"/></svg><span data-en="Minecraft mod">我的世界模组</span></button>
           <button id="echo-tab" role="tab" aria-controls="star-echo" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Star Echo">星间回响</span></button>
+        </div>
+      </div>
+      <div class="wrap" id="game-library" role="tabpanel" aria-labelledby="library-tab">
+        <div class="shelf-head">
+          <h3><svg aria-hidden="true"><use href="#monitor"/></svg><span data-en="PC games">PC 游戏</span></h3>
+          <a class="link" data-local-page href="./games.html"><span data-en="Enter the gallery">进入游戏展厅</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="pc-shelf">
+          <a class="game-poster pc-poster air" data-local-page href="./games.html#dead-air">
+            <div data-art="air" aria-hidden="true"><img src="./assets/games/dead-air.webp" width="1860" height="846" loading="lazy" alt=""></div>
+            <div class="poster-label">
+              <h4 class="game-logo" lang="zh-CN">零点留声</h4>
+              <p class="game-subtitle" lang="en">Dead Air at Midnight</p>
+              <p data-en="Psychological horror">单人 · 心理惊悚</p>
+            </div>
+            <span class="launch"><span data-en="Interactive prologue">互动序章</span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="game-poster pc-poster floor" data-local-page href="./games.html#floor-protocol">
+            <div data-art="floor" aria-hidden="true"><img src="./assets/games/floor-protocol.webp" width="1860" height="846" loading="lazy" alt=""></div>
+            <div class="poster-label">
+              <h4 class="game-logo" lang="zh-CN">本层须知</h4>
+              <p class="game-subtitle" lang="en">Floor Protocol</p>
+              <p data-en="1–8 players · Mystery">1–8 人 · 协作悬疑</p>
+            </div>
+            <span class="launch"><span data-en="Interactive prologue">互动序章</span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+        <div class="shelf-head">
+          <h3><svg aria-hidden="true"><use href="#pad"/></svg><span data-en="Mini games">小游戏</span></h3>
+          <a class="link" data-local-page href="./games.html#mini-games"><span data-en="How to play">玩法介绍</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="mini-shelf">
+          <a class="game-poster mini-poster" href="https://icebearhound.github.io/RestaurantSim/" target="_blank" rel="noopener noreferrer">
+            <div data-art="restaurant" aria-hidden="true"><img src="./assets/games/restaurant.webp" width="960" height="640" loading="lazy" alt=""></div>
+            <div class="poster-label">
+              <h4 lang="en">RestaurantSim</h4>
+              <p data-en="Bistro management">灯火小馆 · 模拟经营</p>
+            </div>
+            <span class="launch"><span data-en="Play">试玩</span><svg aria-hidden="true"><use href="#out"/></svg></span>
+          </a>
+          <a class="game-poster mini-poster" href="https://icebearhound.github.io/CardCET-6/" target="_blank" rel="noopener noreferrer">
+            <div data-art="cards" aria-hidden="true"><img src="./assets/games/card-cet6.webp" width="960" height="640" loading="lazy" alt=""></div>
+            <div class="poster-label">
+              <h4 lang="en">CardCET-6</h4>
+              <p data-en="Vocabulary solitaire">六级词牌 · 词义分类</p>
+            </div>
+            <span class="launch"><span data-en="Play">试玩</span><svg aria-hidden="true"><use href="#out"/></svg></span>
+          </a>
+          <a class="game-poster mini-poster" href="https://icebearhound.github.io/above-the-fog/" target="_blank" rel="noopener noreferrer">
+            <div data-art="fog" aria-hidden="true"><img src="./assets/games/fog.webp" width="1136" height="640" loading="lazy" alt=""></div>
+            <div class="poster-label">
+              <h4 data-en="Above the Fog">雾线之上</h4>
+              <p data-en="Tower platformer">平台跳跃 · 云海攀塔</p>
+            </div>
+            <span class="launch"><span data-en="Play">试玩</span><svg aria-hidden="true"><use href="#out"/></svg></span>
+          </a>
         </div>
       </div>
       <div class="wrap" id="jopixelex" role="tabpanel" aria-labelledby="mod-tab">

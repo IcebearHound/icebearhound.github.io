@@ -89,6 +89,7 @@
 
   // Synthetic traces for the miniature interval tool, not patient records.
   const plot = $('.plot');
+  if (!plot) return;
   function trace(offset, amplitude) {
     let path = '';
     for (let x = 0; x <= 600; x++) {

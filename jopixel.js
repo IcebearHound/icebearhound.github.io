@@ -4,8 +4,7 @@
   const root = document.documentElement;
   const local = (zh, en) => root.lang === 'en' ? en : zh;
 
-  // Keep the two games addressable without scrolling away from the tabs on every switch.
-  const tabs = [...games.querySelectorAll('[role=tab]')];
+  const tabs = [...games.querySelectorAll('.game-tabs [role=tab]')];
   function rememberTab(tab) {
     const hash = '#' + tab.getAttribute('aria-controls');
     try { history.replaceState(history.state, '', hash); } catch {}
@@ -20,8 +19,9 @@
     games.dispatchEvent(new Event('gamechange'));
   }
   function restoreTab() {
-    if (location.hash === '#star-echo') showPanel(tabs[1]);
-    else if (['#games', '#jopixelex', '#recipes'].includes(location.hash)) showPanel(tabs[0]);
+    const id = {'#games': 'game-library', '#recipes': 'jopixelex'}[location.hash] || location.hash.slice(1);
+    const tab = tabs.find(button => button.getAttribute('aria-controls') === id);
+    if (tab) showPanel(tab);
   }
   $('.game-tabs').hidden = false;
   tabs.forEach((tab, index) => {
@@ -30,7 +30,8 @@
       rememberTab(tab);
     });
     tab.addEventListener('keydown', event => {
-      const next = {ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1}[event.key];
+      const count = tabs.length;
+      const next = {ArrowLeft: (index + count - 1) % count, ArrowRight: (index + 1) % count, Home: 0, End: count - 1}[event.key];
       if (next === undefined) return;
       event.preventDefault();
       tabs[next].focus();
@@ -38,6 +39,7 @@
     });
   });
   window.addEventListener('hashchange', restoreTab);
+  showPanel(tabs[0]);
   restoreTab();
 
   const cover = $('.mod-cover');
@@ -358,7 +360,7 @@
     const {next} = recipes.get(current);
     if (recipes.has(next)) return select(next, true);
     travel(next);
-    rememberTab(tabs[0]);
+    rememberTab($('#mod-tab'));
     $('.places [aria-pressed=true]').focus({preventScroll: true});
     $('#jopixelex').scrollIntoView();
   });
