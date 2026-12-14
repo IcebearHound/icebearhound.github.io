@@ -28,7 +28,9 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ### [游戏展厅](games.html)
 
-在 [零点留声](games.html#dead-air) 调频、送出报时，在 [本层须知](games.html#floor-protocol) 核对监控和短信。两段互动序章专为展厅编写，页面不分发 PC 游戏安装包。[小游戏](games.html#mini-games)海报打开各自的公开试玩页：[RestaurantSim](https://icebearhound.github.io/RestaurantSim/)、[CardCET-6](https://icebearhound.github.io/CardCET-6/)、[雾线之上](https://icebearhound.github.io/above-the-fog/)。
+在 [零点留声](games.html#dead-air) 调频、送出报时，在 [本层须知](games.html#floor-protocol) 核对监控和短信。两段互动序章专为展厅编写，无需登录。[小游戏](games.html#mini-games)海报打开各自的公开试玩页：[RestaurantSim](https://icebearhound.github.io/RestaurantSim/)、[CardCET-6](https://icebearhound.github.io/CardCET-6/)、[雾线之上](https://icebearhound.github.io/above-the-fog/)。
+
+WR 和《零点留声》的 Windows 下载入口指向各自仓库的 `/releases/latest`，需使用有仓库访问权限的 GitHub 账号。本站不托管安装包。《本层须知》首次发布正式版后，将 `games.html` 中 `#floor-protocol .release-row` 的未发布提示换成对应的下载入口。
 
 - `gallery.css` 和 `gallery.js` 控制宽幅场景、左右滑动、方向键、序章和按需开启的合成音效。主页与展厅共用 `games.css` 和 `game-art.js`。更换插画时同时检查两个页面的裁切、图片宽高和动画坐标。
 - `assets/games/` 下的 PC 海报和六级词牌是为展厅新绘的概念图；灯火小馆和雾线之上分别沿用游戏的[大厅](https://icebearhound.github.io/RestaurantSim/assets/scene.jpg)和[雾港](https://icebearhound.github.io/above-the-fog/web/dawn.jpg)插画。标题使用 Noto Serif SC 和 Noto Sans SC 的四字子集，见 [SIL OFL 1.1](assets/games/noto-LICENSE.txt)。
