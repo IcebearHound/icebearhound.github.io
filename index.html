@@ -265,11 +265,12 @@
           <div class="art gomoku" aria-hidden="true"></div>
           <div class="project-copy">
             <p class="kind" data-en="Game tree search · Fall 2024">博弈树搜索 · 2024 秋</p>
-            <h3 data-en="Gomoku AI">五子棋 AI</h3>
+            <h3><a href="https://github.com/IcebearHound/Five-In-a-row" target="_blank" rel="noopener noreferrer" data-en="Gomoku AI">五子棋 AI</a></h3>
             <p data-en="Play against the AI on a 15 × 15 board at four difficulty levels. Replay the game move by move to spot the turning point.">在 15 × 15 棋盘上与 AI 对弈，可选四档难度。赛后逐手回放，找出决定胜负的那一步。</p>
-            <p class="move-note" data-en="The marked stone blocks White’s four and gives Black an open four.">黑棋既挡住了白棋的四连，又形成了活四。</p>
+            <div class="project-links"><a href="https://github.com/IcebearHound/Five-In-a-row" target="_blank" rel="noopener noreferrer" data-en="View public source">查看公开源码</a></div>
             <details>
               <summary><span data-en="Technical notes">技术细节</span></summary>
+              <p class="move-note" data-en="The marked stone blocks White’s four and gives Black an open four.">图中圈出的黑棋既挡住了白棋的四连，又形成了活四。</p>
               <p data-en="The AI considers moves near existing stones and scores patterns of five intersections in four directions. Higher levels search more moves ahead. Alpha–beta pruning skips branches that cannot change the decision.">AI 在已有棋子附近筛选落点，沿横、竖和两条斜线，每五格一组给棋形打分。难度越高，AI 向前推演的步数越多。搜索时用 Alpha–Beta 剪枝跳过不影响选点的分支。</p>
               <div class="project-stack" role="group" aria-label="技术栈" data-en-aria-label="Technology stack"><span lang="en">C++</span><span lang="en">Minimax</span><span lang="en">Alpha–Beta</span></div>
             </details>

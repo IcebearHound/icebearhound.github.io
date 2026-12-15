@@ -488,11 +488,6 @@ html:not(.js) .game { display: none; }
   display: flex;
   align-items: center;
   gap: .6rem;
-  margin-top: auto;
-  padding-top: 1.25rem;
-  min-height: calc(44px + 1.25rem);
-  color: var(--muted);
-  font-size: .86rem;
 }
 .move-note::before {
   content: "";
