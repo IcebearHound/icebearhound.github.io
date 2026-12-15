@@ -478,6 +478,7 @@ html:not(.js) .game { display: none; }
   transition: transform .75s var(--ease);
 }
 .project:hover .art::after { transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.07); }
+.search { --light: #085366; --art: url("./assets/seekdb.svg"); }
 .network { --light: #064770; --art: url("./assets/link.svg"); }
 .quota { --light: #352776; --art: url("./assets/quota.svg"); }
 .time { --light: #06585d; --art: url("./assets/time.svg"); }
@@ -593,6 +594,10 @@ footer .wrap > span { margin-right: auto; }
 #motion[aria-pressed=true] i { background: #107664; }
 #motion[aria-pressed=true] i::before { translate: 14px; }
 
+@media (width > 1030px) {
+  #seekdb { grid-column: 1 / -1; flex-direction: row; }
+  #seekdb .art { width: 44%; height: auto; border: 0; border-right: 1px solid var(--line); }
+}
 @media (max-width: 1030px) {
   .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .feature { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
