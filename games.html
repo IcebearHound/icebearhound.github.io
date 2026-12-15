@@ -11,10 +11,12 @@
   <link rel="preload" href="./assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=3">
   <link rel="stylesheet" href="./games.css">
-  <link rel="stylesheet" href="./gallery.css">
+  <link rel="stylesheet" href="./gallery.css?v=2">
+  <link rel="stylesheet" href="./prologue.css">
   <script defer src="./language.js"></script>
   <script defer src="./site.js?v=2"></script>
-  <script defer src="./gallery.js"></script>
+  <script defer src="./prologue.js"></script>
+  <script defer src="./gallery.js?v=2"></script>
   <script defer src="./game-art.js"></script>
 </head>
 <body>
@@ -28,6 +30,15 @@
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4.2" ry="9.8"/><path d="M2.2 12h19.6"/></symbol>
     <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 8.5h4L12 4v16l-5-4.5H3Z"/></symbol>
     <symbol id="meters" viewBox="0 0 84 24"><path d="M1 12h15m4-3v6m4-9v12m4-8v4m4-11v18m4-13v8m4-14v20m4-17v14m4-10v6m4-9v12m4-8v4m4-7v10m4-7v4m4-2h15"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M7 3H4c-1 0-2 1-2 2a19 19 0 0 0 17 17q2 0 2-2v-3l-5-2-2 2a16 16 0 0 1-7-7l2-2Z"/></symbol>
+    <symbol id="tape" viewBox="0 0 24 24"><circle cx="7" cy="10" r="5"/><circle cx="17" cy="10" r="5"/><path d="M7 10h.1M17 10h.1M3 19h18m-14-4h10"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4M9 22h6"/></symbol>
+    <symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></symbol>
+    <symbol id="retry" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 9"/></symbol>
+    <symbol id="locked" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></symbol>
+    <symbol id="unlocked" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0m-5 8v2"/></symbol>
+    <symbol id="lift" viewBox="0 0 24 24"><path d="M3 21V3h18v18H3Zm9-18v18M6 12l2-3 2 3m4 0 2 3 2-3"/></symbol>
+    <symbol id="recording" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-13v16m4-10v4"/></symbol>
   </svg>
   <a class="skip button" href="#pc" data-en="Skip to games">跳至游戏</a>
   <header>
@@ -156,43 +167,59 @@
     </div>
   </footer>
 
-  <dialog id="radio" class="air" aria-labelledby="radio-title" aria-describedby="handover">
-    <form method="dialog"><button class="dismiss" aria-label="关闭序章" data-en-aria-label="Close prologue"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
-    <p class="channel" lang="en">Dead Air at Midnight <span>/ 23:59</span></p>
-    <h2 id="radio-title" data-en="Dongting Time Station">东汀授时台</h2>
-    <div class="scope">
-      <div><output for="dial">98.4</output> MHz <span id="lock" role="status"></span></div>
-      <svg viewBox="0 0 450 85" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
-    </div>
-    <div class="tuner">
-      <button aria-label="降低频率" data-en-aria-label="Tune down">−</button>
-      <div><input id="dial" type="range" min="970" max="1030" value="984" aria-label="接收频率" data-en-aria-label="Frequency" autofocus></div>
-      <button aria-label="提高频率" data-en-aria-label="Tune up">+</button>
-    </div>
-    <p class="clue" id="handover" data-en="“Tune the receiver to 99.9 MHz. Once the signal locks, send out the midnight chime for me.”">“调到 99.9 MHz，锁定信号，替我送出零点报时。”</p>
-    <button id="broadcast" class="button" disabled data-en="Broadcast">送出报时</button>
-    <div class="outcome" hidden>
-      <p class="receipt" data-en="00:00:00 · Signal sent">00:00:00 · 报时已送出</p>
-      <p id="echo-message" data-en="One second later, your own voice comes back through the receiver. “Don’t send it.”">一秒后，接收机里传来你自己的声音：“别送出去。”</p>
-      <button class="retry" aria-describedby="echo-message" data-en="Tune again">重新调频</button>
-    </div>
-  </dialog>
-  <dialog id="intercom" class="floor" aria-labelledby="intercom-title" aria-describedby="monitor-feed text-message caller">
-    <form method="dialog"><button class="dismiss" aria-label="关闭序章" data-en-aria-label="Close prologue"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
-    <p class="channel" lang="en">Floor Protocol <span>/ 07</span></p>
-    <h2 id="intercom-title" data-en="Call from Floor 7">七楼来电</h2>
-    <div class="camera" aria-hidden="true"><span>CAM 07</span></div>
-    <p class="visually-hidden" id="monitor-feed" data-en="The camera shows someone in a yellow raincoat on floor seven.">七楼监控里，有人穿着黄色雨衣。</p>
-    <p class="message" id="text-message"></p>
-    <p class="clue" id="caller" data-en="“I’m here to take over. Open up, will you?”">“我来接班了。麻烦开下门。”</p>
-    <div class="choice">
-      <button class="button secondary" data-en="Keep it shut" autofocus>不开门</button>
-      <button class="button" data-en="Open the door">开门</button>
-    </div>
-    <div class="outcome" hidden>
-      <p class="receipt"></p>
-      <p id="call-result"></p>
-      <button class="retry" aria-describedby="call-result" data-en="Next call">接听下一通</button>
+  <dialog id="prologue" aria-labelledby="episode">
+    <div class="booth">
+      <div class="booth-bar">
+        <h2 id="episode" class="game-logo" lang="zh-CN"></h2>
+        <span class="episode-en" lang="en"></span>
+        <button class="audio" aria-pressed="false" aria-label="环境音与序章音效" data-en-aria-label="Ambience and prologue sound" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#speaker"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15.5 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+          <span class="off" data-en="Sound off">声音已关</span><span class="on" data-en="Sound on">声音已开</span>
+        </button>
+        <form method="dialog"><button class="dismiss" aria-label="关闭序章" data-en-aria-label="Close prologue"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+      </div>
+      <div class="booth-body">
+        <div class="equipment">
+          <div class="feed">
+            <div class="still" role="img"></div>
+            <div class="objects" hidden>
+              <button class="handset" tabindex="-1" aria-label="接听电话" data-en-aria-label="Answer phone"></button>
+              <button class="crt" tabindex="-1" aria-label="查看监控" data-en-aria-label="Check monitor"></button>
+              <button class="reels" tabindex="-1" aria-label="倒带试听" data-en-aria-label="Rewind tape"></button>
+            </div>
+            <div class="osd"><span class="source"></span><span class="stamp"></span></div>
+            <p id="subtitle" role="status"></p>
+          </div>
+          <div class="instruments">
+            <div class="receiver">
+              <div class="meter">
+                <output for="dial"></output>
+                <svg viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+                <span id="lock" role="status"></span>
+              </div>
+              <div class="tuner">
+                <button aria-label="降低频率" data-en-aria-label="Tune down">−</button>
+                <div class="scale"><input id="dial" type="range" min="970" max="1030" value="984" aria-label="接收频率" data-en-aria-label="Frequency"></div>
+                <button aria-label="提高频率" data-en-aria-label="Tune up">+</button>
+              </div>
+            </div>
+            <div class="cameras" hidden>
+              <button id="hall"><svg aria-hidden="true"><use href="#monitor"/></svg><span data-en="Hallway">走廊监控</span></button>
+              <button id="elevator"><svg aria-hidden="true"><use href="#lift"/></svg><span data-en="Lift replay">电梯回放</span></button>
+              <button id="knock"><svg aria-hidden="true"><use href="#recording"/></svg><span data-en="Play knocks">敲门录音</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="story">
+          <div class="script" aria-live="polite" aria-atomic="true">
+            <p class="chapter"></p>
+            <h3 tabindex="-1"></h3>
+            <p class="narrative"></p>
+            <p class="instruction"></p>
+          </div>
+          <div class="decisions"></div>
+        </div>
+      </div>
     </div>
   </dialog>
 </body>

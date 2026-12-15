@@ -28,11 +28,12 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ### [游戏展厅](games.html)
 
-在 [零点留声](games.html#dead-air) 调频、送出报时，在 [本层须知](games.html#floor-protocol) 核对监控和短信。两段互动序章专为展厅编写，无需登录。[小游戏](games.html#mini-games)海报打开各自的公开试玩页：[RestaurantSim](https://icebearhound.github.io/RestaurantSim/)、[CardCET-6](https://icebearhound.github.io/CardCET-6/)、[雾线之上](https://icebearhound.github.io/above-the-fog/)。
+在 [零点留声](games.html#dead-air) 接听红电话、调频、倒带，决定零点要播出什么。在 [本层须知](games.html#floor-protocol) 值守七楼，对照短信、电梯回放和敲门节奏，处理三通来电。两段互动序章专为展厅编写，无需登录，静音也能通关。[小游戏](games.html#mini-games)海报打开各自的公开试玩页：[RestaurantSim](https://icebearhound.github.io/RestaurantSim/)、[CardCET-6](https://icebearhound.github.io/CardCET-6/)、[雾线之上](https://icebearhound.github.io/above-the-fog/)。
 
 《零点留声》的 [Windows x64 压缩包](https://github.com/IcebearHound/new-year-failed/releases/latest) 可直接从 GitHub 公开下载。WR 的下载仍需使用有仓库访问权限的 GitHub 账号。两个入口均指向各自仓库的 `/releases/latest`，本站不托管安装包。《本层须知》首次发布正式版后，将 `games.html` 中 `#floor-protocol .release-row` 的未发布提示换成对应的下载入口。
 
-- `gallery.css` 和 `gallery.js` 控制宽幅场景、左右滑动、方向键、序章和按需开启的合成音效。主页与展厅共用 `games.css` 和 `game-art.js`。更换插画时同时检查两个页面的裁切、图片宽高和动画坐标。
+- `gallery.css` 和 `gallery.js` 控制宽幅场景、左右滑动、方向键和按需开启的合成音效。主页与展厅共用 `games.css` 和 `game-art.js`。更换插画时同时检查两个页面的裁切、图片宽高和动画坐标。
+- `prologue.js` 和 `prologue.css` 控制两个序章的场景、线索与分支。进入后才加载对应的四格场景图（`assets/games/midnight.webp` 或 `seventh.webp`）。替换时保留从左上至右下的镜头顺序和调音台热区。
 - `assets/games/` 下的 PC 海报和六级词牌是为展厅新绘的概念图；灯火小馆和雾线之上分别沿用游戏的[大厅](https://icebearhound.github.io/RestaurantSim/assets/scene.jpg)和[雾港](https://icebearhound.github.io/above-the-fog/web/dawn.jpg)插画。标题使用 Noto Serif SC 和 Noto Sans SC 的四字子集，见 [SIL OFL 1.1](assets/games/noto-LICENSE.txt)。
 
 ### JoPixelEX 素材与内容
@@ -48,5 +49,5 @@ python -m http.server 8000 --bind 127.0.0.1
 1. 检查手机与桌面的中英文版、三幅风景、菜单和减少动态效果。
 2. 拖动 A、B 标记，检查插画光点、区间高亮和毫秒差值同步变化；打开宣传片、项目演示、仓库与下载链接。
 3. 切换音乐播放器并收起，确认没有叠播；在星间回响内测试重试、退出和切换页签。检查合成手册中 4 × 4 实验布局 → 太空服四件 → 月球、火锅 → 炼狱传送器 → 炼狱的联动，以及成就切换。打开更新手记，检查三套护甲切换、拖动与方向键旋转、中英文往返。
-4. 从首页两张 PC 海报进入展厅，试用滑动和方向键切换，检查 99.9 MHz 锁频、报时、两种来电的开门判断、重试和 Esc 退出。逐一打开三款小游戏，确认与海报对应。
+4. 从首页两张 PC 海报进入展厅，试用滑动和方向键切换。检查 99.9 MHz 锁频、磁带倒回第 3 秒、三个报时结局；核对独乘与双人回放、敲门停顿、三通来电的开门判断。试用静音、重试和 Esc 退出。逐一打开三款小游戏，确认与海报对应。
 5. 发布源为 `main` 分支根目录，保留 `.nojekyll`。推送后确认 Pages 部署成功并复查公开主页和展厅。
