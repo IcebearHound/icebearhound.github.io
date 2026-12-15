@@ -1,5 +1,25 @@
 /* In-game view. The two 2×2 sheets are requested only when a scene opens. */
-html:has(#prologue[open]) { overflow: hidden; }
+html:has(dialog[open]) { overflow: hidden; }
+#sound-prompt {
+  --ink: #f4f0e7;
+  width: min(90%, 25rem);
+  max-height: 94dvh;
+  padding: clamp(1.4rem, 6vw, 2.2rem);
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(155deg, #1c2222, #0c0e10);
+  border: 1px solid #ffffff30;
+  border-radius: .65rem;
+  box-shadow: 0 24px 80px #000a;
+}
+#sound-prompt::backdrop { background: #030609bf; backdrop-filter: blur(8px); }
+#sound-prompt[open] { animation: fade-copy .25s var(--ease); }
+#sound-prompt .dismiss { position: absolute; top: .5rem; right: .5rem; margin: 0; }
+.sound-wave { width: 6rem; height: 2rem; color: var(--signal); }
+#sound-title { font-size: 1.65rem; margin: .65rem 0; letter-spacing: 0; }
+#sound-note { color: #c5c9c6; text-wrap: balance; line-height: 1.75; }
+#sound-prompt .decisions { grid-template-columns: 1fr; gap: .65rem; margin-top: 1.5rem; }
+#sound-prompt .decisions button { justify-content: center; font-size: 1rem; min-height: 48px; }
 #prologue {
   --ink: #ede9df;
   --mono: Consolas, "Courier New", monospace;

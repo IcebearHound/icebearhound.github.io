@@ -72,13 +72,16 @@
     source.start(start);
     source.stop(start + length);
   }
+  function setSound(enabled) {
+    if (enabled && !context) startSound();
+    audible = enabled;
+    for (const control of switches) control.setAttribute('aria-pressed', audible);
+    soundscape();
+  }
   for (const button of switches) {
     if (Engine) button.hidden = false;
     button.addEventListener('click', () => {
-      if (!context) startSound();
-      audible = !audible;
-      for (const control of switches) control.setAttribute('aria-pressed', audible);
-      soundscape();
+      setSound(!audible);
       tone(532);
     });
   }
@@ -159,11 +162,23 @@
       soundscape();
     }
   });
-  $('.enter').addEventListener('click', () => {
+  const prompt = $('#sound-prompt');
+  function enter() {
+    if (prompt.open) prompt.close();
     dialog.showModal();
     play(index ? 'floor' : 'air');
     document.dispatchEvent(new Event('prologuechange'));
+  }
+  $('.enter').addEventListener('click', () => {
+    if (audible || !Engine) return enter();
+    prompt.className = index ? 'floor' : 'air';
+    prompt.showModal();
   });
+  $('#sound-prompt .primary').addEventListener('click', () => {
+    setSound(true);
+    enter();
+  });
+  $('#sound-prompt .silent').addEventListener('click', enter);
   dialog.addEventListener('close', () => {
     document.dispatchEvent(new Event('prologuechange'));
   });
