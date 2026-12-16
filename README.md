@@ -22,7 +22,7 @@ python -m http.server 8000 --bind 127.0.0.1
 - `site.js`：导航、动态效果偏好和合成波形区间尺。波形仅为交互示意。
 - [WR 项目卡](https://icebearhound.github.io/#waveformreviewer)：`assets/wr-logo.svg` 来自 [WR 的品牌图标](https://icebearhound.github.io/WaveformReviewer/brand.svg)。`wr-field.svg` 和 `wr-heart.svg` 与内联 SVG 组成动态插画。轨道与区间尺共用 0–1000 毫秒的 A、B 位置；关闭动效后仍可拖动标记或用方向键调整。
 - 《一拍之间》的封面 `assets/one-beat.webp` 使用原生懒加载。播放器和两档 MP4 由同一域名下的 `/WaveformReviewer/film/` 提供。点击后才请求视频，打开时通过 `wr-film-open` 停止站内音频。播放器脚本不可用时，链接直接打开 1080p60 短片。
-- [SeekDB 项目卡](https://icebearhound.github.io/#seekdb)展示 OceanBase 数据库大赛决赛作品，分别链接到[图文混合检索交互指南](https://icebearhound.github.io/seekdb/)和[四路检索实验](https://icebearhound.github.io/seekdb/#rrf)。插画为 `assets/seekdb.svg`。
+- [SeekDB 项目卡](https://icebearhound.github.io/#seekdb)展示 OceanBase 数据库大赛决赛作品，链接到[交互指南](https://icebearhound.github.io/seekdb/)和[四路检索实验](https://icebearhound.github.io/seekdb/#rrf)。摘要和技术细节中的「决赛原有」「我们新增」「我们改进」依据[决赛改动对照表](https://icebearhound.github.io/seekdb/#talk)及基线 `d2742de1` 与提交 `6ca1f14e` 的差异归类。插画为 `assets/seekdb.svg`。
 - `landscape.js`：三幅风景、切换手势、粒子和着色器。动效区域按 1672 × 941 原图的归一化坐标定位，更换构图时需同步调整。无 WebGL 时保留插画切换。
 - `music.js`：Web Audio 环境音、网易云播放器及星间回响。歌曲 ID 来自列表链接，仅展开时加载一个播放器。游戏支持触屏、鼠标和 1–5 键，Esc 退出。
 - `jopixel.js`、`jopixel.css`：游戏页签、维度插画、合成手册和成就图鉴。[游戏区](https://icebearhound.github.io/#games)默认展示精选游戏，保留 [JoPixelEX](https://icebearhound.github.io/#jopixelex)、[合成手册](https://icebearhound.github.io/#recipes) 和 [星间回响](https://icebearhound.github.io/#star-echo) 的直达链接。

@@ -457,9 +457,9 @@ html:not(.js) .game { display: none; }
 .project-copy > h3 + p, .game-intro > h3 + p { text-wrap: pretty; }
 .project-copy > h3 + p:lang(zh-CN) { text-wrap: balance; }
 
-.project { display: flex; flex-direction: column; }
+.project { --inset: clamp(1.4rem, 2vw, 2rem); display: flex; flex-direction: column; }
 .grid:not(:has(details[open])) { align-items: stretch; }
-.project .project-copy { display: flex; flex-direction: column; flex: 1; padding: clamp(1.4rem, 2vw, 2rem); padding-bottom: 1rem; }
+.project .project-copy { display: flex; flex-direction: column; flex: 1; padding: var(--inset) var(--inset) 1rem; }
 .project .project-links { margin-top: auto; column-gap: .85rem; }
 .project-stack { display: flex; flex-wrap: wrap; gap: .4rem .8rem; color: var(--accent); font-size: .83rem; }
 .project:is(:hover,:focus-within) { border-color: #a0dbff59; box-shadow: 0 15px 40px #01071380; }
@@ -485,6 +485,28 @@ html:not(.js) .game { display: none; }
 .studio { --light: #422767; --art: url("./assets/studio.svg"); }
 .desktop { --light: #153d7a; --art: url("./assets/desktop.svg"); }
 .gomoku { --light: #075254; --art: url("./assets/gomoku.svg"); }
+#seekdb details { grid-column: 1 / -1; margin: 0 var(--inset); padding-bottom: .75rem; }
+#seekdb details .project-links { padding-top: 0; }
+.contributions { display: grid; gap: .65rem; margin: 1rem 0 0; font-size: .92rem; color: #cbd7e9; }
+.contributions dt {
+  width: fit-content;
+  padding: .15rem .55rem;
+  border-radius: .4rem;
+  font-size: .82rem;
+  font-weight: 650;
+  line-height: 1.6;
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+.contributions .baseline { color: #aacaff; }
+.contributions .added { color: var(--accent); }
+.contributions .improved { color: #ffc78d; }
+.project-copy .contributions { grid-template-columns: max-content 1fr; align-items: baseline; }
+@media (max-width: 440px) {
+  .project-copy .contributions:lang(en) { grid-template-columns: 1fr; gap: .35rem; }
+  .project-copy .contributions:lang(en) dd + dt { margin-top: .4rem; }
+}
+details .contributions { gap: .5rem 2rem; }
+details .contributions dt { margin-bottom: .65rem; }
 .move-note {
   display: flex;
   align-items: center;
@@ -594,9 +616,12 @@ footer .wrap > span { margin-right: auto; }
 #motion[aria-pressed=true] i { background: #107664; }
 #motion[aria-pressed=true] i::before { translate: 14px; }
 
-@media (width > 1030px) {
-  #seekdb { grid-column: 1 / -1; flex-direction: row; }
-  #seekdb .art { width: 44%; height: auto; border: 0; border-right: 1px solid var(--line); }
+@media (min-width: 661px) {
+  #seekdb { grid-column: 1 / -1; display: grid; grid-template-columns: 44% 1fr; }
+  #seekdb .art { height: auto; border: 0; border-right: 1px solid var(--line); }
+}
+@media (min-width: 1031px) {
+  details .contributions { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 1030px) {
   .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -607,13 +632,13 @@ footer .wrap > span { margin-right: auto; }
   .music-layout { gap: 6%; }
 }
 @media (min-width: 661px) and (max-width: 1030px) {
-  .grid > .project:last-child:nth-child(odd) {
+  .grid > .project:last-child:nth-child(odd of .project:not(#seekdb)) {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: 1fr 1.15fr;
     align-items: center;
   }
-  .grid > .project:last-child:nth-child(odd) .art { height: 100%; border: 0; border-right: 1px solid var(--line); }
+  .grid > .project:last-child:nth-child(odd of .project:not(#seekdb)) .art { height: 100%; border: 0; border-right: 1px solid var(--line); }
 }
 @media (max-width: 790px) {
   .feature { display: block; background: radial-gradient(ellipse at 50% 40%, #0d3e56, transparent 65%), var(--panel); }

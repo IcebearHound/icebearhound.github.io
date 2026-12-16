@@ -11,7 +11,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./assets/aurora.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
   <link rel="stylesheet" href="./jopixel.css">
   <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
@@ -184,15 +184,38 @@
           <div class="project-copy">
             <p class="kind" data-en="OceanBase Database Competition · Finals">OceanBase 数据库大赛 · 决赛作品</p>
             <h3><a href="https://icebearhound.github.io/seekdb/" target="_blank" rel="noopener noreferrer" data-en="SeekDB · Hybrid Search">SeekDB · 图文混合检索</a></h3>
-            <p data-en="Why does “Beach Nap” rank first for “golden retriever at the beach”? Toggle four search routes to see how each photo earns its score.">搜「海边的金毛」，为什么排第一的照片只写了「沙滩小憩」？切换四条检索路径，看看每张照片如何得分。</p>
+            <p data-en="Why does “Beach Nap” rank first for “golden retriever at the beach”?">搜「海边的金毛」，为什么排第一的照片只写了「沙滩小憩」？</p>
+            <dl class="contributions">
+              <dt class="baseline" data-en="Baseline">决赛原有</dt>
+              <dd data-en="Four search routes, RRF ranking, access checks and asynchronous AI columns">四路检索、RRF 排名融合、权限校验、异步 AI 列</dd>
+              <dt class="added" data-en="We added">我们新增</dt>
+              <dd data-en="Versioned document length statistics and a two-session ranking test">文长统计的多版本存储、双连接排名回归测试</dd>
+              <dt class="improved" data-en="We improved">我们改进</dt>
+              <dd data-en="Image and text input handling, vector reuse, task cleanup and BM25 counts">图文输入处理、向量复用、任务清理、BM25 统计读取</dd>
+            </dl>
             <div class="project-links"><a href="https://icebearhound.github.io/seekdb/" target="_blank" rel="noopener noreferrer" data-en="Interactive guide (Chinese)">打开交互指南</a><a href="https://icebearhound.github.io/seekdb/#rrf" target="_blank" rel="noopener noreferrer" data-en="Try hybrid search">体验四路检索</a></div>
-            <details>
-              <summary><span data-en="Technical notes">技术细节</span></summary>
-              <p data-en="Keyword matching, text-to-text, text-to-image and image-to-image search each produce a ranked list. Reciprocal rank fusion (RRF) combines the four lists using each photo’s rank rather than its raw score. The demo recalculates the result from preset rankings.">关键词匹配、文搜文、文搜图和图搜图各给出一份候选名单。倒数排名融合（RRF）按照片在各路的名次计分，避免直接相加不同尺度的分数。演示使用预设名单，实时计算合并后的排名。</p>
-              <p data-en="We also added checks to keep late results from overwriting vectors for newer images, and made full-text scoring read document statistics from the same snapshot as the search.">我们还改进了异步回写校验，防止旧任务覆盖换图后的新向量，并让全文检索在同一快照下读取文档和打分所需的统计信息。</p>
-              <div class="project-stack" role="group" aria-label="技术栈" data-en-aria-label="Technology stack"><span lang="en">SeekDB</span><span lang="en">SQL</span><span lang="en">BM25</span><span lang="en">HNSW</span><span lang="en">RRF</span></div>
-            </details>
           </div>
+          <details>
+            <summary><span data-en="Technical notes and tests">技术细节与验证</span></summary>
+            <dl class="contributions">
+              <div>
+                <dt class="baseline" data-en="Baseline">决赛原有</dt>
+                <dd data-en="The starter code used BM25 for keywords and HNSW for vector search. SQL combined keyword, text-to-text, text-to-image and image-to-image rankings with RRF, then rechecked permissions. The demo uses preset rankings.">赛题用 BM25 给关键词匹配打分，用 HNSW 查找相似向量。SQL 通过 RRF 合并关键词、文搜文、文搜图、图搜图四路名次，再复核权限。演示使用预设名次。</dd>
+                <dd data-en="The starter code also handled file imports and asynchronous AI columns. Background workers already checked request IDs, specification versions and task leases.">赛题还提供了文件导入和异步 AI 列。后台任务回写前，已有请求编号、规则版本和租约校验。</dd>
+              </div>
+              <div>
+                <dt class="added" data-en="We added">我们新增</dt>
+                <dd data-en="We store each published document length total with its publication time. Even after a restart, a query can select the latest version visible to its snapshot.">我们把每一版文长总和与发布时间一起存盘。即使数据库重启，查询也能选出快照时刻已经发布的最新一版。</dd>
+                <dd data-en="Our regression test fixes a snapshot before a second connection updates the data. The first MATCH in the old transaction should still rank document 10 first, while a new query should rank document 20 first.">回归测试先固定快照，再让另一条连接更新数据。旧事务首次执行 MATCH 时，排第一的应是 10 号文档；新快照下则应是 20 号。</dd>
+              </div>
+              <div>
+                <dt class="improved" data-en="We improved">我们改进</dt>
+                <dd data-en="We preserve nested JSONL fields and check image revisions to detect replacements at the same URL. Unchanged inputs reuse their vectors. Workers group compatible tasks for cleanup and verify the deletion count for published results.">导入 JSONL 时保留嵌套字段，用图片修订号识别同地址换图。输入没变就沿用原向量。后台按条件合并清理任务，并核对已发布结果对应的删除行数。</dd>
+                <dd data-en="The BM25 formula stays the same. Scoring now counts all documents and those containing each term in the query snapshot instead of using optimizer estimates.">BM25 公式不变。打分时按查询快照统计文档总数和包含各搜索词的文档数，不再沿用优化器的估算值。</dd>
+              </div>
+            </dl>
+            <div class="project-links"><a href="https://icebearhound.github.io/seekdb/#talk" target="_blank" rel="noopener noreferrer" data-en="Compare the finals changes (Chinese)">查看决赛改动对照表</a></div>
+          </details>
         </article>
         <article class="project reveal">
           <div class="art network" aria-hidden="true"></div>
