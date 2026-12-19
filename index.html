@@ -7,11 +7,11 @@
   <meta name="description" content="IcebearHound（白熊苍狗）的个人主页。探索科研波形可视化、SeekDB 图文混合检索、跨设备通信、开发工具、三维重建、原创音乐、独立游戏与《我的世界》模组 JoPixelEX。" data-english="IcebearHound’s portfolio of research software, SeekDB hybrid search, networking, developer tools, 3D reconstruction, original music, indie games and the JoPixelEX Minecraft mod.">
   <meta property="og:title" content="IcebearHound · 白熊苍狗">
   <meta property="og:image" content="https://icebearhound.github.io/assets/aurora.webp">
-  <title data-en="IcebearHound · Software &amp; Music">IcebearHound · 白熊苍狗</title>
+  <title data-en="IcebearHound · Software, Games &amp; Music">IcebearHound · 白熊苍狗</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./assets/aurora.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
   <link rel="stylesheet" href="./jopixel.css">
   <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
@@ -72,8 +72,8 @@
         <div class="intro">
           <p class="hello"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Hello, I’m">你好，我是</span></p>
           <h1 id="name" lang="en">IcebearHound<span>.</span></h1>
-          <p class="roles"><span data-en="Software Developer">软件开发者</span><i></i><span data-en="Musician">音乐创作者</span></p>
-          <p class="bio" data-en="I build tools for research and everyday life, and write music as Icebear&amp;Hound.">为科研写工具，为日常做软件，也以「白熊苍狗」的名字写歌。</p>
+          <p class="roles"><span data-en="Developer">软件开发者</span><i></i><span data-en="Game maker">独立游戏作者</span><i></i><span data-en="Musician">音乐人</span></p>
+          <p class="bio"><span data-en="I built a tool to compare ECG traces sample by sample">我写过逐点对比心电波形的工具，</span><span data-en=" and a Minecraft mod with a portal to the Moon.">也给《我的世界》加了扇通往月球的门。</span><span data-en=" I write songs as Icebear&amp;Hound.">写歌时，我叫「白熊苍狗」。</span></p>
           <div class="actions">
             <a href="#projects" class="button"><span data-en="View work">探索项目</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="https://github.com/IcebearHound" class="button secondary" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="out" aria-hidden="true"><use href="#out"/></svg></a>
@@ -186,24 +186,30 @@
         </details>
       </article>
       <div class="grid">
-        <article class="project reveal" id="seekdb">
-          <div class="art search" aria-hidden="true"></div>
-          <div class="project-copy">
-            <p class="kind" data-en="OceanBase Database Competition · Finals">OceanBase 数据库大赛 · 决赛作品</p>
-            <h3><a href="https://icebearhound.github.io/seekdb/" target="_blank" rel="noopener noreferrer" data-en="SeekDB · Hybrid Search">SeekDB · 图文混合检索</a></h3>
-            <p data-en="Why does “Beach Nap” rank first for “golden retriever at the beach”?">搜「海边的金毛」，为什么排第一的照片只写了「沙滩小憩」？</p>
-            <dl class="contributions">
-              <dt class="baseline" data-en="Baseline">决赛原有</dt>
-              <dd data-en="Four search routes, RRF ranking, access checks and asynchronous AI columns">四路检索、RRF 排名融合、权限校验、异步 AI 列</dd>
-              <dt class="added" data-en="We added">我们新增</dt>
-              <dd data-en="Versioned document length statistics and a two-session ranking test">文长统计的多版本存储、双连接排名回归测试</dd>
-              <dt class="improved" data-en="We improved">我们改进</dt>
-              <dd data-en="Image and text input handling, vector reuse, task cleanup and BM25 counts">图文输入处理、向量复用、任务清理、BM25 统计读取</dd>
-            </dl>
-            <div class="project-links"><a href="https://icebearhound.github.io/seekdb/" target="_blank" rel="noopener noreferrer" data-en="Interactive guide (Chinese)">打开交互指南</a><a href="https://icebearhound.github.io/seekdb/#rrf" target="_blank" rel="noopener noreferrer" data-en="Try hybrid search">体验四路检索</a></div>
+        <article class="project reveal" id="seekdb" aria-labelledby="seek-title">
+          <div class="seek-cover">
+            <img src="./assets/seekdb-headphones.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+            <div class="project-copy">
+              <p class="kind" data-en="OceanBase Competition · Finals">第六届 OceanBase 数据库大赛 · 决赛</p>
+              <h3 id="seek-title">
+                <a href="https://icebearhound.github.io/seekdb/talk/" hreflang="zh-CN" target="_blank" rel="noopener noreferrer">
+                  <span lang="en">SeekDB</span>
+                  <span data-en="Hybrid search and performance tuning">图文混合检索与性能优化</span>
+                </a>
+              </h3>
+              <p data-en="Adding a photo to a search for “blue headphones” can change the top result. We fixed a bug that changed it even when the query and snapshot stayed the same.">搜「蓝色耳机」，加张参考图，第一名可能就变了。我们修复了一个更隐蔽的问题：查询和快照都没变，第一名却变了。</p>
+              <div class="project-links">
+                <a class="button" href="https://icebearhound.github.io/seekdb/talk/" hreflang="zh-CN" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#monitor"/><path d="m10 7.5 5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+                  <span data-en="Defense slides">查看答辩 PPT</span><svg class="out" aria-hidden="true"><use href="#out"/></svg>
+                </a>
+                <a href="https://icebearhound.github.io/seekdb/" hreflang="zh-CN" target="_blank" rel="noopener noreferrer" data-en="Guide">交互指南</a>
+                <a href="https://icebearhound.github.io/seekdb/#rrf" hreflang="zh-CN" target="_blank" rel="noopener noreferrer" data-en="Search demo">体验四路检索</a>
+              </div>
+            </div>
           </div>
           <details>
-            <summary><span data-en="Technical notes and tests">技术细节与验证</span></summary>
+            <summary><span data-en="Baseline, changes and tests">赛题基线、团队改动与验证</span></summary>
             <dl class="contributions">
               <div>
                 <dt class="baseline" data-en="Baseline">决赛原有</dt>
@@ -221,7 +227,7 @@
                 <dd data-en="The BM25 formula stays the same. Scoring now counts all documents and those containing each term in the query snapshot instead of using optimizer estimates.">BM25 公式不变。打分时按查询快照统计文档总数和包含各搜索词的文档数，不再沿用优化器的估算值。</dd>
               </div>
             </dl>
-            <div class="project-links"><a href="https://icebearhound.github.io/seekdb/#talk" target="_blank" rel="noopener noreferrer" data-en="Compare the finals changes (Chinese)">查看决赛改动对照表</a></div>
+            <div class="project-links"><a href="https://icebearhound.github.io/seekdb/#scopeLab" target="_blank" rel="noopener noreferrer" data-en="Compare the finals changes (Chinese)">查看决赛改动对照表</a></div>
           </details>
         </article>
         <article class="project reveal">
