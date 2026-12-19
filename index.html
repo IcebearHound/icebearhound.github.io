@@ -11,7 +11,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./assets/aurora.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
   <link rel="stylesheet" href="./jopixel.css">
   <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
@@ -158,21 +158,18 @@
                 <stop offset=".78" stop-color="#64ddff"/>
                 <stop offset="1" stop-color="#59aaff" stop-opacity="0"/>
               </linearGradient>
-              <path id="wr-amber" pathLength="100" d="M0 62C125 44 119 188 262 134S454 198 543 135C591 101 596 78 640 86"/>
-              <path id="wr-current" pathLength="100" d="M0 146C78 185 114 72 203 111Q225 121 251 121H280L302 84L326 154L346 115H382C453 115 476 59 538 94S608 151 640 136"/>
-              <path id="wr-arc" pathLength="1000" d="M130 157C136 191 226 196 332 176C438 156 517 111 510 79"/>
+              <path id="wr-current" pathLength="100" d="M0 156C100 191 134 76 208 112Q224 120 246 120H275L298 77L327 157L350 113H386C456 113 473 58 542 107S602 154 640 137"/>
+              <path id="wr-arc" pathLength="1000" d="M191 139C207 262 413 239 449 106"/>
             </defs>
-            <image href="./assets/wr-field.svg" width="640" height="240"/>
-            <use href="#wr-amber" stroke="#ffc594" stroke-width="1.5" opacity=".75"/>
-            <use class="wr-spark wr-echo" href="#wr-amber" stroke="#ffe6bf" stroke-width="5"/>
-            <image class="wr-heart" href="./assets/wr-heart.svg" x="208" y="16" width="224" height="208"/>
-            <use class="wr-current" href="#wr-current" stroke="url(#wr-light)" stroke-width="2.5"/>
-            <use class="wr-spark" href="#wr-current" stroke="#fff" stroke-width="4"/>
-            <use href="#wr-arc" stroke="#8efeff" stroke-width="1" opacity=".4"/>
+            <image href="./assets/wr-field.svg?v=2" width="640" height="240"/>
+            <image class="wr-heart" href="./assets/wr-heart.svg?v=2" x="208" y="10" width="224" height="208"/>
+            <use class="wr-current" href="#wr-current" stroke="url(#wr-light)" stroke-width="7"/>
+            <use class="wr-spark" href="#wr-current" stroke="#fff" stroke-width="10"/>
+            <use href="#wr-arc" stroke="#8efeff" stroke-width="2" opacity=".4"/>
             <g class="wr-selection">
-              <use class="wr-span" href="#wr-arc" stroke-width="2"/>
-              <use class="wr-a" href="#wr-arc" stroke-width="8"/>
-              <use class="wr-b" href="#wr-arc" stroke-width="8"/>
+              <use class="wr-span" href="#wr-arc" stroke-width="4"/>
+              <use class="wr-a" href="#wr-arc" stroke-width="13"/>
+              <use class="wr-b" href="#wr-arc" stroke-width="13"/>
             </g>
           </svg>
         </a>
@@ -192,7 +189,7 @@
       <div class="grid">
         <article class="project reveal" id="seekdb" aria-labelledby="seek-title">
           <div class="seek-cover">
-            <img src="./assets/seekdb-headphones.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+            <div class="art search" aria-hidden="true"></div>
             <div class="project-copy">
               <p class="kind" data-en="OceanBase Competition · Finals">第六届 OceanBase 数据库大赛 · 决赛</p>
               <h3 id="seek-title">
@@ -201,7 +198,7 @@
                   <span data-en="Hybrid search and performance tuning">图文混合检索与性能优化</span>
                 </a>
               </h3>
-              <p data-en="Adding a photo to a search for “blue headphones” can change the top result. We fixed a bug that changed it even when the query and snapshot stayed the same.">搜「蓝色耳机」，加张参考图，第一名可能就变了。我们修复了一个更隐蔽的问题：查询和快照都没变，第一名却变了。</p>
+              <p data-en="Adding a reference image to a text search can change the top result. We fixed a bug that changed it even when the query and snapshot stayed the same.">给文字搜索加一张参考图，第一名可能就变了。我们修复了一个更隐蔽的问题：查询和快照都没变，第一名却变了。</p>
               <div class="project-links">
                 <a class="button" href="https://icebearhound.github.io/seekdb/talk/" hreflang="zh-CN" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#monitor"/><path d="m10 7.5 5 3-5 3z" fill="currentColor" stroke="none"/></svg>

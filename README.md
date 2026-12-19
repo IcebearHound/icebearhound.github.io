@@ -20,9 +20,9 @@ python -m http.server 8000 --bind 127.0.0.1
 - `styles.css`：响应式布局、插画裁切、过渡和滚动动效。
 - `language.js`：主页、游戏展厅和模组手记共用的中英文切换，`data-local-page` 链接保留语言。标题用 `data-en`，页面描述用 `data-english`。
 - `site.js`：导航、动态效果偏好和合成波形区间尺。波形仅为交互示意。
-- [WR 项目卡](https://icebearhound.github.io/#waveformreviewer)：`assets/wr-logo.svg` 来自 [WR 的品牌图标](https://icebearhound.github.io/WaveformReviewer/brand.svg)。`wr-field.svg` 和 `wr-heart.svg` 与内联 SVG 组成动态插画。轨道与区间尺共用 0–1000 毫秒的 A、B 位置；关闭动效后仍可拖动标记或用方向键调整。
+- [WR 项目卡](https://icebearhound.github.io/#waveformreviewer)：`assets/wr-logo.svg` 来自 [WR 的品牌图标](https://icebearhound.github.io/WaveformReviewer/brand.svg)。心电插画由 `wr-field.svg`、`wr-heart.svg` 和内联 SVG 组成。波形尺与宣传片栏沿用项目插画的渐变和点阵背景。轨道与区间尺共用 0–1000 毫秒的 A、B 位置；关闭动效后仍可拖动标记或用方向键调整。
 - 《一拍之间》的封面 `assets/one-beat.webp` 使用原生懒加载。播放器和两档 MP4 由同一域名下的 `/WaveformReviewer/film/` 提供。点击后才请求视频，打开时通过 `wr-film-open` 停止站内音频。播放器脚本不可用时，链接直接打开 1080p60 短片。
-- [SeekDB 横幅](https://icebearhound.github.io/#seekdb)的标题、蓝色耳机插画（`assets/seekdb-headphones.webp`）和主按钮打开[决赛答辩 PPT](https://icebearhound.github.io/seekdb/talk/)。[交互指南](https://icebearhound.github.io/seekdb/)和[四路检索实验](https://icebearhound.github.io/seekdb/#rrf)保留独立入口。展开「赛题基线、团队改动与验证」可查看「决赛原有」「我们新增」「我们改进」，分类依据为[决赛改动对照表](https://icebearhound.github.io/seekdb/#scopeLab)及基线 `d2742de1` 与提交 `6ca1f14e` 的差异。
+- [SeekDB 横幅](https://icebearhound.github.io/#seekdb)的标题、图文检索插画（`assets/seekdb.svg`）和主按钮打开[决赛答辩 PPT](https://icebearhound.github.io/seekdb/talk/)。插画与 CampusLink 等项目共用 `.art` 的点阵背景和指针倾斜效果。[交互指南](https://icebearhound.github.io/seekdb/)和[四路检索实验](https://icebearhound.github.io/seekdb/#rrf)保留独立入口。展开「赛题基线、团队改动与验证」可查看「决赛原有」「我们新增」「我们改进」，分类依据为[决赛改动对照表](https://icebearhound.github.io/seekdb/#scopeLab)及基线 `d2742de1` 与提交 `6ca1f14e` 的差异。
 - `landscape.js`：三幅风景、切换手势、粒子和着色器。固定背景随滚动变暗，离开横幅后停用动画，子页面只显示静态插画。动效区域按 1672 × 941 原图的归一化坐标定位，更换构图时需同步调整。无 WebGL 时保留插画切换。
 - `music.js`：Web Audio 环境音、网易云播放器及星间回响。歌曲 ID 来自列表链接，仅展开时加载一个播放器。游戏支持触屏、鼠标和 1–5 键，Esc 退出。
 - `jopixel.js`、`jopixel.css`：游戏页签、维度插画、合成手册和成就图鉴。[游戏区](https://icebearhound.github.io/#games)默认展示精选游戏，保留 [JoPixelEX](https://icebearhound.github.io/#jopixelex)、[合成手册](https://icebearhound.github.io/#recipes) 和 [星间回响](https://icebearhound.github.io/#star-echo) 的直达链接。
