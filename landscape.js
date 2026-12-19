@@ -1,15 +1,26 @@
 // Each motion mask uses coordinates in the original 1672 × 941 painting,
 // before cover-cropping. The characters stay anchored as the sky moves.
 (() => {
-  const hero = document.querySelector('.hero');
-  const layer = hero.querySelector('.landscape');
+  const layer = document.querySelector('.landscape');
   const still = layer.querySelector('img');
-  const controls = hero.querySelector('.scenes');
-  const sky = hero.querySelector('#sky');
-  const brush = sky.getContext('2d');
   const sources = [still.src, './assets/orbit.webp', './assets/sunrise.webp'];
+  const preference = 'icebear-portfolio-scene';
+  let index = 0;
+  try {
+    const saved = Number(sessionStorage.getItem(preference));
+    if (Number.isInteger(saved) && sources[saved]) index = saved;
+  } catch {}
+  if (index) still.src = sources[index];
+
+  // The gallery and release notes only need the painting, not the animation.
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const world = document.querySelector('.world');
+  const controls = hero.querySelector('.scenes');
+  const sky = world.querySelector('#sky');
+  const brush = sky.getContext('2d');
   const reduced = () => document.documentElement.classList.contains('reduced');
-  let index = 0, wanted = 0, renderer, frame, time = 0, last = 0;
+  let wanted = index, renderer, frame, time = 0, last = 0;
   let visible = false;
   const pointer = { x: 0, y: 0, toX: 0, toY: 0 };
 
@@ -145,6 +156,7 @@
     });
     return {
       canvas, paint, draw, resize,
+      finish() { start = -2; },
       lighten() {
         if (quality <= .75) return;
         quality -= .125;
@@ -221,23 +233,36 @@
 
   function sync() {
     cancelAnimationFrame(frame);
-    sky.hidden = reduced();
-    if (renderer) renderer.canvas.hidden = reduced();
-    if (!visible || document.hidden || reduced()) return;
+    const animateScene = visible && !reduced();
+    sky.hidden = !animateScene;
+    if (renderer) renderer.canvas.hidden = !animateScene;
+    if (!animateScene || document.hidden) {
+      renderer?.finish();
+      return;
+    }
     if (renderer === undefined && location.protocol !== 'file:' && still.complete && still.naturalWidth) {
       renderer = createRenderer() || null;
     }
     last = performance.now();
     frame = requestAnimationFrame(animate);
   }
+  // Dim the same landscape as the banner gives way to the reading area.
+  function shade() {
+    const progress = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * .65)));
+    world.style.setProperty('--away', progress);
+  }
   new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    visible = entry.intersectionRatio >= .12;
+    shade();
+    if (visible) window.addEventListener('scroll', shade, {passive: true});
+    else window.removeEventListener('scroll', shade);
     sync();
-  }).observe(hero);
+  }, {threshold: .12}).observe(hero);
   new ResizeObserver(() => {
     const scale = Math.min(1.5, devicePixelRatio);
-    sky.width = hero.clientWidth * scale;
-    sky.height = hero.clientHeight * scale;
+    sky.width = world.clientWidth * scale;
+    sky.height = world.clientHeight * scale;
+    shade();
     renderer?.resize();
   }).observe(layer);
   document.addEventListener('motionchange', sync);
@@ -250,6 +275,12 @@
   });
   hero.addEventListener('pointerleave', () => { pointer.toX = pointer.toY = 0; });
 
+  function showScene() {
+    document.body.dataset.scene = index;
+    controls.style.setProperty('--index', index);
+    controls.querySelector('b').textContent = '0' + (index + 1);
+    controls.querySelectorAll('.scene-title span').forEach((el, i) => el.hidden = i !== index);
+  }
   async function change(step) {
     wanted = (wanted + step + sources.length) % sources.length;
     const target = wanted;
@@ -261,30 +292,51 @@
     }
     if (target !== wanted || index === target) return;
     index = target;
-    hero.dataset.scene = index;
-    controls.style.setProperty('--index', index);
-    controls.querySelector('b').textContent = '0' + (index + 1);
-    controls.querySelectorAll('.scene-title span').forEach((el, i) => el.hidden = i !== index);
-    if (renderer) renderer.paint(img, reduced() ? 0 : step);
-    else if (!reduced()) {
+    showScene();
+    try { sessionStorage.setItem(preference, index); } catch {}
+    if (renderer) renderer.paint(img, visible && !reduced() ? step : 0);
+    else if (visible && !reduced()) {
       const previous = still.cloneNode();
       layer.append(previous);
       previous.animate([{opacity: 1}, {opacity: 0, transform:'scale(1.06)'}], {duration: 750, easing: 'ease-in-out'}).onfinish = () => previous.remove();
     }
     still.src = img.src;
   }
+  showScene();
   controls.hidden = false;
   controls.querySelectorAll('button').forEach((button, i) => button.addEventListener('click', () => change(i ? 1 : -1)));
   controls.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') change(e.key === 'ArrowLeft' ? -1 : 1);
   });
+  const onControl = e => e.target.closest('a, button');
+  hero.addEventListener('click', e => {
+    if (!onControl(e) && window.getSelection().isCollapsed) change(1);
+  });
+
+  // Count a trackpad burst once, including its inertial tail. Never trap page scroll.
+  let lastWheel = 0, distance = 0;
+  hero.addEventListener('wheel', e => {
+    if (onControl(e) || e.ctrlKey || e.metaKey || e.deltaY <= Math.abs(e.deltaX)) return;
+    if (e.timeStamp - lastWheel > 300) distance = 0;
+    lastWheel = e.timeStamp;
+    if (distance >= 40) return;
+    distance += e.deltaMode ? 40 : e.deltaY;
+    if (distance >= 40) change(1);
+  }, { passive: true });
+
   let touch;
-  hero.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  hero.addEventListener('touchstart', e => {
+    touch = e.touches.length === 1 && !onControl(e) ? e.touches[0] : null;
+  }, { passive: true });
+  hero.addEventListener('touchcancel', () => { touch = null; }, { passive: true });
   hero.addEventListener('touchend', e => {
     if (!touch) return;
     const dx = e.changedTouches[0].clientX - touch.clientX;
     const dy = e.changedTouches[0].clientY - touch.clientY;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(dy)) change(dx > 0 ? -1 : 1);
     touch = null;
-  }, { passive: true });
+    if (dy > Math.max(55, 1.5 * Math.abs(dx))) change(1);
+    else if (Math.abs(dx) > Math.max(55, 2 * Math.abs(dy))) change(dx > 0 ? -1 : 1);
+    else return;
+    if (e.cancelable) e.preventDefault(); // Do not also count the compatibility click.
+  });
 })();

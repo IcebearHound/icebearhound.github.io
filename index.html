@@ -11,18 +11,22 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./assets/aurora.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
   <link rel="stylesheet" href="./jopixel.css">
   <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
   <script defer src="./site.js?v=3"></script>
-  <script defer src="./landscape.js"></script>
+  <script defer src="./landscape.js?v=2"></script>
   <script defer src="./music.js"></script>
   <script defer src="./jopixel.js?v=2"></script>
   <script defer src="./game-art.js"></script>
   <script async fetchpriority="low" src="https://icebearhound.github.io/WaveformReviewer/film/player.js?v=2"></script>
 </head>
 <body>
+  <div class="world" aria-hidden="true">
+    <div class="landscape"><img src="./assets/aurora.webp" width="1672" height="941" alt="" fetchpriority="high"></div>
+    <canvas id="sky"></canvas>
+  </div>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
@@ -64,10 +68,6 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="name">
-      <div class="world" aria-hidden="true">
-        <div class="landscape"><img src="./assets/aurora.webp" width="1672" height="941" alt="" fetchpriority="high"></div>
-        <canvas id="sky"></canvas>
-      </div>
       <div class="wrap">
         <div class="intro">
           <p class="hello"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Hello, I’m">你好，我是</span></p>
@@ -83,10 +83,14 @@
       <div class="wrap hero-bottom">
         <a class="scroll" href="#projects" aria-label="向下滚动 · Scroll to explore" data-en-aria-label="Scroll to explore projects"><span class="mouse"></span><span lang="en">Scroll to explore</span></a>
         <div class="scenes" role="group" aria-label="切换风景" data-en-aria-label="Landscape selector" hidden>
-          <div class="scene-title" aria-live="polite" aria-atomic="true">
-            <span data-en="Aurora">极光冰原</span>
-            <span data-en="Stargazing" hidden>星河之夜</span>
-            <span data-en="Daybreak" hidden>山间晨曦</span>
+          <div class="scene-caption">
+            <div class="scene-title" aria-live="polite" aria-atomic="true">
+              <span data-en="Aurora">极光冰原</span>
+              <span data-en="Stargazing" hidden>星河之夜</span>
+              <span data-en="Daybreak" hidden>山间晨曦</span>
+            </div>
+            <span class="scene-hint" data-en="Scroll or click to switch">下滑或单击切换</span>
+            <span class="scene-hint touch" data-en="Swipe down or tap">下滑或轻触切换</span>
           </div>
           <span class="counter" aria-hidden="true"><b>01</b><span></span>03</span>
           <button class="round" aria-label="上一幅风景" data-en-aria-label="Previous landscape"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button>
