@@ -11,7 +11,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./assets/aurora.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=10">
   <link rel="stylesheet" href="./jopixel.css">
   <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
@@ -107,47 +107,10 @@
         <a class="link" href="https://github.com/IcebearHound?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-en="All repositories">全部公开仓库</span><svg aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <article class="feature wr-visual reveal" id="waveformreviewer" aria-labelledby="waveform-title">
-        <div class="project-copy">
-          <p class="kind" data-en="Research tool · Web &amp; Windows">科研工具 · Web 和 Windows</p>
-          <h3 id="waveform-title" lang="en"><img src="./assets/wr-logo.svg" width="56" height="56" alt="">WaveformReviewer</h3>
-          <p data-en="Review ECG and EGM signals in the browser. Overlay predicted and reference waveforms, inspect individual samples and measure intervals.">在浏览器中审查 ECG 与 EGM 信号。叠加参考与预测波形，逐点查看误差。</p>
-          <div class="wr-actions">
-            <div>
-              <a class="button" href="https://icebearhound.github.io/WaveformReviewer/" target="_blank" rel="noopener noreferrer" aria-describedby="wr-demo-note"><span data-en="Try the demo">打开交互演示</span><svg aria-hidden="true"><use href="#out"/></svg></a>
-              <span id="wr-demo-note" data-en="Synthetic data, no sign-in">合成示例 · 无需登录</span>
-            </div>
-            <div>
-              <a class="button secondary" href="https://github.com/IcebearHound/WaveformReviewer/releases/latest" target="_blank" rel="noopener noreferrer" aria-describedby="wr-access-note"><svg aria-hidden="true"><use href="#github"/></svg><span data-en="Download latest">下载最新版</span></a>
-              <span id="wr-access-note" data-en="GitHub repo access required">需 GitHub 仓库权限</span>
-            </div>
-          </div>
-        </div>
-        <figure class="signal">
-          <div class="readout">
-            <span data-en="Reference">参考波形</span><span data-en="Prediction">预测波形</span><output for="a b">350 ms</output>
-          </div>
-          <div class="plot">
-            <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
-              <path class="reference"/><path class="prediction"/>
-            </svg>
-            <div class="interval" aria-hidden="true"><b>A</b><b>B</b></div>
-            <input type="range" min="0" max="1000" value="290" id="a" aria-label="起点 A，毫秒" data-en-aria-label="Start A in milliseconds">
-            <input type="range" min="0" max="1000" value="640" id="b" aria-label="终点 B，毫秒" data-en-aria-label="End B in milliseconds">
-          </div>
-          <div class="time-axis" aria-hidden="true"><span>0 ms</span><span>250</span><span>500</span><span>750</span><span>1000</span></div>
-          <figcaption data-en="Drag A and B to measure an interval · Synthetic signals">拖动 A、B 测量区间 · 合成波形示意</figcaption>
-        </figure>
         <a class="wr-trailer" data-wr-film href="https://icebearhound.github.io/WaveformReviewer/film/one-beat-1080.mp4"
            target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="观看宣传片《一拍之间》，49 秒"
            data-en-aria-label="Watch One Beat, a 49-second film">
-          <span class="wr-cover">
-            <img loading="lazy" decoding="async" fetchpriority="low" width="686" height="312" alt="" src="./assets/one-beat.webp">
-            <svg aria-hidden="true"><use href="#play"/></svg>
-          </span>
-          <span>
-            <strong data-en="One Beat">一拍之间</strong>
-            <small><span data-en="Watch film">观看宣传片</span> · 00:49</small>
-          </span>
+          <img class="wr-still" loading="lazy" decoding="async" width="686" height="312" alt="" src="./assets/one-beat.webp">
           <svg class="wr-art" viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <linearGradient id="wr-light">
@@ -172,17 +135,52 @@
               <use class="wr-b" href="#wr-arc" stroke-width="13"/>
             </g>
           </svg>
+          <span class="wr-film-caption">
+            <svg aria-hidden="true"><use href="#play"/></svg>
+            <strong data-en="One Beat">一拍之间</strong>
+            <span data-en="Watch film">观看宣传片</span>
+            <time datetime="PT49S">00:49</time>
+          </span>
         </a>
+        <div class="project-copy">
+          <p class="kind" data-en="Research tool · Web &amp; Windows">科研工具 · Web 和 Windows</p>
+          <h3 id="waveform-title" lang="en"><img src="./assets/wr-logo.svg" width="56" height="56" alt="">WaveformReviewer</h3>
+          <p data-en="Review ECG and EGM signals in the browser. Overlay predicted and reference waveforms, inspect individual samples and measure intervals.">在浏览器中审查 ECG 与 EGM 信号。叠加参考与预测波形，逐点查看误差。</p>
+          <div class="wr-actions">
+            <div>
+              <a class="button" href="https://icebearhound.github.io/WaveformReviewer/" target="_blank" rel="noopener noreferrer" aria-describedby="wr-demo-note"><span data-en="Try the demo">打开交互演示</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+              <span id="wr-demo-note" data-en="Synthetic data, no sign-in">合成示例 · 无需登录</span>
+            </div>
+            <div>
+              <a class="button secondary" href="https://github.com/IcebearHound/WaveformReviewer/releases/latest" target="_blank" rel="noopener noreferrer" aria-describedby="wr-access-note"><svg aria-hidden="true"><use href="#github"/></svg><span data-en="Download latest">下载最新版</span></a>
+              <span id="wr-access-note" data-en="GitHub repo access required">需 GitHub 仓库权限</span>
+            </div>
+          </div>
+        </div>
         <details>
-          <summary>
-            <span data-en="Research workflow">研究工作流</span>
-            <span class="wr-steps" data-en="Quality review → Comparison → Export">质量审查 → 波形对照 → 测量与导出</span>
-          </summary>
-          <dl class="feature-list">
-            <div><dt data-en="Data quality review">数据质量审查</dt><dd data-en="Inspect synthetic records and annotate quality and notes; demo judgments are saved only in the current browser.">查看合成记录并添加质量判定与备注；演示判定仅保存在当前浏览器。</dd></div>
-            <div><dt data-en="Prediction and reference comparison">预测与参考信号对照</dt><dd data-en="Overlay reference and predicted EGM, inspect discrepancies at sample level, and review full waveform segments in the gallery.">叠加参考和预测 EGM，在采样点尺度定位误差，并通过图册查看全段波形。</dd></div>
-            <div><dt data-en="Interval measurement and export">区间测量与可复用输出</dt><dd data-en="Measure intervals with A–B markers, export CSV data, and save waveform views as PNG or PDF.">使用 A–B 标记测量区间并导出 CSV；波形视图支持 PNG 或 PDF 输出。</dd></div>
-          </dl>
+          <summary><span data-en="Waveform ruler and research workflow">波形尺与研究工作流</span></summary>
+          <div class="wr-workflow">
+            <figure class="signal">
+              <div class="readout">
+                <span data-en="Reference">参考波形</span><span data-en="Prediction">预测波形</span><output for="a b">350 ms</output>
+              </div>
+              <div class="plot">
+                <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="reference"/><path class="prediction"/>
+                </svg>
+                <div class="interval" aria-hidden="true"><b>A</b><b>B</b></div>
+                <input type="range" min="0" max="1000" value="290" id="a" aria-label="起点 A，毫秒" data-en-aria-label="Start A in milliseconds">
+                <input type="range" min="0" max="1000" value="640" id="b" aria-label="终点 B，毫秒" data-en-aria-label="End B in milliseconds">
+              </div>
+              <div class="time-axis" aria-hidden="true"><span>0 ms</span><span>250</span><span>500</span><span>750</span><span>1000</span></div>
+              <figcaption data-en="Drag A and B to measure an interval · Synthetic signals">拖动 A、B 测量区间 · 合成波形示意</figcaption>
+            </figure>
+            <dl class="feature-list">
+              <div><dt data-en="Data quality review">数据质量审查</dt><dd data-en="Inspect synthetic records and annotate quality and notes; demo judgments are saved only in the current browser.">查看合成记录并添加质量判定与备注；演示判定仅保存在当前浏览器。</dd></div>
+              <div><dt data-en="Prediction and reference comparison">预测与参考信号对照</dt><dd data-en="Overlay reference and predicted EGM, inspect discrepancies at sample level, and review full waveform segments in the gallery.">叠加参考和预测 EGM，在采样点尺度定位误差，并通过图册查看全段波形。</dd></div>
+              <div><dt data-en="Interval measurement and export">区间测量与可复用输出</dt><dd data-en="Measure intervals with A–B markers, export CSV data, and save waveform views as PNG or PDF.">使用 A–B 标记测量区间并导出 CSV；波形视图支持 PNG 或 PDF 输出。</dd></div>
+            </dl>
+          </div>
           <p class="public-note" data-en="The demo illustrates a research workflow; it does not establish clinical diagnostic capability or model performance.">演示仅用于研究工作流展示，不代表临床诊断能力或模型性能结论。</p>
         </details>
       </article>
