@@ -87,6 +87,53 @@
     card.addEventListener('pointerleave', () => art.removeAttribute('style'));
   }
 
+  const film = $('#tabletop-film');
+  if (film?.showModal) {
+    const trailer = $('.tabletop-trailer');
+    const video = film.querySelector('video');
+    const error = film.querySelector('.tabletop-error');
+    const chapters = [...film.querySelectorAll('.tabletop-chapters button')];
+
+    function playFilm() {
+      // Native controls remain available if the browser requires another tap.
+      video.play().catch(() => {});
+    }
+    function loadFilm() {
+      error.hidden = true;
+      video.src = trailer.href;
+      playFilm();
+    }
+    trailer.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      video.poster = trailer.querySelector('img').src;
+      film.showModal();
+      loadFilm();
+    });
+    for (const chapter of chapters) {
+      chapter.addEventListener('click', () => {
+        video.currentTime = Number(chapter.value);
+        playFilm();
+      });
+    }
+    video.addEventListener('timeupdate', () => {
+      const current = chapters.findLast(button => Number(button.value) <= video.currentTime);
+      for (const button of chapters) {
+        if (button === current) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      }
+    });
+    video.addEventListener('error', () => { if (film.open) error.hidden = false; });
+    error.querySelector('button').addEventListener('click', loadFilm);
+    film.addEventListener('click', event => { if (event.target === film) film.close(); });
+    film.addEventListener('close', () => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    });
+    window.addEventListener('pagehide', () => film.close());
+  }
+
   // Synthetic traces for the miniature interval tool, not patient records.
   const plot = $('.plot');
   if (!plot) return;

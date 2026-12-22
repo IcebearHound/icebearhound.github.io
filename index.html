@@ -11,13 +11,13 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./assets/aurora.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=11">
   <link rel="stylesheet" href="./jopixel.css">
   <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
-  <script defer src="./site.js?v=3"></script>
+  <script defer src="./site.js?v=4"></script>
   <script defer src="./landscape.js?v=2"></script>
-  <script defer src="./music.js"></script>
+  <script defer src="./music.js?v=2"></script>
   <script defer src="./jopixel.js?v=2"></script>
   <script defer src="./game-art.js"></script>
   <script async fetchpriority="low" src="https://icebearhound.github.io/WaveformReviewer/film/player.js?v=2"></script>
@@ -281,6 +281,29 @@
           <h2 id="coursework-title" data-en="Technical practice">课程实践</h2>
         </div>
       </div>
+      <article class="feature reveal" id="tabletopscenegen" aria-labelledby="tabletop-title">
+        <a class="tabletop-trailer" href="https://darkstars1922.github.io/TabletopSceneGen/site/media/tabletopscenegen.mp4"
+           target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="tabletop-film"
+           aria-label="观看技术短片《一张桌面，两套网格》，1 分钟" data-en-aria-label="Watch One Table, Two Meshes, a one-minute film in Chinese">
+          <img src="./assets/tabletop-apple.webp" loading="lazy" decoding="async" width="1600" height="900" alt="">
+          <span class="tabletop-play">
+            <svg aria-hidden="true"><use href="#play"/></svg>
+            <span data-en="Watch film">观看短片</span>
+            <time datetime="PT1M">01:00</time>
+          </span>
+        </a>
+        <div class="project-copy">
+          <p class="kind" data-en="Computer graphics · Fall 2026">计算机图形学 · 2026 秋</p>
+          <h3 id="tabletop-title" lang="en">TabletopSceneGen</h3>
+          <p data-en="Turn one photo into a 3D scene for physics simulation. We use 1,983 triangles to match the bottle’s orientation and keep all 14,000 triangles and textures for export.">从一张照片重建可用于物理仿真的三维桌面。以水壶为例，匹配朝向只用 1,983 个三角面，导出时保留全部 14,000 个面和贴图。</p>
+          <div class="project-links">
+            <a class="button secondary" href="https://darkstars1922.github.io/TabletopSceneGen/" hreflang="zh-CN" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#cube"/></svg><span data-en="Explore in 3D">探索 3D 场景</span><svg class="out" aria-hidden="true"><use href="#out"/></svg>
+            </a>
+            <a href="https://github.com/DarkStars1922/TabletopSceneGen" target="_blank" rel="noopener noreferrer" data-en="Source">项目源码</a>
+          </div>
+        </div>
+      </article>
       <div class="grid">
         <article class="project reveal">
           <div class="art studio" aria-hidden="true"></div>
@@ -601,6 +624,33 @@
       </div>
     </section>
   </main>
+  <dialog id="tabletop-film" aria-labelledby="tabletop-film-title">
+    <form method="dialog">
+      <svg aria-hidden="true"><use href="#cube"/></svg>
+      <strong id="tabletop-film-title" data-en="One Table, Two Meshes">一张桌面，两套网格</strong>
+      <button aria-label="关闭短片" data-en-aria-label="Close film" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <div class="tabletop-screen">
+      <video controls playsinline preload="none" width="1920" height="1080" aria-labelledby="tabletop-film-title"></video>
+      <div class="tabletop-error" role="alert" hidden>
+        <p data-en="The film couldn’t load.">短片加载失败。</p>
+        <button class="button secondary" type="button" data-en="Retry">重试</button>
+        <a class="link" href="https://darkstars1922.github.io/TabletopSceneGen/?film=1" target="_blank" rel="noopener noreferrer" data-en="Open on project site">在项目页观看</a>
+      </div>
+    </div>
+    <div class="tabletop-chapters" role="group" aria-label="跳至章节" data-en-aria-label="Skip to chapter">
+      <button value="0"><small>00:00</small><span data-en="Scene">场景重建</span></button>
+      <button value="11.8"><small>00:12</small><span data-en="Mesh">网格简化</span></button>
+      <button value="23.6"><small>00:24</small><span data-en="Triangles">面数对比</span></button>
+      <button value="34.3"><small>00:34</small><span data-en="Layout">布局精修</span></button>
+      <button value="51.45"><small>00:51</small><span data-en="Physics">刚体仿真</span></button>
+    </div>
+    <div class="tabletop-credits">
+      <span><a href="https://incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1100499" target="_blank" rel="noopener noreferrer">Cold Funk</a> · Kevin MacLeod <span data-en="(edit &amp; mix)">（剪辑混音）</span></span>
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+      <a href="https://github.com/DarkStars1922/TabletopSceneGen/blob/main/site/media/README.md" target="_blank" rel="noopener noreferrer" data-en="Data and credits">数据与完整署名</a>
+    </div>
+  </dialog>
   <footer>
     <div class="wrap">
       <span><img src="./assets/mark.svg" width="36" height="30" alt="">© 2026 IcebearHound</span>

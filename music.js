@@ -209,5 +209,6 @@
     if (phase !== 'idle') finish();
   }
   document.addEventListener('wr-film-open', stopAudio);
+  $('#tabletop-film video')?.addEventListener('play', stopAudio);
   window.addEventListener('pagehide', stopAudio);
 })();

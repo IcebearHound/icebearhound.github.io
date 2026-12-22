@@ -21,7 +21,8 @@ python -m http.server 8000 --bind 127.0.0.1
 - `language.js`：主页、游戏展厅和模组手记共用的中英文切换，`data-local-page` 链接保留语言。标题用 `data-en`，页面描述用 `data-english`。
 - `site.js`：导航、动态效果偏好和合成波形区间尺。波形仅为交互示意。
 - [WR 项目卡](https://icebearhound.github.io/#waveformreviewer)：点击跳动的心脏、片名或播放按钮都能观看《一拍之间》。封面由 `wr-field.svg`、`wr-heart.svg`、内联 SVG 和懒加载的剧照 `one-beat.webp` 组成。展开「波形尺与研究工作流」后，拖动 A、B 标记或用方向键调整，心形下方的光轨同步显示选中的 0–1000 毫秒区间。标题旁的 `wr-logo.svg` 来自 [WR 的品牌图标](https://icebearhound.github.io/WaveformReviewer/brand.svg)。
-- 播放器和两档 MP4 由同一域名下的 `/WaveformReviewer/film/` 提供。点击后才请求视频，打开时通过 `wr-film-open` 停止站内音频。播放器脚本不可用时，链接直接打开 1080p60 短片。
+- WR 播放器和两档 MP4 由同一域名下的 `/WaveformReviewer/film/` 提供。点击后才请求视频，打开时通过 `wr-film-open` 停止站内音频。播放器脚本不可用时，链接直接打开 1080p60 短片。
+- [TabletopSceneGen](https://icebearhound.github.io/#tabletopscenegen) 位于「课程实践」。点击红苹果封面播放 60 秒技术短片《一张桌面，两套网格》。封面 `assets/tabletop-apple.webp` 来自[项目原图](https://github.com/DarkStars1922/TabletopSceneGen/blob/main/site/media/apple.webp)，1080p60 MP4 由[项目站点](https://darkstars1922.github.io/TabletopSceneGen/?film=1)按需提供。换片时同步核对 `index.html` 中的章节起点（按钮 `value` 为秒数）、[实测数据与音频署名](https://github.com/DarkStars1922/TabletopSceneGen/blob/main/site/media/README.md)。
 - [SeekDB 横幅](https://icebearhound.github.io/#seekdb)的标题、图文检索插画（`assets/seekdb.svg`）和主按钮打开[决赛答辩 PPT](https://icebearhound.github.io/seekdb/talk/)。插画与 CampusLink 等项目共用 `.art` 的点阵背景和指针倾斜效果。[交互指南](https://icebearhound.github.io/seekdb/)和[四路检索实验](https://icebearhound.github.io/seekdb/#rrf)保留独立入口。展开「赛题基线、团队改动与验证」可查看「决赛原有」「我们新增」「我们改进」，分类依据为[决赛改动对照表](https://icebearhound.github.io/seekdb/#scopeLab)及基线 `d2742de1` 与提交 `6ca1f14e` 的差异。
 - `landscape.js`：三幅风景、切换手势、粒子和着色器。固定背景随滚动变暗，离开横幅后停用动画，子页面只显示静态插画。动效区域按 1672 × 941 原图的归一化坐标定位，更换构图时需同步调整。无 WebGL 时保留插画切换。
 - `music.js`：Web Audio 环境音、网易云播放器及星间回响。歌曲 ID 来自列表链接，仅展开时加载一个播放器。游戏支持触屏、鼠标和 1–5 键，Esc 退出。
@@ -48,7 +49,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ## 发布检查
 
 1. 检查手机与桌面的中英文版、三幅风景、菜单和减少动态效果。
-2. 点击 WR 心脏播放宣传片，关闭后展开「波形尺与研究工作流」，拖动 A、B 标记，检查插画光点、区间高亮和毫秒差值同步变化。打开项目演示、仓库与下载链接。
+2. 点击 WR 心脏播放宣传片，关闭后展开「波形尺与研究工作流」，拖动 A、B 标记，检查插画光点、区间高亮和毫秒差值同步变化。点击 TabletopSceneGen 封面，检查站内音频停止、章节跳转、Esc 关闭和重新播放。打开项目演示、仓库与下载链接。
 3. 切换音乐播放器并收起，确认没有叠播；在星间回响内测试重试、退出和切换页签。检查合成手册中 4 × 4 实验布局 → 太空服四件 → 月球、火锅 → 炼狱传送器 → 炼狱的联动，以及成就切换。打开更新手记，检查三套护甲切换、拖动与方向键旋转、中英文往返。
 4. 从首页两张 PC 海报进入展厅，试用滑动和方向键切换。检查 99.9 MHz 锁频、磁带倒回第 3 秒、三个报时结局；核对独乘与双人回放、敲门停顿、三通来电的开门判断。试用静音、重试和 Esc 退出。逐一打开三款小游戏，确认与海报对应。
 5. 发布源为 `main` 分支根目录，保留 `.nojekyll`。推送后确认 Pages 部署成功并复查公开主页和展厅。

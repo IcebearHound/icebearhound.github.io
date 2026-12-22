@@ -381,7 +381,7 @@ h3 { font-size: clamp(1.45rem, 2vw, 2rem); letter-spacing: -.04em; font-weight: 
 .wr-film-caption strong { color: #fff; font-size: clamp(1.25rem, 1.6vw, 1.6rem); }
 .wr-film-caption time { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
 .wr-trailer:is(:hover,:focus-visible) .wr-film-caption svg { transform: scale(1.08); background: #dbfff8; }
-.wr-trailer:focus-visible, .feature summary:focus-visible { outline-offset: -4px; }
+.feature > a:focus-visible, .feature summary:focus-visible { outline-offset: -4px; }
 .feature details { grid-column: 1 / -1; margin: 0; }
 .feature summary { min-height: 60px; padding: 0 var(--pad); }
 .wr-workflow { display: grid; grid-template-columns: var(--copy) 1fr; border-top: 1px solid var(--line); }
@@ -548,7 +548,7 @@ html:not(.js) .game { display: none; }
 .time-axis span:last-child { justify-self: end; }
 .signal figcaption { margin-top: .75rem; color: #bdcfdd; text-align: center; text-wrap: balance; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1.5rem; }
-#projects .grid { margin-top: 1.5rem; }
+.feature + .grid { margin-top: 1.5rem; }
 .project-copy { min-width: 0; overflow-wrap: anywhere; }
 .project-copy > h3 + p, .game-intro > h3 + p { text-wrap: pretty; }
 .project-copy > h3 + p:lang(zh-CN) { text-wrap: balance; }
@@ -645,6 +645,93 @@ html:not(.js) .game { display: none; }
 @media (min-width: 661px) and (max-width: 1180px) {
   .project .project-links { column-gap: .7rem; font-size: .86rem; }
   .project .project-links a:not(.button) { gap: .1rem; }
+}
+
+/* Keep the film's split wireframe cover intact, including its title. */
+.tabletop-trailer {
+  grid-area: 1 / 2;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background: #221f1a;
+}
+.tabletop-trailer img { display: block; width: 100%; height: auto; }
+.tabletop-play {
+  position: absolute;
+  bottom: 4%;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .65rem 1.15rem;
+  border-radius: 99px;
+  color: var(--night);
+  background: var(--accent);
+  font-size: .92rem;
+  font-weight: 680;
+  transition: background .3s, transform .4s var(--ease);
+}
+.tabletop-play time { font-variant-numeric: tabular-nums; font-size: .85em; }
+.tabletop-trailer:is(:hover,:focus-visible) .tabletop-play { transform: scale(1.05); background: #dbfff8; }
+#tabletopscenegen .button { min-height: 46px; padding-inline: 1rem; }
+#tabletopscenegen .project-links a:hover { color: var(--accent); }
+html:has(#tabletop-film[open]) { overflow: hidden; }
+#tabletop-film {
+  width: min(94vw, 1280px, (100dvh - 170px) * 16 / 9);
+  max-width: none;
+  max-height: 98dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--panel);
+  color: inherit;
+  box-shadow: 0 30px 110px #0009;
+}
+#tabletop-film::backdrop { background: #020916dc; backdrop-filter: blur(9px); }
+#tabletop-film form, .tabletop-credits { display: flex; align-items: center; gap: .6rem; padding: .25rem 1rem; }
+#tabletop-film form > svg { color: var(--accent); }
+#tabletop-film form button { margin-left: auto; display: grid; place-items: center; width: 44px; height: 44px; }
+#tabletop-film :focus-visible { outline-offset: -2px; }
+.tabletop-screen { position: relative; background: black; }
+.tabletop-screen video { display: block; width: 100%; height: auto; }
+.tabletop-error { position: absolute; inset: 0; background: var(--panel); text-align: center; align-content: center; }
+.tabletop-error button { margin: .75rem; min-height: 44px; }
+.tabletop-screen:has(.tabletop-error:not([hidden])) video { visibility: hidden; }
+.tabletop-screen:has(.tabletop-error:not([hidden])) + .tabletop-chapters { display: none; }
+.tabletop-chapters { display: flex; padding: .4rem; }
+.tabletop-chapters button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: .65rem;
+  font-size: .88rem;
+  color: #c5d8e7;
+}
+.tabletop-chapters small { margin-right: .6rem; font-variant-numeric: tabular-nums; }
+.tabletop-chapters button[aria-current], .tabletop-chapters button:hover { background: #79f5df17; color: var(--accent); }
+.tabletop-credits { flex-wrap: wrap; justify-content: space-between; padding-block: .5rem; font-size: .8rem; color: var(--muted); }
+.tabletop-credits a { text-decoration: underline; text-underline-offset: .2em; }
+.tabletop-credits > a:last-child { margin-left: auto; }
+#tabletop-film :is(a,button):hover { color: var(--accent); }
+@media (max-width: 940px) {
+  .tabletop-play { font-size: .84rem; padding: .45rem .85rem; gap: .4rem; }
+  .tabletop-chapters small { display: block; margin: 0; }
+  .tabletop-chapters button { font-size: .78rem; }
+  .tabletop-credits { row-gap: .35rem; }
+}
+@media (max-width: 520px) {
+  .tabletop-trailer { padding-bottom: 2rem; }
+  .tabletop-play { bottom: .75rem; }
+  .tabletop-credits > span { width: 100%; }
+}
+@media (max-width: 369px) {
+  #tabletopscenegen .button { padding-inline: .8rem; gap: .45rem; }
+  #tabletopscenegen .button .out { display: none; }
+}
+@media (max-height: 540px) {
+  #tabletop-film { width: min(96vw, (100dvh - 66px) * 16 / 9); }
+  .tabletop-chapters, .tabletop-credits > :not(:last-child) { display: none; }
+  .tabletop-credits { position: absolute; top: 0; right: 3.25rem; height: 52px; }
+  @media (max-width: 440px), (max-height: 300px) { .tabletop-credits { display: none; } }
 }
 
 /* A sleeve for the artist, not a reproduction of any individual cover. */
