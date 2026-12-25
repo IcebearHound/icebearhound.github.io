@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>LectureLens</title>
+  <defs>
+    <linearGradient id="cover" x1="14" y1="62" x2="107" y2="119" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ac94ff"/>
+      <stop offset=".55" stop-color="#8763fc"/>
+      <stop offset="1" stop-color="#4559ed"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="64" y1="31" x2="64" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#acbbff"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="45" y1="12" x2="83" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9cfff9"/>
+      <stop offset=".48" stop-color="#65ceff"/>
+      <stop offset="1" stop-color="#8063ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#cover)" d="M4 55q0-4 4-2l6 3v31l45 19q5 2 10 0l45-19V56l6-3q4-2 4 2v37q0 4-4 6l-50 21q-6 2.5-12 0L8 98q-4-2-4-6Z"/>
+  <path fill="url(#paper)" d="M20 34q0-5 5-3l4 2c-2 20 11 36 31 39v27L24 84q-4-2-4-6Zm88 0q0-5-5-3l-4 2c2 20-11 36-31 39v27l36-15q4-2 4-6Z"/>
+  <circle cx="64" cy="37" r="29" fill="url(#iris)"/>
+  <circle cx="64" cy="37" r="20" fill="#232264"/>
+  <path d="M64 21c2 10 6 14 16 16-10 2-14 6-16 16-2-10-6-14-16-16 10-2 14-6 16-16Z" fill="white"/>
+</svg>

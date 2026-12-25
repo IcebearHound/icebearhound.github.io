@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 128 128" fill="none">
+  <title>LLMonBoard</title>
+  <defs>
+    <linearGradient id="silicon" x1="36" y1="8" x2="83" y2="81" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ccfff0"/>
+      <stop offset=".54" stop-color="#61f4d4"/>
+      <stop offset="1" stop-color="#1dbfb6"/>
+    </linearGradient>
+    <linearGradient id="base" x1="9" y1="73" x2="119" y2="73" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#30dbc3"/>
+      <stop offset=".5" stop-color="#1cb8b5"/>
+      <stop offset=".5" stop-color="#138d9e"/>
+      <stop offset="1" stop-color="#0bafad"/>
+    </linearGradient>
+    <path id="pins" d="m20 88-10 6m25 2-10 6m25 2-10 6" stroke="#75efd8" stroke-linecap="round" stroke-width="8"/>
+  </defs>
+  <use href="#pins"/>
+  <use href="#pins" transform="translate(128) scale(-1 1)"/>
+  <path fill="url(#base)" d="m8 60 50 27q6 3 12 0l50-27v16q0 5-5 8l-45 24q-6 3-12 0L13 84q-5-3-5-8Z"/>
+  <path fill="url(#silicon)" d="M58 11q6-3 12 0l48 26q11 6 0 12L70 75q-6 3-12 0L10 49Q-1 43 10 37Z"/>
+  <path fill="#053844" d="M33 41c0-11 14-19 31-19s31 8 31 19-14 18-31 18l-6-.5-14 5 3-7C38 53 33 48 33 41Z"/>
+  <circle cx="50" cy="41" r="4.5" fill="#cdfff3"/>
+  <circle cx="64" cy="41" r="4.5" fill="#75efdc"/>
+  <circle cx="78" cy="41" r="4.5" fill="#ffcc69"/>
+</svg>

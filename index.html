@@ -11,7 +11,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./assets/aurora.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./styles.css?v=12">
   <link rel="stylesheet" href="./jopixel.css">
   <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
@@ -184,7 +184,7 @@
           <p class="public-note" data-en="The demo illustrates a research workflow; it does not establish clinical diagnostic capability or model performance.">演示仅用于研究工作流展示，不代表临床诊断能力或模型性能结论。</p>
         </details>
       </article>
-      <div class="grid">
+      <div class="grid project-pair">
         <article class="project reveal" id="seekdb" aria-labelledby="seek-title">
           <div class="seek-cover">
             <div class="art search" aria-hidden="true"></div>
@@ -229,6 +229,43 @@
             <div class="project-links"><a href="https://icebearhound.github.io/seekdb/#scopeLab" target="_blank" rel="noopener noreferrer" data-en="Compare the finals changes (Chinese)">查看决赛改动对照表</a></div>
           </details>
         </article>
+        <article class="project reveal" id="lecturelens" aria-labelledby="lecturelens-title">
+          <div class="art lecture" aria-hidden="true"></div>
+          <div class="project-copy">
+            <p class="kind" data-en="Learning tools · Interactive notes">学习工具 · 交互讲义</p>
+            <h3 id="lecturelens-title"><a href="https://icebearhound.github.io/LectureLens/" target="_blank" rel="noopener noreferrer" lang="en">LectureLens</a></h3>
+            <p data-en="Turn slides into interactive lessons. In the compilers course, click a term for its definition or change a grammar rule and step through the parser’s decisions.">把课件变成可以动手推演的讲义。学编译原理时，点一下术语就能查释义，还能改写文法，逐步查看语法分析过程。</p>
+            <div class="project-links">
+              <a href="https://icebearhound.github.io/LectureLens/" target="_blank" rel="noopener noreferrer" data-en="Compilers">读编译原理</a>
+              <a href="https://icebearhound.github.io/LectureLens/?lens" target="_blank" rel="noopener noreferrer" data-en="Library">课程书架</a>
+              <a href="https://github.com/IcebearHound/LectureLens" target="_blank" rel="noopener noreferrer" data-en="Source">源码</a>
+            </div>
+            <details>
+              <summary><span data-en="Technical notes">技术细节</span></summary>
+              <p data-en="The browser runs the exercises and saves your notes and mistakes locally. Connect the local service to turn your own slides or PDFs into lessons and bundle them with the originals in a .lens file for offline reading.">推演在浏览器里逐步计算，笔记和错题保存在本地。连接本机服务后，可以导入自己的 PPT 或 PDF，生成精讲，再把原稿和讲义打包成一个 .lens 文件，离线对照阅读。</p>
+              <div class="project-stack" role="group" aria-label="技术栈" data-en-aria-label="Technology stack"><span lang="en">TypeScript / React</span><span lang="en">Python</span><span lang="en">KaTeX</span></div>
+            </details>
+          </div>
+        </article>
+        <article class="project reveal" id="llmonboard" aria-labelledby="llmonboard-title">
+          <div class="art board" aria-hidden="true"></div>
+          <div class="project-copy">
+            <p class="kind" data-en="On-device AI · Smart homes">端侧大模型 · 智能家居</p>
+            <h3 id="llmonboard-title"><a href="https://icebearhound.github.io/llm-on-board-guide/" target="_blank" rel="noopener noreferrer" lang="en">LLMonBoard</a></h3>
+            <p data-en="Run Qwen on a Loongson 2K3000L board and trace how “turn on the living room light” becomes a plan. What if the light is already on?">在龙芯 2K3000L 上运行 Qwen，跟着一句「打开客厅的灯」看模型如何生成控制计划。如果灯已经亮了，还需要发指令吗？</p>
+            <div class="project-links">
+              <a href="https://icebearhound.github.io/llm-on-board-guide/lab1.html" hreflang="zh-CN" target="_blank" rel="noopener noreferrer" data-en="Deployment">模型部署</a>
+              <a href="https://icebearhound.github.io/llm-on-board-guide/lab5.html" hreflang="zh-CN" target="_blank" rel="noopener noreferrer" data-en="Adaptation">片上自进化</a>
+            </div>
+            <details>
+              <summary><span data-en="Technical notes">技术细节</span></summary>
+              <p data-en="The system stores 64 demonstrations in a separate memory without changing Qwen’s weights. It checks the plan against the current device states. In one test, a noise complaint prompted Qwen to switch on a silent player. With memory, it left the player off.">系统用 64 条示范建立可单独卸载的布局记忆，不改动模型权重。它结合设备当前状态核对计划。一次测试中，用户嫌吵，模型却想打开已经关机的播放器。加入记忆后，系统选择让播放器保持关闭。</p>
+              <div class="project-stack" role="group" aria-label="技术栈" data-en-aria-label="Technology stack"><span lang="en">llama.cpp</span><span lang="en">Qwen 0.5B</span><span lang="en">LoongArch</span></div>
+            </details>
+          </div>
+        </article>
+      </div>
+      <div class="grid">
         <article class="project reveal">
           <div class="art network" aria-hidden="true"></div>
           <div class="project-copy">

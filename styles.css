@@ -574,6 +574,13 @@ html:not(.js) .game { display: none; }
 }
 .project:hover .art::after { transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.07); }
 .search { --light: #153e85; --art: url("./assets/seekdb.svg?v=2"); }
+.project-pair :is(.lecture, .board)::after { background-size: auto 78%; filter: drop-shadow(0 9px 12px #020b2859); }
+.lecture { --light: #302b81; --art: url("./assets/lecturelens.svg"); }
+.board { --light: #075655; --art: url("./assets/llmonboard.svg"); }
+@media (min-width: 661px) {
+  .grid.project-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.project-pair + .grid { margin-top: 1.5rem; }
 .network { --light: #064770; --art: url("./assets/link.svg"); }
 .quota { --light: #352776; --art: url("./assets/quota.svg"); }
 .time { --light: #06585d; --art: url("./assets/time.svg"); }
