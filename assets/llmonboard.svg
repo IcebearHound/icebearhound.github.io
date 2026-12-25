@@ -1,25 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 128 128" fill="none">
-  <title>LLMonBoard</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="210" viewBox="0 0 480 210" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>LLMonBoard · 从一句指令到点亮台灯</title>
   <defs>
-    <linearGradient id="silicon" x1="36" y1="8" x2="83" y2="81" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ccfff0"/>
-      <stop offset=".54" stop-color="#61f4d4"/>
-      <stop offset="1" stop-color="#1dbfb6"/>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#96ffe3" stop-opacity=".66"/><stop offset=".46" stop-color="#0fb5aa" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#07688c" stop-opacity=".14"/>
     </linearGradient>
-    <linearGradient id="base" x1="9" y1="73" x2="119" y2="73" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#30dbc3"/>
-      <stop offset=".5" stop-color="#1cb8b5"/>
-      <stop offset=".5" stop-color="#138d9e"/>
-      <stop offset="1" stop-color="#0bafad"/>
+    <linearGradient id="edge" x2="1" y2="1">
+      <stop stop-color="white"/><stop offset=".54" stop-color="#8bffde"/><stop offset="1" stop-color="#13bfc3"/>
     </linearGradient>
-    <path id="pins" d="m20 88-10 6m25 2-10 6m25 2-10 6" stroke="#75efd8" stroke-linecap="round" stroke-width="8"/>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#4bb8b9"/><stop offset="1" stop-color="#074356"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="1" y2=".48">
+      <stop stop-color="#fff3ba"/><stop offset=".35" stop-color="#ffc474"/><stop offset="1" stop-color="#c26636"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#fff39b" stop-opacity=".67"/><stop offset=".72" stop-color="#ffe786" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="bloom" x="-60%" y="-90%" width="220%" height="280%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <g id="traces" stroke="#74f5e5">
+      <path d="M5 96h39l18 18h54m-96 39h51l18-18h30M44 172h48l20-20h26" opacity=".44"/>
+      <path d="M30 125h26m-37 7h25m24 49h45" stroke-dasharray="1 6" opacity=".65"/>
+      <g fill="#a4ffed"><circle cx="62" cy="114" r="2.5"/><circle cx="71" cy="153" r="2"/><circle cx="92" cy="172" r="3"/></g>
+    </g>
+    <rect id="pcb" x="-99" y="-60" width="198" height="120" rx="10"/>
+    <g id="hole" stroke="#a4ffed" fill="#0b394a" stroke-width="2">
+      <circle r="5"/><circle r="1" fill="#bcffeb"/>
+    </g>
+    <g id="bank">
+      <rect width="24" height="13" rx="2" fill="#0c354a" stroke="#7ad9ce"/>
+      <path d="M4 4h12" stroke="#97e1da" stroke-width="2"/>
+    </g>
+    <g id="pins" stroke="#a8fff0" stroke-width="3">
+      <path d="M-24 29v9m7-9v9m7-9v9m7-9v9m7-9v9m7-9v9m7-9v9m7-9v9"/>
+    </g>
+    <rect id="die" x="-32" y="-32" width="64" height="64" rx="5"/>
   </defs>
-  <use href="#pins"/>
-  <use href="#pins" transform="translate(128) scale(-1 1)"/>
-  <path fill="url(#base)" d="m8 60 50 27q6 3 12 0l50-27v16q0 5-5 8l-45 24q-6 3-12 0L13 84q-5-3-5-8Z"/>
-  <path fill="url(#silicon)" d="M58 11q6-3 12 0l48 26q11 6 0 12L70 75q-6 3-12 0L10 49Q-1 43 10 37Z"/>
-  <path fill="#053844" d="M33 41c0-11 14-19 31-19s31 8 31 19-14 18-31 18l-6-.5-14 5 3-7C38 53 33 48 33 41Z"/>
-  <circle cx="50" cy="41" r="4.5" fill="#cdfff3"/>
-  <circle cx="64" cy="41" r="4.5" fill="#75efdc"/>
-  <circle cx="78" cy="41" r="4.5" fill="#ffcc69"/>
+
+  <use href="#traces" x="9"/>
+  <use href="#traces" transform="translate(480 -14) scale(-1 1)"/>
+  <path d="M64 73Q205-31 408 71" stroke="#b2ffe4" opacity=".4" stroke-dasharray="2 6"/>
+
+  <!-- Board, copper traces and the raised processor in a common projection. -->
+  <g transform="matrix(1 -.33 .84 .54 232 122)">
+    <use href="#pcb" x="-8.4" y="10" fill="#07435a" stroke="#41b5b4" stroke-width="1.8"/>
+    <use href="#pcb" fill="#073843"/>
+    <use href="#pcb" fill="url(#glass)" stroke="url(#edge)" stroke-width="2.6"/>
+    <use href="#hole" x="-87" y="-48"/><use href="#hole" x="87" y="-48"/>
+    <use href="#hole" x="-87" y="48"/><use href="#hole" x="87" y="48"/>
+    <g stroke="#8bfce1" stroke-width="1.3" opacity=".7">
+      <path d="M-99-29h18l11 11h35m-64-2h15l9 9h41m-65 0h10l9 9h46m-65 0h6l9 9h50"/>
+      <path d="M-27 25v15l-9 9h-26m45-24v18l-9 9h-9M-7 28v25m10-25v25m10-25v15l10 10h26"/>
+      <path d="M21-39h17l12-12h18m-46 21h19l12-12h22M21-20h25l12-12h27v25"/>
+    </g>
+    <path d="M-65 54h29m76-6h20m11-6v11M-24-52h47" stroke="#a1ffdf" stroke-width="4" stroke-dasharray="1 5"/>
+    <use href="#bank" x="-77" y="-49"/><use href="#bank" x="-47" y="-49"/>
+    <use href="#bank" x="-72" y="18"/><use href="#bank" x="-44" y="18"/>
+    <path d="M-98 10h17m-17 8h17m-17 8h17m-17 8h17" stroke="#98fadd" stroke-width="4"/>
+    <path d="M-95 41h36l14-14h41V2h52l13-13h21" stroke="#53ffd4" stroke-width="6" filter="url(#bloom)"/>
+    <path d="M-95 41h36l14-14h41V2h52l13-13h21" stroke="#a7ffdb" stroke-width="2.6"/>
+    <circle cx="-59" cy="41" r="3" fill="white"/><circle cx="48" cy="2" r="3" fill="white"/>
+    <g transform="translate(-9 1)">
+      <use href="#pins"/><use href="#pins" transform="rotate(90)"/>
+      <use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+      <use href="#die" fill="#092e46" stroke="#70e8c8" stroke-width="1.5"/>
+      <g transform="translate(10 -12)">
+        <use href="#die" fill="#063e4c" stroke="#86fbe9" stroke-width="2"/>
+        <use href="#die" fill="url(#glass)"/>
+        <rect x="-24" y="-24" width="48" height="48" rx="4" fill="#002540" opacity=".55"/>
+        <path d="M-15-10 0 0l15-10M-15 10 0 0l15 10" stroke="#92ffdc" stroke-width="2"/>
+        <g fill="#dcfffa">
+          <circle cx="-15" cy="-10" r="3.4"/><circle cx="-15" cy="10" r="3.4"/>
+          <circle r="5"/><circle cx="15" cy="-10" r="3.4"/><circle cx="15" cy="10" r="3.4"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="m211 184 25-8m8-3 9-3m27-9 26-9" stroke="#78e6d6" stroke-width="2.5"/>
+
+  <!-- Spoken command. -->
+  <path d="M157 82v14q0 9 10 9h14l19 10" stroke="#74ffdf" stroke-width="6" filter="url(#bloom)"/>
+  <path d="M157 82v14q0 9 10 9h14l19 10" stroke="#b4ffed" stroke-width="2"/>
+  <g transform="translate(89 29) rotate(-9)">
+    <path d="M12 0h64q12 0 12 12v26q0 12-12 12H59v13L44 50H12Q0 50 0 38V12Q0 0 12 0Z" fill="#0e4255"/>
+    <path d="M12 0h64q12 0 12 12v26q0 12-12 12H59v13L44 50H12Q0 50 0 38V12Q0 0 12 0Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+    <path d="M16 23v4m8-9v14m8-21v28m8-19v10m8-14v18m8-22v26m8-19v12m8-8v4" stroke="#eaffff" stroke-width="4"/>
+  </g>
+
+  <!-- The instruction lights a desk lamp. -->
+  <ellipse cx="315" cy="118" rx="25" ry="9" fill="#0a4754" stroke="#5acac5"/>
+  <ellipse cx="315" cy="114" rx="25" ry="9" fill="url(#metal)" stroke="url(#edge)" stroke-width="1.8"/>
+  <path d="M315 113 370 65 337 31" stroke="#68cbbe" stroke-width="9"/>
+  <path d="M315 113 370 65 337 31" stroke="#0c4b59" stroke-width="5"/>
+  <path d="M315 109 366 65 337 35" stroke="#b4ffeb" stroke-width="1.5"/>
+  <g stroke="#c1ffed" stroke-width="2" fill="#17636c">
+    <circle cx="315" cy="113" r="5"/><circle cx="370" cy="65" r="7"/>
+    <circle cx="370" cy="65" r="2" fill="#fff6b5"/><circle cx="337" cy="31" r="6"/>
+  </g>
+  <g transform="translate(337 31) rotate(46)">
+    <path d="m-25 31-28 112H53L25 31Z" fill="url(#beam)" filter="url(#bloom)"/>
+    <path d="M-11 11V4q0-5 5-5H6q5 0 5 5v7q14 5 14 21h-50q0-16 14-21Z" fill="url(#shade)" stroke="#fff6c3" stroke-width="2"/>
+    <ellipse cy="32" rx="25" ry="6" fill="#fff0ad" stroke="#fffbdf" stroke-width="1.5"/>
+    <ellipse cy="34" rx="19" ry="8" fill="#ffc859" filter="url(#bloom)"/>
+    <ellipse cy="34" rx="10" ry="6" fill="#fffde5"/>
+    <path d="M-10 10h19m-26 13q2-5 7-7" stroke="#fff7cc" stroke-width="2"/>
+  </g>
 </svg>
