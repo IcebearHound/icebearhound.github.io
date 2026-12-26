@@ -6,17 +6,18 @@
   <meta name="theme-color" content="#040e22">
   <meta name="description" content="IcebearHound（白熊苍狗）的个人主页。探索科研波形可视化、SeekDB 图文混合检索、跨设备通信、开发工具、三维重建、原创音乐、独立游戏与《我的世界》模组 JoPixelEX。" data-english="IcebearHound’s portfolio of research software, SeekDB hybrid search, networking, developer tools, 3D reconstruction, original music, indie games and the JoPixelEX Minecraft mod.">
   <meta property="og:title" content="IcebearHound · 白熊苍狗">
-  <meta property="og:image" content="https://icebearhound.github.io/assets/aurora.webp">
+  <meta property="og:image" content="https://icebearhound.github.io/assets/cloud-sea.webp">
   <title data-en="IcebearHound · Software, Games &amp; Music">IcebearHound · 白熊苍狗</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="./assets/aurora.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/cloud-sea.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=13">
+  <link rel="stylesheet" href="./styles.css?v=14">
   <link rel="stylesheet" href="./jopixel.css">
   <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
   <script defer src="./site.js?v=4"></script>
-  <script defer src="./landscape.js?v=2"></script>
+  <script defer src="./skies.js"></script>
+  <script defer src="./landscape.js?v=3"></script>
   <script defer src="./music.js?v=2"></script>
   <script defer src="./jopixel.js?v=2"></script>
   <script defer src="./game-art.js"></script>
@@ -24,8 +25,12 @@
 </head>
 <body>
   <div class="world" aria-hidden="true">
-    <div class="landscape"><img src="./assets/aurora.webp" width="1672" height="941" alt="" fetchpriority="high"></div>
-    <canvas id="sky"></canvas>
+    <div class="landscape">
+      <div class="painting">
+        <img src="./assets/cloud-sea.webp" width="1672" height="941" alt="" fetchpriority="high">
+        <img class="cloud-hound" src="./assets/cloud-hound.webp" width="1176" height="380" alt="">
+      </div>
+    </div>
   </div>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -85,14 +90,15 @@
         <div class="scenes" role="group" aria-label="切换风景" data-en-aria-label="Landscape selector" hidden>
           <div class="scene-caption">
             <div class="scene-title" aria-live="polite" aria-atomic="true">
-              <span data-en="Aurora">极光冰原</span>
+              <span data-en="Cloud Hound">白云苍狗</span>
+              <span data-en="Aurora" hidden>极光冰原</span>
               <span data-en="Stargazing" hidden>星河之夜</span>
               <span data-en="Daybreak" hidden>山间晨曦</span>
             </div>
             <span class="scene-hint" data-en="Scroll or click to switch">下滑或单击切换</span>
             <span class="scene-hint touch" data-en="Swipe down or tap">下滑或轻触切换</span>
           </div>
-          <span class="counter" aria-hidden="true"><b>01</b><span></span>03</span>
+          <span class="counter" aria-hidden="true"><b>01</b><span></span>04</span>
           <button class="round" aria-label="上一幅风景" data-en-aria-label="Previous landscape"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button>
           <button class="round" aria-label="下一幅风景" data-en-aria-label="Next landscape"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
