@@ -10,17 +10,19 @@
   } catch {}
   document.body.dataset.scene = names[index];
 
-  // On the gallery and release notes the paper and sky stay still.
+  // The gallery and release notes only need the selected sky colour.
   const hero = document.querySelector('.hero');
   if (!hero) return;
   const world = document.querySelector('.world');
   const layer = world.querySelector('.landscape');
   const painting = layer.querySelector('.painting');
-  const paper = painting.querySelector('img');
+  const range = painting.querySelector('img');
   const controls = hero.querySelector('.scenes');
+  const sound = document.getElementById('sound');
+  const playing = () => sound.getAttribute('aria-pressed') === 'true';
   const reduced = () => document.documentElement.classList.contains('reduced');
 
-  // Each scene contributes a colour wash and weather to the SAME scroll.
+  // All four skies share the same mountains and the same clock.
   // A critically damped spring keeps both the mix and its velocity continuous
   // when a new gesture interrupts a transition, including 04 ↔ 01.
   const weights = names.map((_, i) => Number(i === index));
@@ -38,19 +40,19 @@
   }
 
   const canvas = document.createElement('canvas');
-  const vapour = new Image();
-  vapour.src = './assets/ink/vapour.webp';
+  const clouds = new Image();
+  clouds.src = './assets/sky/wisps.webp';
   const pointer = {x: 0, y: 0, toX: 0, toY: 0};
   let draw, frame, last, nextFrame, time = 0, visible = false;
 
   function fit() {
     if (!draw) return;
-    const width = Math.min(paper.naturalWidth, Math.ceil(painting.clientWidth * devicePixelRatio));
+    const width = Math.min(range.naturalWidth, Math.ceil(painting.clientWidth * devicePixelRatio));
     if (width !== canvas.width) {
       canvas.width = width;
-      canvas.height = Math.round(width * paper.naturalHeight / paper.naturalWidth);
+      canvas.height = Math.round(width * range.naturalHeight / range.naturalWidth);
     }
-    draw(time, weights, pointer);
+    draw(time, weights, pointer, playing());
   }
 
   function animate(now) {
@@ -66,7 +68,7 @@
     const follow = 1 - Math.exp(-dt * 3);
     pointer.x += (pointer.toX - pointer.x) * follow;
     pointer.y += (pointer.toY - pointer.y) * follow;
-    draw(time, weights, pointer);
+    draw(time, weights, pointer, playing());
   }
 
   function sync() {
@@ -76,11 +78,11 @@
       velocity.fill(0);
       time = pointer.x = pointer.y = 0;
     }
-    if (!visible || document.hidden || !paper.naturalWidth || typeof createInkSky !== 'function') return;
+    if (!visible || document.hidden || !range.naturalWidth || typeof createCloudSky !== 'function') return;
     if (!draw) {
       const ctx = canvas.getContext('2d', {alpha: false});
       if (!ctx) return;
-      draw = createInkSky(ctx, paper, vapour);
+      draw = createCloudSky(ctx, range, clouds);
       fit();
       painting.append(canvas);
     } else fit();
@@ -90,19 +92,18 @@
     frame = requestAnimationFrame(animate);
   }
 
-  // Keep the paper light behind the introduction and dark behind the projects.
-  const intro = hero.querySelector('.intro');
-  const actions = intro.querySelector('.actions');
+  // Let the picture dim under the projects without darkening the hero.
   function shade() {
     world.style.setProperty('--edge', hero.offsetHeight - scrollY + 'px');
   }
-  function layout() {
-    world.style.setProperty('--copy-end', intro.offsetTop + actions.offsetTop + actions.offsetHeight + 'px');
-    shade();
-  }
-  layout();
-  new ResizeObserver(() => requestAnimationFrame(layout)).observe(intro);
-  new ResizeObserver(fit).observe(layer);
+  const intro = hero.querySelector('.intro');
+  const actions = intro.querySelector('.actions');
+  new ResizeObserver(() => {
+    const end = intro.offsetTop + actions.offsetTop + actions.offsetHeight;
+    world.style.setProperty('--copy-end', end + 'px');
+  }).observe(intro);
+  new ResizeObserver(shade).observe(hero);
+  new ResizeObserver(fit).observe(painting);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     shade();
@@ -110,8 +111,12 @@
     else window.removeEventListener('scroll', shade);
     sync();
   }).observe(hero);
-  paper.addEventListener('load', sync, {once: true});
-  vapour.addEventListener('load', fit, {once: true});
+  range.addEventListener('load', sync, {once: true});
+  clouds.addEventListener('load', fit, {once: true});
+  // With motion off, update the headphone light once per change, not on a loop.
+  new MutationObserver(() => {
+    if (reduced() && visible && !document.hidden) fit();
+  }).observe(sound, {attributeFilter: ['aria-pressed']});
   document.addEventListener('motionchange', sync);
   document.addEventListener('visibilitychange', sync);
   hero.addEventListener('pointermove', e => {
