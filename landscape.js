@@ -1,144 +1,101 @@
 (() => {
-  const layer = document.querySelector('.landscape');
   const names = ['cloud-sea', 'aurora', 'orbit', 'sunrise'];
   const preference = 'icebear-portfolio-scene';
-  let painting = layer.querySelector('.painting');
-  const still = painting.querySelector('img');
-  const hound = painting.querySelector('.cloud-hound');
   let index = 0;
   try {
     const saved = sessionStorage.getItem(preference);
-    // Older tabs used 0, 1 and 2 for Aurora, Stargazing and Daybreak.
-    const legacyName = ['aurora', 'orbit', 'sunrise'][saved];
-    index = Math.max(0, names.indexOf(legacyName || saved));
+    // The original three-scene selector stored numbers rather than names.
+    const legacy = ['aurora', 'orbit', 'sunrise'][saved];
+    index = Math.max(0, names.indexOf(legacy || saved));
   } catch {}
-  if (index) still.src = './assets/' + names[index] + '.webp';
-  hound.hidden = index !== 0;
+  document.body.dataset.scene = names[index];
 
-  // The gallery and release notes share the composition, not the animation.
+  // On the gallery and release notes the paper and sky stay still.
   const hero = document.querySelector('.hero');
   if (!hero) return;
   const world = document.querySelector('.world');
+  const layer = world.querySelector('.landscape');
+  const painting = layer.querySelector('.painting');
+  const paper = painting.querySelector('img');
   const controls = hero.querySelector('.scenes');
   const reduced = () => document.documentElement.classList.contains('reduced');
-  const first = names[index];
-  const images = new Map();
-  function load(name) {
-    if (!images.has(name)) {
-      const image = name === first ? still : name === 'cloud-hound' ? hound : new Image();
-      if (!image.src) {
-        image.alt = '';
-        image.src = './assets/' + name + '.webp';
-      }
-      // Waiting for decode() on a detached texture can stall the first frame
-      // in a local-file preview. The load event also works without a server.
-      const ready = image.complete ? Promise.resolve() : new Promise(resolve => {
-        image.onload = image.onerror = resolve;
-      });
-      images.set(name, ready.then(() => {
-        image.onload = image.onerror = null;
-        if (!image.naturalWidth) {
-          images.delete(name);
-          throw new Error('Cannot load ' + name);
-        }
-        return image;
-      }));
-    }
-    return images.get(name);
-  }
 
-  const pointer = { x: 0, y: 0, toX: 0, toY: 0 };
-  let visible = false, frame, last, nextFrame, time = 0;
-  let motion, pending, revision = 0, transition;
-  const active = () => visible && !document.hidden && !reduced();
-
-  async function prepare(name) {
-    if (!active() || typeof createSky !== 'function') return null;
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-    try {
-      const draw = await createSky(name, ctx, load);
-      return {canvas, ctx, draw};
-    } catch (error) {
-      // A missing weather texture must not break the painting or selector.
-      console.warn('Could not load the animated landscape:', name, error);
-      return null;
+  // Each scene contributes a colour wash and weather to the SAME scroll.
+  // A critically damped spring keeps both the mix and its velocity continuous
+  // when a new gesture interrupts a transition, including 04 ↔ 01.
+  const weights = names.map((_, i) => Number(i === index));
+  const velocity = names.map(() => 0);
+  function blend(dt) {
+    const rate = 5.8;
+    const decay = Math.exp(-rate * dt);
+    for (let i = 0; i < weights.length; i++) {
+      const goal = Number(i === index);
+      const offset = weights[i] - goal;
+      const slope = velocity[i] + rate * offset;
+      weights[i] = goal + (offset + slope * dt) * decay;
+      velocity[i] = (velocity[i] - rate * slope * dt) * decay;
     }
   }
+
+  const canvas = document.createElement('canvas');
+  const vapour = new Image();
+  vapour.src = './assets/ink/vapour.webp';
+  const pointer = {x: 0, y: 0, toX: 0, toY: 0};
+  let draw, frame, last, nextFrame, time = 0, visible = false;
 
   function fit() {
-    if (!motion || !active()) return;
-    const {canvas, ctx, draw} = motion;
-    const width = Math.min(1672, Math.ceil(painting.clientWidth * Math.min(devicePixelRatio, 1.5)));
-    if (canvas.width !== width) {
+    if (!draw) return;
+    const width = Math.min(paper.naturalWidth, Math.ceil(painting.clientWidth * devicePixelRatio));
+    if (width !== canvas.width) {
       canvas.width = width;
-      canvas.height = Math.round(width * 941 / 1672);
-      ctx.setTransform(width / 1672, 0, 0, canvas.height / 941, 0, 0);
+      canvas.height = Math.round(width * paper.naturalHeight / paper.naturalWidth);
     }
-    draw(time, pointer);
+    draw(time, weights, pointer);
   }
 
-  // Draw just the transparent weather layer. Never resample the foreground.
   function animate(now) {
     frame = requestAnimationFrame(animate);
     if (now < nextFrame - 1) return;
-    nextFrame = Math.max(now, nextFrame + 1000 / 30);
+    // Spend the extra frames while the sky is changing; idle mist runs at 30.
+    const fps = weights[index] < .99 ? 60 : 30;
+    nextFrame = Math.max(now, nextFrame + 1000 / fps);
     const dt = Math.min((now - last) / 1000, .1);
     last = now;
     time += dt;
-    const follow = 1 - Math.exp(-dt * 4);
+    blend(dt);
+    const follow = 1 - Math.exp(-dt * 3);
     pointer.x += (pointer.toX - pointer.x) * follow;
     pointer.y += (pointer.toY - pointer.y) * follow;
-    if (transition?.motion && transition.fade.playState !== 'finished') {
-      transition.motion.draw(transition.time + time, pointer);
-    }
-    motion.draw(time, pointer);
+    draw(time, weights, pointer);
   }
 
-  async function sync() {
+  function sync() {
     cancelAnimationFrame(frame);
-    const request = ++revision;
-    world.classList.toggle('live', active());
-    if (!active()) transition?.close();
-    const spirit = index === 0 && painting.querySelector('.cloud-hound');
     if (reduced()) {
-      if (motion) motion.canvas.hidden = true;
-      if (spirit) spirit.hidden = false;
-      return;
+      weights.forEach((_, i) => { weights[i] = Number(i === index); });
+      velocity.fill(0);
+      time = pointer.x = pointer.y = 0;
     }
-    if (!active()) return;
-    if (!motion) {
-      // A slow load must not restart motion after a swipe or a tab switch.
-      pending ??= prepare(names[index]);
-      const ready = await pending;
-      if (request !== revision || !ready) return;
-      motion = ready;
-      painting.append(motion.canvas);
-    }
-    fit();
-    motion.canvas.hidden = false;
-    if (spirit) spirit.hidden = true;
+    if (!visible || document.hidden || !paper.naturalWidth || typeof createInkSky !== 'function') return;
+    if (!draw) {
+      const ctx = canvas.getContext('2d', {alpha: false});
+      if (!ctx) return;
+      draw = createInkSky(ctx, paper, vapour);
+      fit();
+      painting.append(canvas);
+    } else fit();
+    if (reduced()) return;
     last = performance.now();
     nextFrame = last + 1000 / 30;
     frame = requestAnimationFrame(animate);
   }
 
-  function shade() {
-    const progress = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * .65)));
-    world.style.setProperty('--away', progress);
-  }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .12;
-    shade();
-    if (visible) window.addEventListener('scroll', shade, {passive: true});
-    else window.removeEventListener('scroll', shade);
-    sync();
-  }, {threshold: .12}).observe(hero);
-  // Reserve real space below the translated introduction on small screens.
-  // offsetTop ignores the entrance and scroll transforms.
+  // Keep the paper light behind the introduction and dark behind the projects.
   const intro = hero.querySelector('.intro');
   const actions = intro.querySelector('.actions');
+  function shade() {
+    world.style.setProperty('--edge', hero.offsetHeight - scrollY + 'px');
+  }
   function layout() {
     world.style.setProperty('--copy-end', intro.offsetTop + actions.offsetTop + actions.offsetHeight + 'px');
     shade();
@@ -146,6 +103,15 @@
   layout();
   new ResizeObserver(() => requestAnimationFrame(layout)).observe(intro);
   new ResizeObserver(fit).observe(layer);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    shade();
+    if (visible) window.addEventListener('scroll', shade, {passive: true});
+    else window.removeEventListener('scroll', shade);
+    sync();
+  }).observe(hero);
+  paper.addEventListener('load', sync, {once: true});
+  vapour.addEventListener('load', fit, {once: true});
   document.addEventListener('motionchange', sync);
   document.addEventListener('visibilitychange', sync);
   hero.addEventListener('pointermove', e => {
@@ -161,69 +127,11 @@
     controls.querySelector('b').textContent = '0' + (index + 1);
     controls.querySelectorAll('.scene-title span').forEach((el, i) => el.hidden = i !== index);
   }
-
-  // Keep both skies in motion. The silhouettes trade places behind a passing
-  // bank of cloud instead of leaving two translucent bears on the same ridge.
-  function dissolve(previous) {
-    const release = () => {
-      previous.remove();
-      previous.replaceChildren();
-    };
-    if (!active()) return release();
-    const cloud = document.createElement('div');
-    cloud.className = 'passing-cloud';
-    layer.append(cloud);
-    const beat = 300;
-    const fade = previous.animate({opacity: [1, 0]}, {delay: beat, duration: beat, fill: 'both'});
-    const crossing = cloud.animate({
-      opacity: [0, .12, .96, .12, 0],
-      transform: ['translate(10%, 19%)', 'translate(-10%, -19%)']
-    }, beat * 3);
-    function close() {
-      crossing.onfinish = null;
-      crossing.cancel();
-      fade.cancel();
-      cloud.remove();
-      release();
-      transition = null;
-    }
-    crossing.onfinish = close;
-    transition = {motion, time, fade, close};
-  }
-
-  let wanted = index;
-  async function change(step) {
-    wanted = (wanted + step + names.length) % names.length;
-    const target = wanted;
-    if (target === index) return;
-    const weather = active() ? prepare(names[target]) : null;
-    let image;
-    try { [image] = await Promise.all([load(names[target]), weather]); }
-    catch {
-      if (target === wanted) wanted = index;
-      return;
-    }
-    if (target !== wanted || index === target) return;
-
-    transition?.close();
-    const previous = painting;
-    painting = previous.cloneNode(false);
-    painting.append(image);
-    if (!target) {
-      const spirit = hound.cloneNode();
-      spirit.hidden = false;
-      painting.append(spirit);
-    }
-    layer.prepend(painting);
-    dissolve(previous);
-
-    index = target;
-    time = 0;
-    motion = null;
-    pending = weather;
+  function change(step) {
+    index = (index + step + names.length) % names.length;
     showScene();
     try { sessionStorage.setItem(preference, names[index]); } catch {}
-    sync();
+    if (reduced()) sync();
   }
   showScene();
   controls.hidden = false;

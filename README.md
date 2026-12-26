@@ -2,17 +2,17 @@
 
 [中文主页](https://icebearhound.github.io/) · [English](https://icebearhound.github.io/?lang=en)
 
-原生 HTML、CSS 和 JavaScript，直接由 GitHub Pages 发布，无构建步骤或运行时依赖。插画、图标和字体都在 `assets/`。Plus Jakarta Sans 使用 [SIL OFL 1.1](assets/jakarta-LICENSE.txt)。
+原生 HTML、CSS 和 JavaScript，直接由 GitHub Pages 发布，无构建步骤或运行时依赖。插画、图标和字体都在 `assets/`。字体许可：[Plus Jakarta Sans](assets/jakarta-LICENSE.txt)、[Cormorant Garamond](assets/ink/cormorantgaramond-LICENSE.txt)、[Noto Serif SC](assets/ink/notoserifsc-LICENSE.txt)、[Ma Shan Zheng](assets/ink/mashanzheng-LICENSE.txt)。
 
 ## 本地预览
 
-双击 `index.html` 即可预览四幅动态风景。要按网站方式加载字体和其他资源，在仓库根目录运行：
+双击 `index.html` 即可预览水墨长卷。要按网站方式加载字体和其他资源，在仓库根目录运行：
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-打开 [localhost:8000](http://localhost:8000/)。在首页横幅上单击、向下滚动滚轮或用手指向下轻扫，切换到下一幅风景。也可以左右轻扫或使用右下角的箭头。选中的风景会铺在各栏目下方，并在同一标签页的游戏展厅和模组手记中保留。右上角声波按钮控制环境音，默认静音。系统的「减少动态效果」或页脚开关可停用装饰动画。
+打开 [localhost:8000](http://localhost:8000/)。单击首屏空白处、向下滚动滚轮或用手指向下轻扫，依次看「白云苍狗」「极光冰原」「星河之夜」「山间晨曦」。左右轻扫或使用画面下方的箭头可以往返，过渡中也可以换方向。游戏展厅和模组手记会保留同一标签页选中的天色。右上角声波按钮控制环境音，默认静音。系统的「减少动态效果」或页脚开关可停用装饰动画。
 
 ## 维护
 
@@ -24,8 +24,8 @@ python -m http.server 8000 --bind 127.0.0.1
 - WR 播放器和两档 MP4 由同一域名下的 `/WaveformReviewer/film/` 提供。点击后才请求视频，打开时通过 `wr-film-open` 停止站内音频。播放器脚本不可用时，链接直接打开 1080p60 短片。
 - [TabletopSceneGen](https://icebearhound.github.io/#tabletopscenegen) 位于「课程实践」。点击红苹果封面播放 60 秒技术短片《一张桌面，两套网格》。封面 `assets/tabletop-apple.webp` 来自[项目原图](https://github.com/DarkStars1922/TabletopSceneGen/blob/main/site/media/apple.webp)，1080p60 MP4 由[项目站点](https://darkstars1922.github.io/TabletopSceneGen/?film=1)按需提供。换片时同步核对 `index.html` 中的章节起点（按钮 `value` 为秒数）、[实测数据与音频署名](https://github.com/DarkStars1922/TabletopSceneGen/blob/main/site/media/README.md)。
 - [SeekDB 横幅](https://icebearhound.github.io/#seekdb)的标题、图文检索插画（`assets/seekdb.svg`）和主按钮打开[决赛答辩 PPT](https://icebearhound.github.io/seekdb/talk/)。插画与 CampusLink 等项目共用 `.art` 的点阵背景和指针倾斜效果。[交互指南](https://icebearhound.github.io/seekdb/)和[四路检索实验](https://icebearhound.github.io/seekdb/#rrf)保留独立入口。展开「赛题基线、团队改动与验证」可查看「决赛原有」「我们新增」「我们改进」，分类依据为[决赛改动对照表](https://icebearhound.github.io/seekdb/#scopeLab)及基线 `d2742de1` 与提交 `6ca1f14e` 的差异。
-- `landscape.js`：默认展示「白云苍狗」，管理四景切换、手势和同一标签页的选景记忆。离开首屏或切到后台时暂停动画。子页面和减少动态效果模式显示静态插画。
-- `skies.js`：在透明画布上分别绘制云犬与云海、极光与倒影、星河与流星、晨光与飞鸟。画布和底图共用 1672 × 941 的等比裁切；更换构图时需同步调整山脊遮罩、围巾和水面的位置。
+- `landscape.js`：管理手势和选景记忆。四景共用一张画布和一条时间轴，切景只改变目标值，保留当前混合比例和变化速度。离开首屏或切到后台时暂停，减少动态效果模式直接绘制目标静帧。
+- `skies.js`：在 `assets/ink/scroll.webp` 上叠染天色、日月和多层流雾，`vapour.webp` 随雾气聚散显出犬形。山石、松枝和角色不做形变。画布与底图按 1672 × 941 等比裁切；更换构图时需同步调整山脊遮罩、雾带位置和前景边界。
 - `music.js`：Web Audio 环境音、网易云播放器及星间回响。歌曲 ID 来自列表链接，仅展开时加载一个播放器。游戏支持触屏、鼠标和 1–5 键，Esc 退出。
 - `jopixel.js`、`jopixel.css`：游戏页签、维度插画、合成手册和成就图鉴。[游戏区](https://icebearhound.github.io/#games)默认展示精选游戏，保留 [JoPixelEX](https://icebearhound.github.io/#jopixelex)、[合成手册](https://icebearhound.github.io/#recipes) 和 [星间回响](https://icebearhound.github.io/#star-echo) 的直达链接。
 
@@ -49,7 +49,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 发布检查
 
-1. 检查手机与桌面的中英文版、四景切换、菜单和减少动态效果。在「白云苍狗」停留 15 秒看一轮云犬聚散；转动屏幕或调整窗口时，检查山脊和角色轮廓是否保持原比例。
+1. 检查手机与桌面的中英文版、菜单和减少动态效果。在「白云苍狗」停留 17 秒看一轮云犬聚散；从 04 切回 01、连续切换和中途反向时，检查云雾是否接续、山脊是否重影。转动屏幕或调整窗口时，确认画面保持原比例。
 2. 点击 WR 心脏播放宣传片，关闭后展开「波形尺与研究工作流」，拖动 A、B 标记，检查插画光点、区间高亮和毫秒差值同步变化。点击 TabletopSceneGen 封面，检查站内音频停止、章节跳转、Esc 关闭和重新播放。打开项目演示、仓库与下载链接。
 3. 切换音乐播放器并收起，确认没有叠播；在星间回响内测试重试、退出和切换页签。检查合成手册中 4 × 4 实验布局 → 太空服四件 → 月球、火锅 → 炼狱传送器 → 炼狱的联动，以及成就切换。打开更新手记，检查三套护甲切换、拖动与方向键旋转、中英文往返。
 4. 从首页两张 PC 海报进入展厅，试用滑动和方向键切换。检查 99.9 MHz 锁频、磁带倒回第 3 秒、三个报时结局；核对独乘与双人回放、敲门停顿、三通来电的开门判断。试用静音、重试和 Esc 退出。逐一打开三款小游戏，确认与海报对应。
