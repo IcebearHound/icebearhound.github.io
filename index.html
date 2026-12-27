@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b203e">
+  <meta name="theme-color" content="#060e1d">
   <meta name="description" content="IcebearHound（白熊苍狗）的个人主页。探索科研波形可视化、SeekDB 图文混合检索、跨设备通信、开发工具、三维重建、原创音乐、独立游戏与《我的世界》模组 JoPixelEX。" data-english="IcebearHound’s portfolio of research software, SeekDB hybrid search, networking, developer tools, 3D reconstruction, original music, indie games and the JoPixelEX Minecraft mod.">
   <meta property="og:title" content="IcebearHound · 白熊苍狗">
-  <meta property="og:image" content="https://icebearhound.github.io/assets/sky/range.webp">
+  <meta property="og:image" content="https://icebearhound.github.io/assets/sky/eclipse.webp">
   <title data-en="IcebearHound · Software, Games &amp; Music">IcebearHound · 白熊苍狗</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="./assets/sky/range.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/sky/tempest.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/sky/watchers.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=16">
+  <link rel="stylesheet" href="./styles.css?v=17">
   <link rel="stylesheet" href="./jopixel.css">
   <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
   <script defer src="./site.js?v=4"></script>
-  <script defer src="./skies.js?v=3"></script>
-  <script defer src="./landscape.js?v=5"></script>
+  <script defer src="./skies.js?v=4"></script>
+  <script defer src="./landscape.js?v=6"></script>
   <script defer src="./music.js?v=2"></script>
   <script defer src="./jopixel.js?v=2"></script>
   <script defer src="./game-art.js"></script>
@@ -27,7 +28,8 @@
   <div class="world" aria-hidden="true">
     <div class="landscape">
       <div class="painting">
-        <img src="./assets/sky/range.webp" width="1672" height="941" alt="" fetchpriority="high">
+        <img src="./assets/sky/tempest.webp" width="1672" height="941" alt="" fetchpriority="high">
+        <img class="watchers" src="./assets/sky/watchers.webp" width="1152" height="768" alt="" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -75,7 +77,19 @@
       <div class="wrap">
         <div class="intro">
           <p class="hello" data-en="Hello, I’m">你好，我是</p>
-          <h1 id="name" lang="en">IcebearHound</h1>
+          <h1 id="name" lang="en">
+            <span>IcebearHound</span>
+            <svg viewBox="0 0 427 100" aria-hidden="true" fill-rule="evenodd">
+              <path d="M0 0H22V100H0ZM91 37H69V28Q69 18 60 18T51 28V72Q51 82 60 82T69 72V59H91V72Q91 100 60 100T29 72V28Q29 0 60 0T91 28Z"/>
+              <path d="M98 0H153L148 19H120V40H147V59H120V81H153V100H98ZM159 0H193Q221 0 221 25V30Q221 44 209 48Q223 52 223 69V73Q223 100 194 100H159ZM181 18V40H190Q199 40 199 31V27Q199 18 190 18ZM181 58V82H192Q201 82 201 72V68Q201 58 192 58Z"/>
+              <path d="M230 0H285L280 19H252V40H279V59H252V81H282V100H230ZM287 100L306 0H338L357 100H334L331 81H312L309 100ZM315 63H328L321.5 20ZM362 0H396Q425 0 425 28V36Q425 53 413 59L427 100H403L392 64H384V100H362ZM384 18V46H393Q403 46 403 36V28Q403 18 393 18Z"/>
+            </svg>
+            <svg viewBox="0 0 427 100" aria-hidden="true" fill-rule="evenodd">
+              <path d="M0 0H22V39H43V0H65V100H43V59H22V100H0ZM72 29Q72 0 105.5 0T139 29V71Q139 100 105.5 100T72 71ZM94 29V71Q94 82 105.5 82T117 71V29Q117 18 105.5 18T94 29Z"/>
+              <path d="M146 0H168V71Q168 82 178.5 82T189 71V0H211V71Q211 100 178.5 100T146 71ZM219 0H242L266 56V0H287V100H265L240 43V100H219ZM295 0H327Q360 0 360 31V69Q360 100 327 100H295ZM317 19V81H326Q338 81 338 69V31Q338 19 326 19Z"/>
+              <path class="slash" d="M364 100L397 0H411L380 100ZM388 100L422 0H427L405 87Z"/>
+            </svg>
+          </h1>
           <p class="roles"><span data-en="Developer">软件开发者</span><i></i><span data-en="Game maker">独立游戏作者</span><i></i><span data-en="Musician">音乐人</span></p>
           <p class="bio"><span data-en="I built a tool to compare ECG traces sample by sample">我写过逐点对比心电波形的工具，</span><span data-en=" and a Minecraft mod with a portal to the Moon.">也给《我的世界》加了扇通往月球的门。</span><span data-en=" I write songs as Icebear&amp;Hound.">写歌时，我叫「白熊苍狗」。</span></p>
           <div class="actions">

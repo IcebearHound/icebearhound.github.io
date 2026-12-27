@@ -17,6 +17,7 @@
   const layer = world.querySelector('.landscape');
   const painting = layer.querySelector('.painting');
   const range = painting.querySelector('img');
+  const pair = painting.querySelector('.watchers');
   const controls = hero.querySelector('.scenes');
   const sound = document.getElementById('sound');
   const playing = () => sound.getAttribute('aria-pressed') === 'true';
@@ -40,19 +41,25 @@
   }
 
   const canvas = document.createElement('canvas');
-  const clouds = new Image();
-  clouds.src = './assets/sky/wisps.webp';
+  const hound = new Image();
+  hound.src = './assets/sky/phantom.webp';
   const pointer = {x: 0, y: 0, toX: 0, toY: 0};
-  let draw, frame, last, nextFrame, time = 0, visible = false;
+  let draw, frame, last, nextFrame, time = 0, crop = 0, visible = false;
+  const lightWidth = 1120;
+  let movingLimit = Infinity, samples = 0, elapsed = 0;
 
   function fit() {
     if (!draw) return;
-    const width = Math.min(range.naturalWidth, Math.ceil(painting.clientWidth * devicePixelRatio));
+    samples = elapsed = 0;
+    // Keep the eclipse below the menu when the top of the painting is cropped.
+    crop = Math.min(1, Math.max(0, 5 * (1 - layer.clientHeight / painting.clientHeight)));
+    const width = Math.min(range.naturalWidth, Math.ceil(painting.clientWidth * devicePixelRatio),
+      reduced() ? Infinity : movingLimit);
     if (width !== canvas.width) {
       canvas.width = width;
       canvas.height = Math.round(width * range.naturalHeight / range.naturalWidth);
     }
-    draw(time, weights, pointer, playing());
+    draw(time, weights, pointer, playing(), crop);
   }
 
   function animate(now) {
@@ -68,7 +75,20 @@
     const follow = 1 - Math.exp(-dt * 3);
     pointer.x += (pointer.toX - pointer.x) * follow;
     pointer.y += (pointer.toY - pointer.y) * follow;
-    draw(time, weights, pointer, playing());
+    // If even the resting sky can't sustain 23 fps, cut the moving pixel
+    // budget once. Never resize during a blend or downsample a still.
+    if (canvas.width > lightWidth && weights[index] > .999) {
+      elapsed += dt;
+      if (++samples === 36) {
+        const slow = samples / elapsed < 23;
+        samples = elapsed = 0;
+        if (slow) {
+          movingLimit = lightWidth;
+          return fit();
+        }
+      }
+    }
+    draw(time, weights, pointer, playing(), crop);
   }
 
   function sync() {
@@ -78,11 +98,13 @@
       velocity.fill(0);
       time = pointer.x = pointer.y = 0;
     }
-    if (!visible || document.hidden || !range.naturalWidth || typeof createCloudSky !== 'function') return;
+    if (!visible || document.hidden) return;
     if (!draw) {
+      if (!range.complete || !range.naturalWidth || !pair.complete || !pair.naturalWidth) return;
+      if (typeof createCloudSky !== 'function') return;
       const ctx = canvas.getContext('2d', {alpha: false});
       if (!ctx) return;
-      draw = createCloudSky(ctx, range, clouds);
+      draw = createCloudSky(ctx, range, pair, hound);
       fit();
       painting.append(canvas);
     } else fit();
@@ -98,12 +120,17 @@
   }
   const intro = hero.querySelector('.intro');
   const actions = intro.querySelector('.actions');
-  new ResizeObserver(() => {
+  function positionHorizon() {
     const end = intro.offsetTop + actions.offsetTop + actions.offsetHeight;
     world.style.setProperty('--copy-end', end + 'px');
-  }).observe(intro);
+  }
+  // Setting --copy-end resizes the observed landscape on portrait screens.
+  // Write it outside the observer delivery cycle, including on rotation.
+  new ResizeObserver(() => requestAnimationFrame(positionHorizon)).observe(intro);
   new ResizeObserver(shade).observe(hero);
-  new ResizeObserver(fit).observe(painting);
+  const resize = new ResizeObserver(fit);
+  resize.observe(painting);
+  resize.observe(layer);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     shade();
@@ -112,7 +139,10 @@
     sync();
   }).observe(hero);
   range.addEventListener('load', sync, {once: true});
-  clouds.addEventListener('load', fit, {once: true});
+  pair.addEventListener('load', sync, {once: true});
+  hound.addEventListener('load', () => {
+    if (reduced() && visible && !document.hidden) fit();
+  }, {once: true});
   // With motion off, update the headphone light once per change, not on a loop.
   new MutationObserver(() => {
     if (reduced() && visible && !document.hidden) fit();
@@ -133,6 +163,7 @@
     controls.querySelectorAll('.scene-title span').forEach((el, i) => el.hidden = i !== index);
   }
   function change(step) {
+    samples = elapsed = 0;
     index = (index + step + names.length) % names.length;
     showScene();
     try { sessionStorage.setItem(preference, names[index]); } catch {}
