@@ -1,6 +1,6 @@
-// The mountains, sky and near ledge are separate planes. All coordinates
-// are in the original 1672 × 941 composition, never in viewport pixels.
-const createCloudSky = (ctx, range, pair, hound, ledge) => {
+// The camera is fixed on the 1672 × 941 painting. The cubs and snowy
+// ledge are a single still image in front of this canvas.
+const createCloudSky = (ctx, range, hound) => {
   const W = range.naturalWidth, H = range.naturalHeight;
   const tau = Math.PI * 2;
   const {sin, cos, floor, max, min} = Math;
@@ -190,8 +190,8 @@ const createCloudSky = (ctx, range, pair, hound, ledge) => {
   // scenes. The silhouette is clipped to the painted horizon at daybreak.
   function luminary(t, weights, crop) {
     const [eclipse, jade, night, dawn] = weights;
-    const x = 1058 * eclipse + 1165 * jade + 1042 * night + 1097 * dawn + 8 * sin(.22 * t);
-    const y = (317 + 20 * crop) * eclipse + 272 * jade + 306 * night + 549 * dawn + 7 * sin(.14 * t);
+    const x = 1058 * eclipse + 1165 * jade + 1042 * night + 1026 * dawn + 8 * sin(.22 * t);
+    const y = (317 + 20 * crop) * eclipse + 272 * jade + 306 * night + 530 * dawn + 7 * sin(.14 * t);
     const radius = (147 - 25 * crop) * eclipse + 52 * jade + 87 * night + 104 * dawn;
     ctx.save();
     ctx.translate(x, y);
@@ -263,7 +263,7 @@ const createCloudSky = (ctx, range, pair, hound, ledge) => {
   const stars = Array.from({length: 610}, () => ({
     x: 80 + random() * 1360, y: random() * 519, r: .64 + random() ** 5 * 1.65
   }));
-  function constellations(t, weights, meteorTime) {
+  function constellations(t, weights) {
     const [eclipse, jade, night] = weights;
     const weight = .07 * eclipse + .67 * jade + night;
     ctx.save();
@@ -276,7 +276,7 @@ const createCloudSky = (ctx, range, pair, hound, ledge) => {
       ctx.globalAlpha = weight * alpha * (.64 + .32 * sin(t * 1.8 + x));
       ctx.fillRect(x - drift * 26, y + cos(.14 * t) * 7, r, r);
     }
-    const p = meteorTime / 1.36;
+    const p = ((t + 2) % 6.7) / 1.36;
     if (p < 1) {
       const x = 1380 - 527 * p, y = 62 + 236 * p;
       const tail = ctx.createLinearGradient(x, y, x + 144, y - 72);
@@ -297,8 +297,9 @@ const createCloudSky = (ctx, range, pair, hound, ledge) => {
   // dark disc, then shears apart from the trailing edge. No looping sprite.
   const cloud = surface(768, 384), mask = surface(168, 84);
   const texture = mask.createImageData(mask.canvas.width, mask.canvas.height);
-  function cloudHound(t, strength, pointer, crop, p) {
+  function cloudHound(t, strength, crop) {
     if (strength < .001 || !hound.complete || !hound.naturalWidth) return;
+    const p = (t + 4.3) % 17;
     const amount = smooth(0, 4, p) * smooth(15.2, 8, p);
     if (!amount) return;
     const {width, height} = texture;
@@ -318,7 +319,7 @@ const createCloudSky = (ctx, range, pair, hound, ledge) => {
     cloud.drawImage(hound, 0, 0, 768, 384);
     cloud.globalCompositeOperation = 'destination-in';
     cloud.drawImage(mask.canvas, 0, 0, 768, 384);
-    const x = 151 + 19 * p + 7 * pointer.x;
+    const x = 151 + 19 * p;
     const y = 75 + 24 * crop + 14 * sin(t * .54) + 2.2 * p;
     ctx.save();
     ctx.globalAlpha = .61 * strength * amount;
@@ -375,19 +376,17 @@ const createCloudSky = (ctx, range, pair, hound, ledge) => {
     ctx.restore();
   }
 
-  // Short trails at different depths. The same gust lifts sparks, snow and ash
-  // from the valley; the near ones occasionally cross the ledge.
+  // A gust lifts sparks, snow and ash from the valley behind the ledge.
   const motes = Array.from({length: 102}, () => ({
     x: random(), y: random(), depth: random() ** 3, phase: random() * tau
   }));
-  function spindrift(t, weights, near) {
+  function spindrift(t, weights) {
     const [eclipse, jade, night, dawn] = weights;
     const heat = eclipse + dawn;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.fillStyle = 'rgb(' + (149 + 106 * heat) + ' ' + (216 - 142 * eclipse - 78 * dawn) + ' ' + (255 - 225 * heat) + ')';
     for (const {x, y, depth, phase} of motes) {
-      if ((depth > .69) !== near) continue;
       const age = (x + t * (.052 + .27 * depth)) % 1;
       const u = 291 + age * 1400;
       const v = 640 + 530 * y - 535 * age + 31 * sin(phase + age * 7);
@@ -405,27 +404,14 @@ const createCloudSky = (ctx, range, pair, hound, ledge) => {
     ctx.restore();
   }
 
-  const companions = createCompanions(ctx, pair, ledge, bloom);
-  return (t, weights, pointer, playing, crop) => {
-    const cloudTime = (t + 4.3) % 17;
-    const meteorTime = (t + 2) % 6.7;
+  return (t, weights, crop) => {
     ctx.setTransform(ctx.canvas.width / W, 0, 0, ctx.canvas.height / H, 0, 0);
-    // A uniform, slow push into the valley, in counterpoint to the ledge.
-    const push = smooth(0, 2.6, t);
-    const zoom = 1 + push * (.03 + .013 * sin(.25 * t));
-    ctx.save();
-    ctx.translate(W / 2 - pointer.x * 7 * push, H / 2 - pointer.y * 5 * push);
-    ctx.scale(zoom, zoom);
-    ctx.translate(-W / 2, -H / 2);
     ctx.drawImage(range, 0, 0);
     air(t, weights);
-    constellations(t, weights, meteorTime);
+    constellations(t, weights);
     luminary(t, weights, crop);
-    cloudHound(t, weights[0], pointer, crop, cloudTime);
+    cloudHound(t, weights[0], crop);
     veils(t, weights);
-    spindrift(t, weights, false);
-    ctx.restore();
-    companions(t, pointer, playing, weights, cloudTime, meteorTime);
-    spindrift(t, weights, true);
+    spindrift(t, weights);
   };
 };

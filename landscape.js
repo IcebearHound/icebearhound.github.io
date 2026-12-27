@@ -17,11 +17,9 @@
   const layer = world.querySelector('.landscape');
   const painting = layer.querySelector('.painting');
   const range = painting.querySelector('img');
-  const pair = painting.querySelector('.watchers');
-  const ledge = painting.querySelector('.ledge');
+  // Local file URLs cannot be used as CSS masks. The still itself works offline.
+  if (location.protocol !== 'file:') painting.classList.add('reflect');
   const controls = hero.querySelector('.scenes');
-  const sound = document.getElementById('sound');
-  const playing = () => sound.getAttribute('aria-pressed') === 'true';
   const reduced = () => document.documentElement.classList.contains('reduced');
 
   // All four skies share the same mountains and the same clock.
@@ -44,7 +42,6 @@
   const canvas = document.createElement('canvas');
   const hound = new Image();
   hound.src = './assets/sky/phantom.webp';
-  const pointer = {x: 0, y: 0, toX: 0, toY: 0};
   let draw, frame, last, nextFrame, time = 0, crop = 0, visible = false;
   const lightWidth = 1120;
   let movingLimit = Infinity, samples = 0, elapsed = 0;
@@ -60,7 +57,7 @@
       canvas.width = width;
       canvas.height = Math.round(width * range.naturalHeight / range.naturalWidth);
     }
-    draw(time, weights, pointer, playing(), crop);
+    draw(time, weights, crop);
   }
 
   function animate(now) {
@@ -73,9 +70,6 @@
     last = now;
     time += dt;
     blend(dt);
-    const follow = 1 - Math.exp(-dt * 3);
-    pointer.x += (pointer.toX - pointer.x) * follow;
-    pointer.y += (pointer.toY - pointer.y) * follow;
     // If even the resting sky can't sustain 23 fps, cut the moving pixel
     // budget once. Never resize during a blend or downsample a still.
     if (canvas.width > lightWidth && weights[index] > .999) {
@@ -89,7 +83,7 @@
         }
       }
     }
-    draw(time, weights, pointer, playing(), crop);
+    draw(time, weights, crop);
   }
 
   function sync() {
@@ -97,15 +91,14 @@
     if (reduced()) {
       weights.forEach((_, i) => { weights[i] = Number(i === index); });
       velocity.fill(0);
-      time = pointer.x = pointer.y = 0;
+      time = 0;
     }
     if (!visible || document.hidden) return;
     if (!draw) {
-      if (![range, pair, ledge].every(img => img.complete && img.naturalWidth)) return;
-      if (typeof createCloudSky !== 'function' || typeof createCompanions !== 'function') return;
+      if (!range.complete || !range.naturalWidth || typeof createCloudSky !== 'function') return;
       const ctx = canvas.getContext('2d', {alpha: false});
       if (!ctx) return;
-      draw = createCloudSky(ctx, range, pair, hound, ledge);
+      draw = createCloudSky(ctx, range, hound);
       fit();
       painting.append(canvas);
     } else fit();
@@ -155,22 +148,12 @@
     else window.removeEventListener('scroll', shade);
     sync();
   }).observe(hero);
-  for (const img of [range, pair, ledge]) img.addEventListener('load', sync, {once: true});
+  range.addEventListener('load', sync, {once: true});
   hound.addEventListener('load', () => {
     if (reduced() && visible && !document.hidden) fit();
   }, {once: true});
-  // With motion off, update the headphone light once per change, not on a loop.
-  new MutationObserver(() => {
-    if (reduced() && visible && !document.hidden) fit();
-  }).observe(sound, {attributeFilter: ['aria-pressed']});
   document.addEventListener('motionchange', sync);
   document.addEventListener('visibilitychange', sync);
-  hero.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    pointer.toX = 2 * (e.clientX / innerWidth - .5);
-    pointer.toY = 2 * (e.clientY / innerHeight - .5);
-  });
-  hero.addEventListener('pointerleave', () => { pointer.toX = pointer.toY = 0; });
 
   // Reading occupies the same space as the intro. Leave the camera, sky
   // clock and scene controls alone, even when paging through all four poems.
