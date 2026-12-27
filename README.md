@@ -2,7 +2,7 @@
 
 [中文主页](https://icebearhound.github.io/) · [English](https://icebearhound.github.io/?lang=en)
 
-原生 HTML、CSS 和 JavaScript，直接由 GitHub Pages 发布，无构建步骤或运行时依赖。插画、图标和字体都在 `assets/`。首页字体许可：[Plus Jakarta Sans](assets/jakarta-LICENSE.txt)、[Noto Sans SC](assets/sky/notosanssc-LICENSE.txt)、[Ma Shan Zheng](assets/ink/mashanzheng-LICENSE.txt)。
+原生 HTML、CSS 和 JavaScript，直接由 GitHub Pages 发布，无构建步骤或运行时依赖。插画、图标和字体都在 `assets/`。首页字体许可：[Plus Jakarta Sans](assets/jakarta-LICENSE.txt)、[Noto Sans SC](assets/sky/notosanssc-LICENSE.txt)、[Noto Serif SC](assets/sky/notoserifsc-LICENSE.txt)。
 
 ## 本地预览
 
@@ -14,7 +14,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 打开 [localhost:8000](http://localhost:8000/)。单击首屏空白处、向下滚动滚轮或用手指向下轻扫，依次看「白云苍狗」「极光冰原」「星河之夜」「山间晨曦」。左右轻扫或使用画面下方的箭头可以往返，过渡中也可以换方向。小北极熊和小黑犬始终静止，换景时雪和绒毛上的反光随天色变化。游戏展厅和模组手记会保留同一标签页选中的天色。右上角的声波按钮控制环境音，默认静音。系统的「减少动态效果」或页脚开关可停用装饰动画。
 
-点击画面右侧的诗句或「读诗」小印，可以读题记。用左右箭头翻到下一景，按 Esc 或点「回到简介」退出。四景从「天上浮云」写到「不畏浮云」，依次取句于杜甫[《可叹》](https://zh.wikisource.org/wiki/補註杜詩_(四庫全書本)/卷13)、李白[《梦游天姥吟留别》](https://zh.wikisource.org/wiki/夢遊天姥吟留別)、张九龄[《望月怀远》](https://zh.wikisource.org/wiki/望月懷遠)和王安石[《登飞来峰》](https://www.ecnu.edu.cn/info/1095/5555.htm)。英文版配有诗句意译。
+点击左下角带书页图标的景名，在简介的位置读诗和题记。用左右箭头切景，诗句和题记随之更新。再点景名、按 Esc 或点「回到简介」即可收起。四景从「天上浮云」写到「不畏浮云」，依次取句于杜甫[《可叹》](https://zh.wikisource.org/wiki/補註杜詩_(四庫全書本)/卷13)、李白[《梦游天姥吟留别》](https://zh.wikisource.org/wiki/夢遊天姥吟留別)、张九龄[《望月怀远》](https://zh.wikisource.org/wiki/望月懷遠)和王安石[《登飞来峰》](https://www.ecnu.edu.cn/info/1095/5555.htm)。英文版配有诗句意译。
 
 ## 维护
 
@@ -26,7 +26,7 @@ python -m http.server 8000 --bind 127.0.0.1
 - WR 播放器和两档 MP4 由同一域名下的 `/WaveformReviewer/film/` 提供。点击后才请求视频，打开时通过 `wr-film-open` 停止站内音频。播放器脚本不可用时，链接直接打开 1080p60 短片。
 - [TabletopSceneGen](https://icebearhound.github.io/#tabletopscenegen) 位于「课程实践」。点击红苹果封面播放 60 秒技术短片《一张桌面，两套网格》。封面 `assets/tabletop-apple.webp` 来自[项目原图](https://github.com/DarkStars1922/TabletopSceneGen/blob/main/site/media/apple.webp)，1080p60 MP4 由[项目站点](https://darkstars1922.github.io/TabletopSceneGen/?film=1)按需提供。换片时同步核对 `index.html` 中的章节起点（按钮 `value` 为秒数）、[实测数据与音频署名](https://github.com/DarkStars1922/TabletopSceneGen/blob/main/site/media/README.md)。
 - [SeekDB 横幅](https://icebearhound.github.io/#seekdb)的标题、图文检索插画（`assets/seekdb.svg`）和主按钮打开[决赛答辩 PPT](https://icebearhound.github.io/seekdb/talk/)。插画与 CampusLink 等项目共用 `.art` 的点阵背景和指针倾斜效果。[交互指南](https://icebearhound.github.io/seekdb/)和[四路检索实验](https://icebearhound.github.io/seekdb/#rrf)保留独立入口。展开「赛题基线、团队改动与验证」可查看「决赛原有」「我们新增」「我们改进」，分类依据为[决赛改动对照表](https://icebearhound.github.io/seekdb/#scopeLab)及基线 `d2742de1` 与提交 `6ca1f14e` 的差异。
-- `landscape.js`：管理手势、读诗和选景记忆。右侧题字取自 `index.html` 中的 `#colophon`。换诗时同步更新书法字集 `assets/sky/verse.woff`。四景共用一张画布和一条时间轴，切景保留混合比例与速度。离开首屏或切到后台时暂停，减少动态效果模式直接绘制目标静帧。
+- `landscape.js`：管理手势、读诗和选景记忆。四景的诗句和题记在 `index.html` 的 `#colophon` 中。诗句使用按需加载的 Noto Serif SC 字体子集（字重 500），换诗时同步更新 `assets/sky/poem.woff`。四景共用一张画布和一条时间轴，切景保留混合比例与速度。离开首屏或切到后台时暂停，减少动态效果模式直接绘制目标静帧。
 - `skies.js`：以 `assets/sky/tempest.webp` 为固定远景，画布按 1672 × 941 等比裁切，绘制日月、云海、流星和云犬 `phantom.webp`。
 - `assets/sky/cubs.webp`：两只幼崽、围巾、耳机和雪崖合在同一张 1536 × 1024 透明前景上，独立于动画画布。`styles.css` 的 `.summit` 控制构图，同一张图也用作反光遮罩。替换时同步更新分享图与子页共用的首景静帧 `summit.webp`。
 - `music.js`：Web Audio 环境音、网易云播放器及星间回响。歌曲 ID 来自列表链接，仅展开时加载一个播放器。游戏支持触屏、鼠标和 1–5 键，Esc 退出。
@@ -52,7 +52,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 发布检查
 
-1. 检查手机与桌面的中英文版、菜单和减少动态效果。停留 17 秒看一轮云犬聚散，移动指针、开关环境音和换景时，确认两只幼崽、围巾和耳机都不动。读诗时切景、从 04 切回 01、连续切换和中途反向时，检查题记是否随景更新、山脊是否重影。旋转屏幕时确认日环避开导航和按钮、两只幼崽都在画面内、题字不遮住耳朵。
+1. 检查手机与桌面的中英文版、菜单和减少动态效果。停留 17 秒看一轮云犬聚散，移动指针、开关环境音和换景时，确认两只幼崽、围巾和耳机都不动。点击景名或聚焦后按 Enter 读诗，按 Esc 收起并确认焦点回到景名。从 04 切回 01、连续切换和中途反向时，检查题记是否随景更新、山脊是否重影。旋转屏幕时确认日环避开导航和按钮、两只幼崽都在画面内。
 2. 点击 WR 心脏播放宣传片，关闭后展开「波形尺与研究工作流」，拖动 A、B 标记，检查插画光点、区间高亮和毫秒差值同步变化。点击 TabletopSceneGen 封面，检查站内音频停止、章节跳转、Esc 关闭和重新播放。打开项目演示、仓库与下载链接。
 3. 切换音乐播放器并收起，确认没有叠播；在星间回响内测试重试、退出和切换页签。检查合成手册中 4 × 4 实验布局 → 太空服四件 → 月球、火锅 → 炼狱传送器 → 炼狱的联动，以及成就切换。打开更新手记，检查三套护甲切换、拖动与方向键旋转、中英文往返。
 4. 从首页两张 PC 海报进入展厅，试用滑动和方向键切换。检查 99.9 MHz 锁频、磁带倒回第 3 秒、三个报时结局；核对独乘与双人回放、敲门停顿、三通来电的开门判断。试用静音、重试和 Esc 退出。逐一打开三款小游戏，确认与海报对应。

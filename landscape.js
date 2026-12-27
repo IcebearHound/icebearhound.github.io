@@ -114,25 +114,13 @@
   }
   const intro = hero.querySelector('.intro');
   const actions = intro.querySelector('.actions');
-  const inscription = hero.querySelector('.inscription');
+  const caption = controls.querySelector('.scene-caption');
   const notes = hero.querySelector('#colophon');
   const poems = notes.querySelectorAll('article');
   const back = notes.querySelector('button');
-  // Lay out the same lines vertically in the sky and horizontally in the
-  // reading view. Keep every stanza mounted so a reversal can fade it back in.
-  const stanzas = Array.from(poems, poem => {
-    const stanza = inscription.querySelector('template').content.firstElementChild.cloneNode(true);
-    for (const line of poem.querySelectorAll('h2 span')) {
-      stanza.querySelector('.verses').append(line.cloneNode(true));
-    }
-    stanza.querySelector('.imprint span').textContent = poem.querySelector('.credit span').textContent;
-    inscription.append(stanza);
-    return stanza;
-  });
   function positionHorizon() {
     const end = intro.offsetTop + actions.offsetTop + actions.offsetHeight;
     world.style.setProperty('--copy-end', end + 'px');
-    hero.style.setProperty('--copy-end', end + 'px');
   }
   // Setting --copy-end resizes the observed landscape on portrait screens.
   // Write it outside the observer delivery cycle, including on rotation.
@@ -160,10 +148,10 @@
   function read(open) {
     intro.inert = open;
     notes.hidden = !open;
-    inscription.hidden = open;
-    (open ? back : inscription).focus({preventScroll: true});
+    caption.setAttribute('aria-expanded', String(open));
+    (open ? back : caption).focus({preventScroll: true});
   }
-  inscription.addEventListener('click', () => read(true));
+  caption.addEventListener('click', () => read(notes.hidden));
   back.addEventListener('click', () => read(false));
   function showScene() {
     document.body.dataset.scene = names[index];
@@ -171,7 +159,6 @@
     controls.querySelector('b').textContent = '0' + (index + 1);
     controls.querySelectorAll('.scene-title span').forEach((el, i) => el.hidden = i !== index);
     poems.forEach((el, i) => el.hidden = i !== index);
-    stanzas.forEach((el, i) => el.classList.toggle('current', i === index));
   }
   function change(step) {
     samples = elapsed = 0;
@@ -182,15 +169,14 @@
   }
   showScene();
   controls.hidden = false;
-  inscription.hidden = false;
-  controls.querySelectorAll('button').forEach((button, i) => button.addEventListener('click', () => change(i ? 1 : -1)));
+  controls.querySelectorAll('.round').forEach((button, i) => button.addEventListener('click', () => change(i ? 1 : -1)));
   document.addEventListener('keydown', e => {
     if (!visible || e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
     // WebKit can leave focus on the body after a click on a scene arrow.
     // Keep reading keys active there, without taking keys from other controls.
     const focus = document.activeElement;
     const reading = !notes.hidden;
-    const local = focus.closest('.scenes, .inscription, .colophon') || (reading && focus === document.body);
+    const local = focus.closest('.scenes, .colophon') || (reading && focus === document.body);
     if (e.key === 'Escape' && reading && (local || focus.closest('#lang, #sound'))) read(false);
     if (local && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) change(e.key === 'ArrowLeft' ? -1 : 1);
   });
@@ -214,6 +200,14 @@
   hero.addEventListener('touchstart', e => {
     touch = e.touches.length === 1 && !onControl(e) ? e.touches[0] : null;
   }, { passive: true });
+  // A fast sideways flick can swallow the next tap on the scene title.
+  // Claim only horizontal motion; leave scrolling and pinch zoom alone.
+  hero.addEventListener('touchmove', e => {
+    if (!touch || !e.cancelable || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - touch.clientX;
+    const dy = e.touches[0].clientY - touch.clientY;
+    if (Math.abs(dx) > Math.max(10, 2 * Math.abs(dy))) e.preventDefault();
+  }, { passive: false });
   hero.addEventListener('touchcancel', () => { touch = null; }, { passive: true });
   hero.addEventListener('touchend', e => {
     if (!touch) return;

@@ -152,8 +152,9 @@ nav a[aria-current]::after, nav a:hover::after { transform: scale(1); }
   font-display: swap;
 }
 @font-face {
-  font-family: SkyBrush;
-  src: url("./assets/sky/verse.woff") format("woff");
+  font-family: SkySerif;
+  src: url("./assets/sky/poem.woff") format("woff");
+  font-weight: 500;
   font-display: swap;
 }
 .portfolio {
@@ -299,9 +300,20 @@ h1 { font-size: min(6.4vw, 115px); letter-spacing: -.047em; line-height: 1.14; m
 .scroll:hover { color: var(--accent); }
 .scenes, .counter { display: flex; align-items: center; gap: .8rem; }
 .scenes { margin-left: 2%; }
+.scene-caption { display: inline-flex; align-items: center; gap: .46rem; min-height: 44px; text-align: left; white-space: nowrap; }
+.scene-caption:lang(en) { min-width: 7.9rem; }
+.scene-caption svg { width: 1.06rem; height: 1.06rem; stroke-width: 1.6; color: #bdcde2; }
+.scene-caption:is(:hover, :focus-visible, [aria-expanded="true"]) svg { color: white; }
+.scene-caption[aria-expanded="true"] svg { fill: #e2efff30; }
 .scene-title { font: 610 clamp(1.06rem, 1.31vw, 1.35rem)/1.4 var(--label); letter-spacing: .15em; }
-.scene-title:lang(en) { font: 600 1rem/1.5 Jakarta, sans-serif; letter-spacing: 0; min-width: 6.7rem; }
+.scene-title:lang(en) { font: 600 1rem/1.5 Jakarta, sans-serif; letter-spacing: 0; }
 .scene-title span { display: block; animation: inscribe .46s var(--ease); }
+.scene-caption:focus-visible, .back-to-intro:focus-visible { outline-color: transparent; }
+.scene-caption:is(:hover, :focus-visible) .scene-title span, .back-to-intro:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: .34em;
+}
+.scene-caption:focus-visible .scene-title span, .back-to-intro:focus-visible span { text-decoration-thickness: 2px; }
 .counter { color: #bdc8da; font-size: .8rem; font-variant-numeric: tabular-nums; font-weight: 550; margin: 0 .7rem; }
 .counter b { font-weight: 700; color: white; }
 .counter span { position: relative; width: clamp(58px, 6vw, 112px); height: 2px; background: #d1eaff52; }
@@ -318,58 +330,10 @@ h1 { font-size: min(6.4vw, 115px); letter-spacing: -.047em; line-height: 1.14; m
 .scenes .round svg { stroke-width: 1.6; }
 .scenes .round:hover { border-color: var(--accent); color: var(--accent); }
 
-/* The poem is written from the right edge inwards, like a painting inscription. */
+/* Keep the sky clear. Reading replaces only the introduction. */
 .hero-copy { position: relative; }
 .hero-copy .intro:first-child { transition: opacity .4s; }
 .hero-copy .intro[inert] { visibility: hidden; opacity: 0; }
-.inscription {
-  position: absolute;
-  top: max(16svh, var(--head) + 1rem);
-  right: 6%;
-  min-width: 44px;
-  color: #fff9ee;
-  font: 400 clamp(18px, min(1.93vw, 2.72svh), 34px)/1 SkyBrush, KaiTi, serif;
-  text-shadow: 0 1px 3px #030b1f, 0 1px 12px #010721ed;
-  isolation: isolate;
-}
-.stanza {
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: flex-start;
-  gap: .6em;
-  opacity: 0;
-  position: absolute;
-  top: 0;
-  right: 0;
-  transition: opacity .33s;
-  pointer-events: none;
-}
-.stanza.current { position: relative; opacity: 1; transition: opacity .62s .24s; }
-.inscription::before {
-  content: "";
-  position: absolute;
-  inset: -26% -65%;
-  z-index: -1;
-  background: radial-gradient(ellipse, #00081f77, transparent 72%);
-  pointer-events: none;
-}
-.verses, .imprint { writing-mode: vertical-rl; text-orientation: upright; }
-.verses { display: flex; flex-direction: column; align-items: start; gap: .43em; }
-.verses span { white-space: nowrap; letter-spacing: .11em; }
-.verses span + span:not(.long) { margin-top: 1.12em; }
-.verses .long { letter-spacing: .06em; }
-.imprint { display: flex; align-items: center; gap: .86em; margin-top: 2.28em; font-size: max(15px, .66em); letter-spacing: .13em; }
-.seal {
-  padding: .29em .22em .17em;
-  background: #c73423;
-  box-shadow: inset 0 0 0 1.5px #ec563a, inset 0 0 0 2.25px #fee8c9;
-  clip-path: polygon(3% 2%, 67% 0, 99% 2%, 100% 96%, 94% 99%, 1% 100%, 0 48%);
-  color: #fff6e7;
-  text-shadow: none;
-  rotate: 2deg;
-  transition: background .3s, scale .35s var(--ease);
-}
-.inscription:is(:hover, :focus-visible) .seal { background: #ec3d22; scale: 1.12; }
 .colophon {
   /* The left edge of the sun moves left as the picture is cropped. */
   --measure: min(42vw, 63vw - 35svh, 34rem);
@@ -380,16 +344,22 @@ h1 { font-size: min(6.4vw, 115px); letter-spacing: -.047em; line-height: 1.14; m
   justify-content: center;
   align-items: start;
   max-width: var(--measure);
+  /* Keep the empty space below the poem available for swiping. */
+  pointer-events: none;
   cursor: auto;
 }
+.colophon > * { pointer-events: auto; }
 .colophon article { animation: inscribe .65s var(--ease); }
-.credit { font: 550 1rem/1.5 var(--label); letter-spacing: .08em; color: #d7e1f2; }
-.credit::before { content: ""; display: inline-block; width: 2rem; height: 2px; margin: 0 1em .32em 0; background: var(--flare); }
-.colophon h2 { margin-block: .46em .54em; font: 400 min(var(--measure) / 10.4, 6.7svh)/1.36 SkyBrush, KaiTi, serif; letter-spacing: .03em; color: #fff9ee; white-space: nowrap; }
+.colophon .credit { margin: 0; font: 500 1rem/1.5 var(--label); letter-spacing: .08em; color: #bdcde2; }
+.colophon h2 {
+  margin-block: .46em .54em;
+  font: 500 min(var(--measure) / 10.6, 5.6svh, 2.85rem)/1.46 SkySerif, "Songti SC", SimSun, serif;
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
 .afterword { text-wrap: balance; font-size: clamp(1rem, 1.27vw, 1.28rem); line-height: 1.88; max-width: 24em; color: #d3dff2; }
 .back-to-intro { display: inline-flex; align-items: center; min-height: 44px; gap: .85rem; margin-top: 1.35rem; font: 600 1rem/1.4 var(--label); }
-.back-to-intro svg { color: var(--accent); }
-.back-to-intro:hover { color: var(--accent); }
+.back-to-intro svg { color: #bdcde2; }
 .colophon:lang(zh-CN) article > p[lang="en"], .colophon:lang(en) .credit span:first-child { display: none; }
 .colophon:lang(en) .credit { font-size: .89rem; letter-spacing: 0; }
 .colophon:lang(en) h2 { font-size: min(2.3vw, 4svh, 2.2rem); margin-block: .65em .48em; }
@@ -1127,7 +1097,9 @@ footer .wrap > span { margin-right: auto; }
   .intro .bio, .intro .bio:lang(en) { font-size: 1rem; max-width: 28em; margin-top: .7rem; }
   .actions { margin-top: 1.4rem; }
   .hero-bottom { bottom: 1.4rem; }
-  .scroll { right: 0; left: auto; translate: none; display: flex; }
+  @media (min-height: 850px) {
+    .scroll { right: 0; left: auto; translate: none; display: flex; }
+  }
   @media (min-width: 611px) and (max-height: 800px) {
     :root { --head: 64px; }
     .intro { padding-top: 4.6rem; }
@@ -1165,7 +1137,8 @@ footer .wrap > span { margin-right: auto; }
   .scenes .counter { flex: 1; gap: .5rem; font-size: .75rem; margin: 0 .6rem 0 .25rem; }
   .counter span { flex: 1; width: auto; }
   .scene-title { font-size: 1.03rem; }
-  .scene-title:lang(en) { font-size: .92rem; min-width: 6.5rem; }
+  .scene-caption:lang(en) { min-width: 7.35rem; }
+  .scene-title:lang(en) { font-size: .92rem; }
   .round { width: 44px; min-height: 44px; }
   @media (max-height: 735px) {
     .intro { padding-top: 72px; }
@@ -1217,7 +1190,8 @@ footer .wrap > span { margin-right: auto; }
   @media (max-width: 700px) {
     .actions { gap: .5rem; }
     .actions .button, .actions .button:first-child { min-width: 0; padding-inline: .85rem; gap: .52rem; font-size: .86rem; }
-    .scene-title:lang(en) { font-size: .88rem; min-width: 5.8rem; }
+    .scene-caption:lang(en) { min-width: 7rem; }
+    .scene-title:lang(en) { font-size: .88rem; }
     .scenes, .scenes .counter { gap: .38rem; }
     .counter span { width: 46px; }
   }
@@ -1234,8 +1208,15 @@ footer .wrap > span { margin-right: auto; }
   }
 }
 @media (max-aspect-ratio: 11/10), (max-width: 700px) and (min-height: 601px) {
-  .inscription { top: calc(var(--copy-end, 42svh) + 2.2svh); font-size: clamp(17px, (100svh - var(--copy-end, 42svh)) / 27, 27px); }
-  .imprint { margin-top: 1.3em; }
+  /* On short, nearly square screens the ledge shares the controls' baseline. */
+  @media (min-width: 480px) and (max-height: 700px) {
+    .hero { min-height: max(540px, 100svh); }
+    .actions .secondary { min-width: 0; padding-inline: .4rem; }
+    .scenes { width: clamp(17.6rem, 53vw, 22rem); }
+    .scenes, .scenes .counter { gap: .32rem; }
+    .scenes .counter { flex: 1; margin-inline: .2rem; }
+    .counter span { flex: 1; width: auto; }
+  }
   .colophon { max-width: 100%; justify-content: flex-start; padding-bottom: 0; }
   .colophon h2 { font-size: min(7.9vw, 4.3svh, 2.85rem); margin-block: .32em; }
   .colophon:lang(en) h2 { display: none; }
@@ -1243,36 +1224,24 @@ footer .wrap > span { margin-right: auto; }
   .back-to-intro { margin-top: .6rem; }
   .afterword, .colophon:lang(en) .afterword { font-size: 1rem; line-height: 1.65; }
   @media (max-height: 790px) {
-    .inscription { top: calc(var(--copy-end) + 1svh); }
-    .inscription .verses span { letter-spacing: .04em; margin-top: 0; }
     .colophon { padding-top: calc(var(--head) + .4rem); }
     .afterword, .colophon:lang(en) .afterword { font-size: .94rem; line-height: 1.55; }
     .back-to-intro { margin-top: .24rem; font-size: .94rem; }
-    .credit { font-size: .94rem; }
+    .colophon .credit { font-size: .94rem; }
   }
-}
-@media (max-height: 735px) and (max-aspect-ratio: 11/10), (max-height: 530px) {
-  .verses span + span:not(.excerpt), .verses:has(.excerpt) span:first-child { display: none; }
-  .inscription .verses span.excerpt { margin: 0; }
-  .inscription { font-size: clamp(15px, 2.56svh, 18px); }
-  .stanza { gap: .38em; align-items: center; }
-  .imprint { margin-top: 0; font-size: 14px; gap: .5em; }
 }
 @media (max-height: 640px) and (max-aspect-ratio: 11/10), (max-height: 600px) {
   .colophon:lang(en) h2 { display: none; }
   .colophon article > p[lang="en"] { font-size: clamp(1rem, 3svh, 1.25rem); margin-top: .6em; }
-  .credit::before { width: 1.2rem; margin-right: .6rem; }
   .colophon:lang(en) .credit { font-size: .8rem; }
   .afterword, .colophon:lang(en) .afterword { font-size: .875rem; line-height: 1.48; }
   .back-to-intro { margin-top: .16rem; font-size: .9rem; }
 }
 @media (min-aspect-ratio: 11/10) and (max-height: 530px) {
-  .inscription { right: 4%; top: calc(var(--head) + .35rem); font-size: clamp(15px, 4svh, 18px); }
-  .verses span { letter-spacing: .05em; }
   .colophon { --measure: min(45vw, 64vw - 35svh); }
   .colophon h2 { margin-block: .32em; line-height: 1.19; }
   .colophon article > p[lang="en"] { margin-block: .34em; line-height: 1.21; }
-  .credit { font-size: .93rem; }
+  .colophon .credit { font-size: .93rem; }
 }
 @media (11/10 < aspect-ratio < 5/4) and (min-height: 601px) and (min-width: 701px) {
   .hero h1 { font-size: 7.5vw; }
