@@ -36,7 +36,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 在 [零点留声](games.html#dead-air) 接听红电话、调频、倒带，决定零点要播出什么。在 [本层须知](games.html#floor-protocol) 值守七楼，对照短信、电梯回放和敲门节奏，处理三通来电。两段互动序章专为展厅编写，无需登录，静音也能通关。[小游戏](games.html#mini-games)海报打开各自的公开试玩页：[RestaurantSim](https://icebearhound.github.io/RestaurantSim/)、[CardCET-6](https://icebearhound.github.io/CardCET-6/)、[雾线之上](https://icebearhound.github.io/above-the-fog/)。
 
-《零点留声》的 [Windows x64 压缩包](https://github.com/IcebearHound/new-year-failed/releases/latest) 可直接从 GitHub 公开下载。WR 的下载仍需使用有仓库访问权限的 GitHub 账号。两个入口均指向各自仓库的 `/releases/latest`，本站不托管安装包。《本层须知》首次发布正式版后，将 `games.html` 中 `#floor-protocol .release-row` 的未发布提示换成对应的下载入口。
+首页「精选游戏」的启动器介绍和展厅两处下载链接都指向[冰熊启动器最新版](https://github.com/IcebearHound/icebear-launcher/releases/latest)。在 Windows 10/11 x64 上运行 `IcebearSetup-版本号-x64.exe`，即可从游戏库安装和更新《跨年失败 · 末班渡》和《本层须知》。首页两张 PC 海报仍打开对应的网页序章。本站不托管安装包，WR 的下载仍需使用有仓库访问权限的 GitHub 账号。
 
 - `gallery.css` 和 `gallery.js` 控制宽幅场景、左右滑动、方向键和按需开启的合成音效。主页与展厅共用 `games.css` 和 `game-art.js`。更换插画时同时检查两个页面的裁切、图片宽高和动画坐标。
 - `prologue.js` 和 `prologue.css` 控制两个序章的场景、线索与分支。进入后才加载对应的四格场景图（`assets/games/midnight.webp` 或 `seventh.webp`）。替换时保留从左上至右下的镜头顺序和调音台热区。

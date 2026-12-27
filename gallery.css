@@ -33,6 +33,7 @@ header::before { background: #090c12dc; }
 #pc:has(.floor.current) { --cue: #ffca60; }
 @media (min-width: 721px) {
   #pc { mask-image: linear-gradient(black calc(100% - 2rem), transparent); }
+  .release-row { max-width: 48%; }
 }
 #pc::before {
   content: "";

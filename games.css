@@ -123,6 +123,29 @@
 .pc-poster .poster-label p:last-child { margin-top: 1rem; font-size: clamp(.8rem, 2.65cqw, .98rem); }
 .pc-poster .launch { min-height: auto; margin: 0; }
 .pc-poster .launch svg { color: var(--signal); }
+.pc-launcher {
+  display: grid;
+  grid-template-columns: clamp(6.5rem, 10vw, 8.5rem) 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  margin-top: clamp(1rem, 1.6vw, 1.75rem);
+  padding-inline: .5rem clamp(1rem, 2vw, 1.75rem);
+  background: radial-gradient(ellipse 18rem 10rem at 5% 100%, #317b96a6, transparent), var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+}
+.pc-launcher::before {
+  content: "";
+  align-self: end;
+  width: 100%;
+  aspect-ratio: 1.2;
+  background: url("./assets/sky/companions.webp") 90% 22% / 240% auto no-repeat;
+}
+.pc-launcher > div { padding-block: 1.4rem; }
+.pc-launcher h4 { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .9rem; margin: 0; font-size: 1.25rem; }
+.pc-launcher small { font-size: .83rem; font-weight: 500; color: var(--accent); }
+.pc-launcher p { color: var(--muted); margin-top: .3rem; font-size: .95rem; line-height: 1.75; text-wrap: balance; }
+.pc-launcher .button { min-height: 46px; padding-inline: 1.25rem; font-size: .94rem; }
 @media (hover: hover) {
   .game-poster:hover { translate: 0 -5px; box-shadow: 0 20px 50px #0003; }
   .game-poster:hover::after { border-color: #ffffff75; }
@@ -148,6 +171,10 @@
   .pc-shelf, .mini-shelf { grid-template-columns: minmax(0,1fr); }
   .pc-poster { min-height: 193px; aspect-ratio: 1.9; gap: 1.3rem; }
   .pc-poster .poster-label { font-size: 10cqw; }
+  .pc-launcher { grid-template-columns: 1fr auto; gap: .4rem .5rem; padding-right: 1.2rem; border-radius: 1rem; }
+  .pc-launcher > div { grid-column: 1 / -1; padding: 1.2rem 0 0 .7rem; }
+  .pc-launcher::before { grid-row: 2; max-width: 6rem; }
+  .pc-launcher .button { margin-block: 1rem 1.2rem; padding-inline: .95rem; font-size: .88rem; }
   .mini-poster { padding: 6.5%; aspect-ratio: 1.58; }
   .mini-poster .launch { min-height: 44px; width: 44px; }
   .game-poster { border-radius: 1rem; }
