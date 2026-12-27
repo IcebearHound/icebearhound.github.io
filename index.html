@@ -6,19 +6,21 @@
   <meta name="theme-color" content="#060e1d">
   <meta name="description" content="IcebearHound（白熊苍狗）的个人主页。探索科研波形可视化、SeekDB 图文混合检索、跨设备通信、开发工具、三维重建、原创音乐、独立游戏与《我的世界》模组 JoPixelEX。" data-english="IcebearHound’s portfolio of research software, SeekDB hybrid search, networking, developer tools, 3D reconstruction, original music, indie games and the JoPixelEX Minecraft mod.">
   <meta property="og:title" content="IcebearHound · 白熊苍狗">
-  <meta property="og:image" content="https://icebearhound.github.io/assets/sky/eclipse.webp">
+  <meta property="og:image" content="https://icebearhound.github.io/assets/sky/together.webp">
   <title data-en="IcebearHound · Software, Games &amp; Music">IcebearHound · 白熊苍狗</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./assets/sky/tempest.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="./assets/sky/watchers.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/sky/companions.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/sky/ledge.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="./assets/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=17">
+  <link rel="stylesheet" href="./styles.css?v=18">
   <link rel="stylesheet" href="./jopixel.css">
   <link rel="stylesheet" href="./games.css">
   <script defer src="./language.js"></script>
   <script defer src="./site.js?v=4"></script>
-  <script defer src="./skies.js?v=4"></script>
-  <script defer src="./landscape.js?v=6"></script>
+  <script defer src="./companions.js"></script>
+  <script defer src="./skies.js?v=5"></script>
+  <script defer src="./landscape.js?v=7"></script>
   <script defer src="./music.js?v=2"></script>
   <script defer src="./jopixel.js?v=2"></script>
   <script defer src="./game-art.js"></script>
@@ -29,7 +31,9 @@
     <div class="landscape">
       <div class="painting">
         <img src="./assets/sky/tempest.webp" width="1672" height="941" alt="" fetchpriority="high">
-        <img class="watchers" src="./assets/sky/watchers.webp" width="1152" height="768" alt="" fetchpriority="high">
+        <img class="ledge" src="./assets/sky/ledge.webp" width="1152" height="768" alt="" fetchpriority="high">
+        <img class="cub" src="./assets/sky/companions.webp" width="1152" height="768" alt="" fetchpriority="high">
+        <img class="watchers" src="./assets/sky/companions.webp" width="1152" height="768" alt="" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -74,7 +78,7 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="name">
-      <div class="wrap">
+      <div class="wrap hero-copy">
         <div class="intro">
           <p class="hello" data-en="Hello, I’m">你好，我是</p>
           <h1 id="name" lang="en">
@@ -97,7 +101,44 @@
             <a href="https://github.com/IcebearHound" class="button secondary" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="out" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
         </div>
+        <div class="intro colophon" id="colophon" role="region" aria-label="同游 · 四景题记" data-en-aria-label="Side by Side · Notes on the four skies" hidden>
+          <div aria-live="polite" aria-atomic="true">
+            <article>
+              <p class="credit"><span lang="zh-CN">杜甫</span><span data-en="Du Fu · A Lament">《可叹》</span></p>
+              <h2 lang="zh-CN"><span>天上浮云如白衣</span>，<br><span>斯须改变如苍狗</span>。</h2>
+              <p lang="en">A cloud drifts by in a robe of white.<br>In a breath, it’s a dark hound.</p>
+              <p class="afterword" data-en="Du Fu saw a world in flux. I drew the hound twice. The one in the sky scatters on the wind. The one beside the little bear stays.">杜甫借云写世事无常。我把苍狗画了两遍。天上那只随风散了，小熊身边这只留了下来。</p>
+            </article>
+            <article hidden>
+              <p class="credit"><span lang="zh-CN">李白</span><span data-en="Li Bai · A Dream of Mount Tianmu">《梦游天姥吟留别》</span></p>
+              <h2 lang="zh-CN"><span>霓为衣兮风为马</span>，<br><span class="long">云之君兮纷纷而来下</span>。</h2>
+              <p lang="en">Robed in rainbows, riding the wind,<br>the cloud spirits descend.</p>
+              <p class="afterword" data-en="To paint the wind, I cut two ribbons from Li Bai’s robes. Green across the sky. Red at the pup’s neck.">风怎么画？我从李白的霓裳上裁下两条绸带。青的挂在天上，红的系在小狗颈间。</p>
+            </article>
+            <article hidden>
+              <p class="credit"><span lang="zh-CN">张九龄</span><span data-en="Zhang Jiuling · Thinking of You at Moonrise">《望月怀远》</span></p>
+              <h2 lang="zh-CN"><span>海上生明月</span>，<br><span class="excerpt">天涯共此时</span>。</h2>
+              <p lang="en">A bright moon rises from the sea.<br>Worlds apart, we share this hour.</p>
+              <p class="afterword" data-en="To share my headphones, you’d have to sit beside me. To share the moon, all you have to do is look up.">想分你一只耳机，得坐得很近。想分你一轮月亮，倒是隔着山海，抬头就行。</p>
+            </article>
+            <article hidden>
+              <p class="credit"><span lang="zh-CN">王安石</span><span data-en="Wang Anshi · Atop Feilai Peak">《登飞来峰》</span></p>
+              <h2 lang="zh-CN"><span>不畏浮云遮望眼</span>，<br><span>自缘身在最高层</span>。</h2>
+              <p lang="en">No drifting cloud can veil my view,<br>for I stand on the highest tier.</p>
+              <p class="afterword" data-en="We began with clouds above our heads. At first light, the same clouds lie beneath two pairs of little paws.">开篇是杜甫的「天上浮云」，收笔是王安石的「不畏浮云」。等天亮了，才看清那片云已经在它们脚下。</p>
+            </article>
+          </div>
+          <button type="button" class="back-to-intro"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg><span data-en="Back to intro">回到简介</span></button>
+        </div>
       </div>
+      <button type="button" class="inscription" aria-controls="colophon" aria-label="读诗与题记" data-en-aria-label="Read the poem, translation and artist’s note" hidden>
+        <template>
+          <span class="stanza" lang="zh-CN" aria-hidden="true">
+            <span class="verses"></span>
+            <span class="imprint"><span></span><span class="seal">读诗</span></span>
+          </span>
+        </template>
+      </button>
       <div class="wrap hero-bottom">
         <a class="scroll" href="#projects" aria-label="向下滚动 · Scroll to explore" data-en-aria-label="Scroll to explore projects"><span data-en="Scroll">下滑探索</span><svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
         <div class="scenes" role="group" aria-label="切换风景" data-en-aria-label="Landscape selector" hidden>

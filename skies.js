@@ -1,6 +1,6 @@
 // The mountains, sky and near ledge are separate planes. All coordinates
 // are in the original 1672 × 941 composition, never in viewport pixels.
-const createCloudSky = (ctx, range, pair, hound) => {
+const createCloudSky = (ctx, range, pair, hound, ledge) => {
   const W = range.naturalWidth, H = range.naturalHeight;
   const tau = Math.PI * 2;
   const {sin, cos, floor, max, min} = Math;
@@ -263,7 +263,7 @@ const createCloudSky = (ctx, range, pair, hound) => {
   const stars = Array.from({length: 610}, () => ({
     x: 80 + random() * 1360, y: random() * 519, r: .64 + random() ** 5 * 1.65
   }));
-  function constellations(t, weights) {
+  function constellations(t, weights, meteorTime) {
     const [eclipse, jade, night] = weights;
     const weight = .07 * eclipse + .67 * jade + night;
     ctx.save();
@@ -276,7 +276,7 @@ const createCloudSky = (ctx, range, pair, hound) => {
       ctx.globalAlpha = weight * alpha * (.64 + .32 * sin(t * 1.8 + x));
       ctx.fillRect(x - drift * 26, y + cos(.14 * t) * 7, r, r);
     }
-    const p = ((t + 2) % 6.7) / 1.36;
+    const p = meteorTime / 1.36;
     if (p < 1) {
       const x = 1380 - 527 * p, y = 62 + 236 * p;
       const tail = ctx.createLinearGradient(x, y, x + 144, y - 72);
@@ -297,9 +297,8 @@ const createCloudSky = (ctx, range, pair, hound) => {
   // dark disc, then shears apart from the trailing edge. No looping sprite.
   const cloud = surface(768, 384), mask = surface(168, 84);
   const texture = mask.createImageData(mask.canvas.width, mask.canvas.height);
-  function cloudHound(t, strength, pointer, crop) {
+  function cloudHound(t, strength, pointer, crop, p) {
     if (strength < .001 || !hound.complete || !hound.naturalWidth) return;
-    const p = (t + 4.3) % 17;
     const amount = smooth(0, 4, p) * smooth(15.2, 8, p);
     if (!amount) return;
     const {width, height} = texture;
@@ -406,99 +405,10 @@ const createCloudSky = (ctx, range, pair, hound) => {
     ctx.restore();
   }
 
-  // Replace just the loose ends beyond the knot. Keep the two separate
-  // folds attached to the painted neck, even at the peak of a gust.
-  const ledge = surface(pair.naturalWidth, pair.naturalHeight);
-  ledge.drawImage(pair, 0, 0);
-  ledge.scale(pair.naturalWidth / 1536, pair.naturalHeight / 1024);
-  ledge.globalCompositeOperation = 'destination-out';
-  ledge.fill(new Path2D('M499 349L541 329H617V414H526L508 389L499 371Z'));
-
-  // Sunlight and moonlight trace the same silhouette. Build the two feathered
-  // rims once from the plate's alpha rather than clipping a full frame per tick.
-  function backlight(colour) {
-    const rim = surface(pair.naturalWidth, pair.naturalHeight);
-    rim.drawImage(ledge.canvas, 0, 0);
-    rim.globalCompositeOperation = 'destination-out';
-    rim.globalAlpha = .5;
-    for (const d of [3, 8, 17]) rim.drawImage(ledge.canvas, d, .48 * d);
-    rim.globalAlpha = 1;
-    rim.drawImage(ledge.canvas, 33, 16);
-    rim.globalCompositeOperation = 'source-in';
-    rim.fillStyle = colour;
-    rim.fillRect(0, 0, pair.naturalWidth, pair.naturalHeight);
-    return rim.canvas;
-  }
-  const ember = backlight('#ff9d62'), ice = backlight('#86e8ff');
-
-  function scarf(t, tail) {
-    const phase = 4.5 * t + tail * 1.3 + .69 * sin(t * 2);
-    const gust = 1 + .28 * sin(2 * t);
-    const bend = 13 * sin(phase) * gust;
-    const tip = (tail ? 26 : -20) + 27 * sin(phase - 2.9) * gust + 7 * sin(phase * 2.1);
-    const length = (tail ? 109 : 165) + 12 * sin(phase - .85);
-    const fold = tail * 22 + 6 - bend;
-    const shade = ctx.createLinearGradient(0, 0, length, 0);
-    shade.addColorStop(0, '#751818');
-    shade.addColorStop(.34, '#bc2719');
-    shade.addColorStop(.67, '#a31b14');
-    shade.addColorStop(1, '#ff5532');
-    ctx.fillStyle = shade;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.bezierCurveTo(42, bend, 74, fold - 21, length, tip);
-    ctx.quadraticCurveTo(length - 46, tip + 8, length * .57, fold + 5);
-    ctx.bezierCurveTo(51, fold + 18, 20, bend + 24, 0, 7);
-    ctx.fill();
-    ctx.fillStyle = '#ff4d22';
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.bezierCurveTo(42, bend, 74, fold - 21, length, tip);
-    ctx.bezierCurveTo(74, fold - 11, 46, bend + 6, 0, 0);
-    ctx.fill();
-  }
-
-  // Anchor the foreground accents in the original drawing units.
-  function watchers(t, pointer, playing, weights) {
-    const [eclipse, jade, night, dawn] = weights;
-    ctx.save();
-    ctx.translate(879 + 9 * pointer.x + 2 * sin(.21 * t), 419 + 5 * pointer.y + 1.8 * sin(.29 * t));
-    ctx.scale(.528, .528);
-    ctx.drawImage(ledge.canvas, 0, 0, 1536, 1024);
-    ctx.globalAlpha = (.12 + .05 * cos(1.34 * t)) * eclipse + .7 * dawn;
-    ctx.drawImage(ember, 0, 0, 1536, 1024);
-    ctx.globalAlpha = .55 * jade + .28 * night;
-    ctx.drawImage(ice, 0, 0, 1536, 1024);
-    ctx.globalAlpha = 1;
-    ctx.save();
-    ctx.translate(495, 361);
-    scarf(t, 1);
-    ctx.translate(0, -6);
-    scarf(t, 0);
-    ctx.restore();
-
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = .4 * dawn;
-    bloom(286, 317, 607, '#ff932c');
-    ctx.globalAlpha = .16 * jade + .23 * night;
-    bloom(429, 280, 770, '#377bf8');
-    ctx.translate(763, 105);
-    ctx.rotate(.29);
-    const beat = t * tau / 1.36;
-    ctx.globalAlpha = playing ? .77 + .22 * cos(beat) : .32 + .09 * sin(t * 2.4);
-    bloom(0, 0, 58, '#ff2f12');
-    if (playing) {
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#ffefdc';
-      for (let i = -2; i <= 2; i++) {
-        const h = 6 + 14 * (.5 + .5 * sin(beat * 2 + i * 1.53));
-        ctx.fillRect(i * 5.3 - 1.5, -h / 2, 3, h);
-      }
-    }
-    ctx.restore();
-  }
-
+  const companions = createCompanions(ctx, pair, ledge, bloom);
   return (t, weights, pointer, playing, crop) => {
+    const cloudTime = (t + 4.3) % 17;
+    const meteorTime = (t + 2) % 6.7;
     ctx.setTransform(ctx.canvas.width / W, 0, 0, ctx.canvas.height / H, 0, 0);
     // A uniform, slow push into the valley, in counterpoint to the ledge.
     const push = smooth(0, 2.6, t);
@@ -509,13 +419,13 @@ const createCloudSky = (ctx, range, pair, hound) => {
     ctx.translate(-W / 2, -H / 2);
     ctx.drawImage(range, 0, 0);
     air(t, weights);
-    constellations(t, weights);
+    constellations(t, weights, meteorTime);
     luminary(t, weights, crop);
-    cloudHound(t, weights[0], pointer, crop);
+    cloudHound(t, weights[0], pointer, crop, cloudTime);
     veils(t, weights);
     spindrift(t, weights, false);
     ctx.restore();
-    watchers(t, pointer, playing, weights);
+    companions(t, pointer, playing, weights, cloudTime, meteorTime);
     spindrift(t, weights, true);
   };
 };

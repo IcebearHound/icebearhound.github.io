@@ -151,6 +151,11 @@ nav a[aria-current]::after, nav a:hover::after { transform: scale(1); }
   font-weight: 500 700;
   font-display: swap;
 }
+@font-face {
+  font-family: SkyBrush;
+  src: url("./assets/sky/verse.woff") format("woff");
+  font-display: swap;
+}
 .portfolio {
   --label: Jakarta, SkySans, "PingFang SC", "Microsoft YaHei UI", sans-serif;
   --flare: #ff492d;
@@ -193,7 +198,9 @@ body > .landscape { opacity: .18; }
 }
 .painting > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Keep both figures in view while the renderer loads or scripting is off. */
-.painting .watchers { inset: 44.53% auto auto 52.57%; width: 48.5%; height: auto; }
+.painting .ledge { inset: 44.53% auto auto 52.57%; width: 48.5%; height: auto; }
+.painting .watchers { inset: 49.2% auto auto 59.21%; width: 34.27%; height: auto; clip-path: inset(0 50% 0 0); }
+.painting .cub { inset: 47.93% auto auto 55.14%; width: 35.55%; height: auto; clip-path: inset(0 0 0 50%); }
 .world .painting::before {
   content: "";
   position: absolute;
@@ -295,6 +302,85 @@ h1 { font-size: min(6.4vw, 115px); letter-spacing: -.047em; line-height: 1.14; m
 .scenes .round { border-radius: 0; background: #040c1b42; border-color: #c5d9f055; backdrop-filter: none; }
 .scenes .round svg { stroke-width: 1.6; }
 .scenes .round:hover { border-color: var(--accent); color: var(--accent); }
+
+/* The poem is written from the right edge inwards, like a painting inscription. */
+.hero-copy { position: relative; }
+.hero-copy .intro:first-child { transition: opacity .4s; }
+.hero-copy .intro[inert] { visibility: hidden; opacity: 0; }
+.inscription {
+  position: absolute;
+  top: max(16svh, var(--head) + 1rem);
+  right: 6%;
+  min-width: 44px;
+  color: #fff9ee;
+  font: 400 clamp(18px, min(1.93vw, 2.72svh), 34px)/1 SkyBrush, KaiTi, serif;
+  text-shadow: 0 1px 3px #030b1f, 0 1px 12px #010721ed;
+  isolation: isolate;
+}
+.stanza {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: .6em;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  right: 0;
+  transition: opacity .33s;
+  pointer-events: none;
+}
+.stanza.current { position: relative; opacity: 1; transition: opacity .62s .24s; }
+.inscription::before {
+  content: "";
+  position: absolute;
+  inset: -26% -65%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #00081f77, transparent 72%);
+  pointer-events: none;
+}
+.verses, .imprint { writing-mode: vertical-rl; text-orientation: upright; }
+.verses { display: flex; flex-direction: column; align-items: start; gap: .43em; }
+.verses span { white-space: nowrap; letter-spacing: .11em; }
+.verses span + span:not(.long) { margin-top: 1.12em; }
+.verses .long { letter-spacing: .06em; }
+.imprint { display: flex; align-items: center; gap: .86em; margin-top: 2.28em; font-size: max(15px, .66em); letter-spacing: .13em; }
+.seal {
+  padding: .29em .22em .17em;
+  background: #c73423;
+  box-shadow: inset 0 0 0 1.5px #ec563a, inset 0 0 0 2.25px #fee8c9;
+  clip-path: polygon(3% 2%, 67% 0, 99% 2%, 100% 96%, 94% 99%, 1% 100%, 0 48%);
+  color: #fff6e7;
+  text-shadow: none;
+  rotate: 2deg;
+  transition: background .3s, scale .35s var(--ease);
+}
+.inscription:is(:hover, :focus-visible) .seal { background: #ec3d22; scale: 1.12; }
+.colophon {
+  /* The left edge of the sun moves left as the picture is cropped. */
+  --measure: min(42vw, 63vw - 35svh, 34rem);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  max-width: var(--measure);
+  cursor: auto;
+}
+.colophon article { animation: inscribe .65s var(--ease); }
+.credit { font: 550 1rem/1.5 var(--label); letter-spacing: .08em; color: #d7e1f2; }
+.credit::before { content: ""; display: inline-block; width: 2rem; height: 2px; margin: 0 1em .32em 0; background: var(--flare); }
+.colophon h2 { margin-block: .46em .54em; font: 400 min(var(--measure) / 10.4, 6.7svh)/1.36 SkyBrush, KaiTi, serif; letter-spacing: .03em; color: #fff9ee; white-space: nowrap; }
+.afterword { text-wrap: balance; font-size: clamp(1rem, 1.27vw, 1.28rem); line-height: 1.88; max-width: 24em; color: #d3dff2; }
+.back-to-intro { display: inline-flex; align-items: center; min-height: 44px; gap: .85rem; margin-top: 1.35rem; font: 600 1rem/1.4 var(--label); }
+.back-to-intro svg { color: var(--accent); }
+.back-to-intro:hover { color: var(--accent); }
+.colophon:lang(zh-CN) article > p[lang="en"], .colophon:lang(en) .credit span:first-child { display: none; }
+.colophon:lang(en) .credit { font-size: .89rem; letter-spacing: 0; }
+.colophon:lang(en) h2 { font-size: min(2.3vw, 4svh, 2.2rem); margin-block: .65em .48em; }
+.colophon article > p[lang="en"] { font: italic min(2.15vw, 4svh, 1.9rem)/1.32 Georgia, serif; margin-bottom: .65em; text-wrap: balance; }
+.colophon:lang(en) .afterword { font-size: clamp(1rem, 1.19vw, 1.18rem); line-height: 1.65; }
+
 @keyframes inscribe { from { opacity: .1; translate: 0 .25em; } }
 @keyframes rise { from { opacity: 0; transform: translateY(1rem); } }
 @media (prefers-reduced-motion: no-preference) {
@@ -1131,6 +1217,52 @@ footer .wrap > span { margin-right: auto; }
     .actions { margin-top: .45rem; }
     .hero-bottom { bottom: .25rem; }
   }
+}
+@media (max-aspect-ratio: 11/10), (max-width: 700px) and (min-height: 601px) {
+  .inscription { top: calc(var(--copy-end, 42svh) + 2.2svh); font-size: clamp(17px, (100svh - var(--copy-end, 42svh)) / 27, 27px); }
+  .imprint { margin-top: 1.3em; }
+  .colophon { max-width: 100%; justify-content: flex-start; padding-bottom: 0; }
+  .colophon h2 { font-size: min(7.9vw, 4.3svh, 2.85rem); margin-block: .32em; }
+  .colophon:lang(en) h2 { display: none; }
+  .colophon article > p[lang="en"] { font-size: min(5vw, 2.55svh, 1.6rem); margin-bottom: .45em; }
+  .back-to-intro { margin-top: .6rem; }
+  .afterword, .colophon:lang(en) .afterword { font-size: 1rem; line-height: 1.65; }
+  @media (max-height: 790px) {
+    .inscription { top: calc(var(--copy-end) + 1svh); }
+    .inscription .verses span { letter-spacing: .04em; margin-top: 0; }
+    .colophon { padding-top: calc(var(--head) + .4rem); }
+    .afterword, .colophon:lang(en) .afterword { font-size: .94rem; line-height: 1.55; }
+    .back-to-intro { margin-top: .24rem; font-size: .94rem; }
+    .credit { font-size: .94rem; }
+  }
+}
+@media (max-height: 735px) and (max-aspect-ratio: 11/10), (max-height: 530px) {
+  .verses span + span:not(.excerpt), .verses:has(.excerpt) span:first-child { display: none; }
+  .inscription .verses span.excerpt { margin: 0; }
+  .inscription { font-size: clamp(15px, 2.56svh, 18px); }
+  .stanza { gap: .38em; align-items: center; }
+  .imprint { margin-top: 0; font-size: 14px; gap: .5em; }
+}
+@media (max-height: 640px) and (max-aspect-ratio: 11/10), (max-height: 600px) {
+  .colophon:lang(en) h2 { display: none; }
+  .colophon article > p[lang="en"] { font-size: clamp(1rem, 3svh, 1.25rem); margin-top: .6em; }
+  .credit::before { width: 1.2rem; margin-right: .6rem; }
+  .colophon:lang(en) .credit { font-size: .8rem; }
+  .afterword, .colophon:lang(en) .afterword { font-size: .875rem; line-height: 1.48; }
+  .back-to-intro { margin-top: .16rem; font-size: .9rem; }
+}
+@media (min-aspect-ratio: 11/10) and (max-height: 530px) {
+  .inscription { right: 4%; top: calc(var(--head) + .35rem); font-size: clamp(15px, 4svh, 18px); }
+  .verses span { letter-spacing: .05em; }
+  .colophon { --measure: min(45vw, 64vw - 35svh); }
+  .colophon h2 { margin-block: .32em; line-height: 1.19; }
+  .colophon article > p[lang="en"] { margin-block: .34em; line-height: 1.21; }
+  .credit { font-size: .93rem; }
+}
+@media (11/10 < aspect-ratio < 5/4) and (min-height: 601px) and (min-width: 701px) {
+  .hero h1 { font-size: 7.5vw; }
+  .intro .bio { max-width: min(26em, 36vw); }
+  .hero .roles { font-size: clamp(.88rem, 1.77vw, 1.18rem); gap: .5em; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
