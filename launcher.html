@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#04101f">
+  <meta name="description" content="下载白熊启动器，在 Windows 上安装、更新和修复《跨年失败 · 末班渡》和《本层须知》。浏览游戏库，了解断点续传和离线导入。" data-english="Download Icebear Launcher for Windows. Explore New Year Failed and Floor Protocol, install or import a game, resume downloads and repair game files.">
+  <meta property="og:image" content="https://icebearhound.github.io/assets/launcher/aurora-wide.webp">
+  <title data-en="Icebear Launcher · IcebearHound">白熊启动器 · IcebearHound</title>
+  <link rel="icon" href="./assets/launcher/bear-visor.webp">
+  <link rel="preload" href="./assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=20">
+  <link rel="stylesheet" href="./launcher.css">
+  <script defer src="./language.js"></script>
+  <script defer src="./site.js?v=4"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4.2" ry="9.8"/><path d="M2.2 12h19.6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.7 9 15 10.3 24 12c-9 1.7-10.3 3-12 12C10.3 15 9 13.7 0 12 9 10.3 10.3 9 12 0Z"/></symbol>
+  </svg>
+  <a class="skip button" href="#overview" data-en="Skip to the launcher">跳至启动器介绍</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" data-local-page lang="en"><img src="./assets/mark.svg" width="44" height="36" alt="">IcebearHound</a>
+      <nav id="nav" aria-label="启动器介绍" data-en-aria-label="Launcher navigation">
+        <a href="#overview" aria-current="location" data-en="Overview">概览</a>
+        <a href="#library" data-en="Library">游戏库</a>
+        <a href="#install" data-en="Installation">安装指南</a>
+        <a href="#help" data-en="FAQ">常见问题</a>
+      </nav>
+      <div class="tools">
+        <button id="lang" aria-label="Switch to English" data-en-aria-label="切换到中文" hidden>
+          <svg aria-hidden="true"><use href="#globe"/></svg><span data-en="中文">EN</span>
+        </button>
+        <a data-local-page class="link back-link" href="./index.html#games"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg><span data-en="Games">返回游戏</span></a>
+        <button id="menu" aria-label="菜单" data-en-aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="overview" aria-labelledby="product">
+      <img class="aurora" src="./assets/launcher/aurora-wide.webp" width="1585" height="992" fetchpriority="high" alt="">
+      <div class="wrap">
+        <div class="product-mark">
+          <img src="./assets/launcher/bear-visor.webp" width="56" height="56" alt="">
+          <span data-en="Windows game library">Icebear Launcher</span>
+        </div>
+        <h1 id="product" data-en="Icebear Launcher">白熊启动器</h1>
+        <p class="lead"><span data-en="Install and update New Year Failed and Floor Protocol in one place.">安装和更新《跨年失败 · 末班渡》与《本层须知》。</span> <span data-en="Resume a download or import the game files you already have.">下载中断后可以续传，也能直接导入已有的游戏文件。</span></p>
+        <div class="hero-links">
+          <a class="button" href="https://github.com/IcebearHound/icebear-launcher/releases/latest" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download for Windows">下载 Windows 版</span></a>
+          <a class="link" href="#library"><span data-en="Library">浏览游戏库</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <p class="requirements" lang="en">Windows 10/11 x64 <span>·</span> .NET Framework 4.8</p>
+      </div>
+    </section>
+
+    <section id="library" class="wrap" aria-labelledby="library-title">
+      <p class="kicker" lang="en"><svg aria-hidden="true"><use href="#spark"/></svg>Game library</p>
+      <h2 id="library-title" data-en="Explore the library">游戏库预览</h2>
+      <div class="preview">
+        <div class="rail">
+          <p><img src="./assets/launcher/bear-visor.webp" width="38" height="38" alt=""><span data-en="Icebear Launcher">白熊启动器</span></p>
+          <div class="picks" role="radiogroup" aria-label="选择游戏预览" data-en-aria-label="Choose a game to preview">
+            <label>
+              <input type="radio" name="game" id="choose-ferry" checked aria-controls="ferry">
+              <img src="./assets/launcher/ferry-card.webp" loading="lazy" width="1536" height="1024" alt="">
+              <span data-en="New Year Failed">跨年失败</span>
+            </label>
+            <label>
+              <input type="radio" name="game" id="choose-floor" aria-controls="floor">
+              <img src="./assets/launcher/floor-card.webp" loading="lazy" width="1536" height="1024" alt="">
+              <span data-en="Floor Protocol">本层须知</span>
+            </label>
+          </div>
+        </div>
+        <div class="stage" aria-live="polite">
+          <article id="ferry">
+            <img class="backdrop" src="./assets/launcher/ferry.webp" loading="lazy" width="1672" height="941" alt="">
+            <div class="story">
+              <p class="genre" data-en="Single player · Psychological horror">单人 · 心理惊悚</p>
+              <h3 aria-label="跨年失败 · 末班渡" data-en-aria-label="New Year Failed"><img src="./assets/launcher/ferry-title.webp" loading="lazy" width="2172" height="724" alt=""><span data-en="New Year Failed">末班渡</span></h3>
+              <p data-en="On New Year’s Eve, seven seconds go missing from a broadcast. Follow the last red umbrella down to the ferry and find out what went silent.">跨年夜，广播里少了七秒。沿着雨中的石阶往下走，跟紧最后一把红伞，赶上末班渡船。</p>
+              <a class="link" href="#install"><span data-en="How to install">查看安装方法</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </article>
+          <article id="floor">
+            <img class="backdrop" src="./assets/launcher/floor.webp" loading="lazy" width="1672" height="941" alt="">
+            <div class="story">
+              <p class="genre" data-en="1–8 players · Co-op mystery · Development preview">1–8 人 · 协作悬疑 · 开发预览版</p>
+              <h3 aria-label="本层须知" data-en-aria-label="Floor Protocol"><img src="./assets/launcher/floor-lettering.webp" loading="lazy" width="2172" height="724" alt=""><span lang="en">Floor Protocol</span></h3>
+              <p data-en="Five days on duty, one door between you and the hallway. Check the cameras and compare notes before letting anyone in. All players need the same version.">五天值守，门外又响起了敲门声。和同伴核对监控与短信，再决定要不要开门。联机时请使用相同版本。</p>
+              <a class="link" href="#install"><span data-en="How to install">查看安装方法</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="wrap" aria-labelledby="install-title">
+      <p class="kicker" lang="en"><svg aria-hidden="true"><use href="#spark"/></svg>Getting started</p>
+      <h2 id="install-title" data-en="Install your first game">安装指南</h2>
+      <div class="guide">
+        <ol>
+          <li>
+            <h3><a href="https://github.com/IcebearHound/icebear-launcher/releases/latest" target="_blank" rel="noopener noreferrer"><span data-en="Get the installer">下载安装程序</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+            <p data-en="Open Assets on the GitHub release page and download the .exe whose name starts with IcebearSetup. No GitHub account needed.">打开 GitHub 发布页，在 Assets 下下载文件名以 IcebearSetup 开头的 .exe，无需登录 GitHub。</p>
+          </li>
+          <li>
+            <h3 data-en="Install and open">安装并打开</h3>
+            <p data-en="Run the installer and choose “安装并打开” (Install and open). The launcher installs for your Windows account.">运行安装程序，点击「安装并打开」。启动器会安装到当前 Windows 账户下。</p>
+          </li>
+          <li>
+            <h3 data-en="Choose a game">选择游戏</h3>
+            <p data-en="Select a game on the left, click “安装游戏” (Install game) and choose a folder. You can pause the download and resume later.">在左侧选中游戏，点击「安装游戏」并选择目录。下载途中可以暂停，下次打开时继续。</p>
+          </li>
+        </ol>
+        <aside class="imports" aria-labelledby="import-title">
+          <h3 id="import-title"><svg aria-hidden="true"><use href="#folder"/></svg><span data-en="Already have game files?">已有游戏文件？</span></h3>
+          <p data-en="Choose 游戏管理 → 导入安装包 (Game management → Import package). Pick the file that matches your format.">在「游戏管理」里打开「导入安装包」，根据手里的文件选择导入方式。</p>
+          <dl>
+            <div><dt data-en="Extracted folder">已解压目录</dt><dd data-en="Select the game’s .exe">选择游戏的 .exe</dd></div>
+            <div><dt data-en="Single ZIP">完整压缩包</dt><dd data-en="Select the .zip">选择完整的 .zip</dd></div>
+            <div><dt data-en="Split ZIP">ZIP 分卷</dt><dd data-en="Select the first part, .zip.001">选择首卷 .zip.001</dd></div>
+            <div><dt data-en="Launcher package">启动器分卷</dt><dd data-en="Select the .json manifest">选择 .json 清单</dd></div>
+          </dl>
+          <p data-en="Keep all parts of the same version together. For a launcher package, put the manifest and every .ibp file in one folder.">同一版本的分卷要放在一起。导入启动器分卷时，请把清单和全部 .ibp 文件放在同一目录。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="help" aria-labelledby="help-title">
+      <img class="aurora" src="./assets/launcher/aurora-farewell.webp" loading="lazy" width="1586" height="992" alt="">
+      <div class="wrap">
+        <div class="questions">
+          <p class="kicker" lang="en"><svg aria-hidden="true"><use href="#spark"/></svg>FAQ</p>
+          <h2 id="help-title" data-en="Common questions">常见问题</h2>
+          <details name="faq">
+            <summary data-en="Do I need to download the whole game to update it?">更新时要重新下载整个游戏吗？</summary>
+            <p data-en="Save and exit the game first. Check for updates in 游戏管理. The launcher downloads only changed blocks and rolls back if the update fails.">先保存进度并退出游戏，再到「游戏管理」查看更新。启动器只下载有变化的分块，更新失败时会回滚。</p>
+          </details>
+          <details name="faq">
+            <summary data-en="How do I switch download sources?">下载太慢，怎么换下载源？</summary>
+            <p data-en="Open the gear menu, select 下载源 (Download source), choose a source and save your settings. Resuming within a part requires a server that supports Range requests.">点击右上角齿轮，进入「下载源」，切换下载方式后点击「保存设置」。如果要从某个分卷中途续传，下载源需要支持 Range 请求。</p>
+          </details>
+          <details name="faq">
+            <summary data-en="How can I fix missing or damaged files?">游戏文件缺失或损坏怎么办？</summary>
+            <p data-en="Select the game, then open 游戏管理 beside the main button and choose 校验修复 (Verify and repair). You can also open the game folder from the same menu.">选中游戏，点击主按钮旁的「游戏管理」，选择「校验修复」。也可以从这个菜单打开游戏目录，查看安装位置。</p>
+          </details>
+          <details name="faq">
+            <summary data-en="Where can I see my playtime?">在哪看游玩时长？</summary>
+            <p data-en="Open 游玩统计 (Play stats) in 游戏管理 to see total playtime, launches and the last seven days. Only games started through the launcher are timed. Records stay on this computer.">在「游戏管理」里查看「游玩统计」，可以看到累计时长、启动次数和近七天的游玩记录。通过启动器打开游戏才会计时，记录只保存在本机。</p>
+          </details>
+          <a class="link" data-local-page href="./games.html"><span data-en="Play a prologue in your browser">去游戏展厅试玩互动序章</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span><img src="./assets/mark.svg" width="36" height="30" alt="">© 2026 IcebearHound</span>
+      <a data-local-page href="./index.html#games" data-en="Back to games">返回游戏</a>
+      <button id="motion" aria-pressed="false" hidden><span data-en="Reduce motion">减少动态效果</span><i></i></button>
+      <a class="round" href="#overview" aria-label="回到顶部" data-en-aria-label="Back to top"><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -123,29 +123,31 @@
 .pc-poster .poster-label p:last-child { margin-top: 1rem; font-size: clamp(.8rem, 2.65cqw, .98rem); }
 .pc-poster .launch { min-height: auto; margin: 0; }
 .pc-poster .launch svg { color: var(--signal); }
-.pc-launcher {
-  display: grid;
-  grid-template-columns: clamp(6.5rem, 10vw, 8.5rem) 1fr auto;
+.game-tabs { margin-left: auto; }
+.launcher-tab {
+  display: inline-flex;
   align-items: center;
-  gap: 1rem;
-  margin-top: clamp(1rem, 1.6vw, 1.75rem);
-  padding-inline: .5rem clamp(1rem, 2vw, 1.75rem);
-  background: radial-gradient(ellipse 18rem 10rem at 5% 100%, #317b96a6, transparent), var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 1.15rem;
+  gap: .55rem;
+  padding: 0 1.15rem 0 .75rem;
+  min-height: 56px;
+  font-size: .94rem;
+  font-weight: 660;
+  color: var(--accent);
+  border: 1px solid #80f5ea47;
+  border-radius: 2rem;
+  background: linear-gradient(105deg, #143752, #0b2236);
+  white-space: nowrap;
 }
-.pc-launcher::before {
-  content: "";
-  align-self: end;
-  width: 100%;
-  aspect-ratio: 1.2;
-  background: url("./assets/sky/companions.webp") 90% 22% / 240% auto no-repeat;
+.launcher-tab svg { width: 1rem; transition: transform .3s var(--ease); }
+.launcher-tab:hover { color: white; border-color: var(--accent); }
+.launcher-tab:hover svg { transform: translateX(3px); }
+@media (max-width: 1000px) {
+  #games .section-head { display: grid; grid-template-columns: 1fr auto; align-items: end; }
+  .game-tabs { grid-column: 1 / -1; margin-left: 0; width: fit-content; }
+  .launcher-tab { grid-area: 1 / 2; font-size: .875rem; min-height: 46px; padding-inline: .55rem .9rem; }
+  .launcher-tab img { width: 30px; height: 30px; }
+  #games [role=tabpanel] { scroll-margin-top: 175px; }
 }
-.pc-launcher > div { padding-block: 1.4rem; }
-.pc-launcher h4 { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .9rem; margin: 0; font-size: 1.25rem; }
-.pc-launcher small { font-size: .83rem; font-weight: 500; color: var(--accent); }
-.pc-launcher p { color: var(--muted); margin-top: .3rem; font-size: .95rem; line-height: 1.75; text-wrap: balance; }
-.pc-launcher .button { min-height: 46px; padding-inline: 1.25rem; font-size: .94rem; }
 @media (hover: hover) {
   .game-poster:hover { translate: 0 -5px; box-shadow: 0 20px 50px #0003; }
   .game-poster:hover::after { border-color: #ffffff75; }
@@ -171,10 +173,6 @@
   .pc-shelf, .mini-shelf { grid-template-columns: minmax(0,1fr); }
   .pc-poster { min-height: 193px; aspect-ratio: 1.9; gap: 1.3rem; }
   .pc-poster .poster-label { font-size: 10cqw; }
-  .pc-launcher { grid-template-columns: 1fr auto; gap: .4rem .5rem; padding-right: 1.2rem; border-radius: 1rem; }
-  .pc-launcher > div { grid-column: 1 / -1; padding: 1.2rem 0 0 .7rem; }
-  .pc-launcher::before { grid-row: 2; max-width: 6rem; }
-  .pc-launcher .button { margin-block: 1rem 1.2rem; padding-inline: .95rem; font-size: .88rem; }
   .mini-poster { padding: 6.5%; aspect-ratio: 1.58; }
   .mini-poster .launch { min-height: 44px; width: 44px; }
   .game-poster { border-radius: 1rem; }
@@ -187,6 +185,12 @@
   .game-tabs svg { display: none; }
   .pc-poster .poster-label p:last-child { margin-top: .7rem; }
   .pc-poster .launch { font-size: .8rem; }
+}
+@media (max-width: 390px) {
+  #games .section-head { column-gap: .5rem; }
+  .launcher-tab { font-size: .8rem; gap: .3rem; padding-inline: .35rem .6rem; }
+  .launcher-tab img { width: 24px; height: 24px; }
+  .launcher-tab svg { display: none; }
 }
 @media (max-width: 360px) {
   .game-tabs button { font-size: .72rem; padding-inline: .18rem; }

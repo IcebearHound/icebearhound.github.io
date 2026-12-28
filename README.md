@@ -20,7 +20,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - `index.html`：中文内容、英文 `data-en` 和 `data-en-aria-label`、项目链接及歌曲列表。保留各板块的锚点；分享英文链接时可加 `?lang=en`。
 - `styles.css`：响应式布局、插画裁切、过渡和滚动动效。
-- `language.js`：主页、游戏展厅和模组手记共用的中英文切换，`data-local-page` 链接保留语言。标题用 `data-en`，页面描述用 `data-english`。
+- `language.js`：主页、游戏展厅、白熊启动器和模组手记共用的中英文切换，`data-local-page` 链接保留语言。标题用 `data-en`，页面描述用 `data-english`。
 - `site.js`：导航、动态效果偏好和合成波形区间尺。波形仅为交互示意。
 - [WR 项目卡](https://icebearhound.github.io/#waveformreviewer)：点击跳动的心脏、片名或播放按钮都能观看《一拍之间》。封面由 `wr-field.svg`、`wr-heart.svg`、内联 SVG 和懒加载的剧照 `one-beat.webp` 组成。展开「波形尺与研究工作流」后，拖动 A、B 标记或用方向键调整，心形下方的光轨同步显示选中的 0–1000 毫秒区间。标题旁的 `wr-logo.svg` 来自 [WR 的品牌图标](https://icebearhound.github.io/WaveformReviewer/brand.svg)。
 - WR 播放器和两档 MP4 由同一域名下的 `/WaveformReviewer/film/` 提供。点击后才请求视频，打开时通过 `wr-film-open` 停止站内音频。播放器脚本不可用时，链接直接打开 1080p60 短片。
@@ -36,7 +36,9 @@ python -m http.server 8000 --bind 127.0.0.1
 
 在 [零点留声](games.html#dead-air) 接听红电话、调频、倒带，决定零点要播出什么。在 [本层须知](games.html#floor-protocol) 值守七楼，对照短信、电梯回放和敲门节奏，处理三通来电。两段互动序章专为展厅编写，无需登录，静音也能通关。[小游戏](games.html#mini-games)海报打开各自的公开试玩页：[RestaurantSim](https://icebearhound.github.io/RestaurantSim/)、[CardCET-6](https://icebearhound.github.io/CardCET-6/)、[雾线之上](https://icebearhound.github.io/above-the-fog/)。
 
-首页「精选游戏」的启动器介绍和展厅两处下载链接都指向[冰熊启动器最新版](https://github.com/IcebearHound/icebear-launcher/releases/latest)。在 Windows 10/11 x64 上运行 `IcebearSetup-版本号-x64.exe`，即可从游戏库安装和更新《跨年失败 · 末班渡》和《本层须知》。首页两张 PC 海报仍打开对应的网页序章。本站不托管安装包，WR 的下载仍需使用有仓库访问权限的 GitHub 账号。
+首页「游戏」页签旁的白熊图标和两款 PC 游戏的「启动器介绍」都打开[白熊启动器](launcher.html)独立页。页面上的 Windows 下载按钮和展厅的两个下载入口直达[启动器最新版](https://github.com/IcebearHound/icebear-launcher/releases/latest)。本站不托管安装包，WR 的下载仍需使用有仓库访问权限的 GitHub 账号。
+
+[游戏库预览](launcher.html#library)用单选按钮切换《跨年失败 · 末班渡》和《本层须知》，支持方向键。`assets/launcher/` 的白熊图标、极光插画、游戏卡面、场景与题字来自[白熊启动器 1.2.2](https://github.com/IcebearHound/icebear-launcher/releases/tag/launcher-1.2.2)，转为 WebP 后在 `launcher.css` 中排版。更新时同步检查[安装与导入](launcher.html#install)和[常见问题](launcher.html#help)中的菜单名称。
 
 - `gallery.css` 和 `gallery.js` 控制宽幅场景、左右滑动、方向键和按需开启的合成音效。主页与展厅共用 `games.css` 和 `game-art.js`。更换插画时同时检查两个页面的裁切、图片宽高和动画坐标。
 - `prologue.js` 和 `prologue.css` 控制两个序章的场景、线索与分支。进入后才加载对应的四格场景图（`assets/games/midnight.webp` 或 `seventh.webp`）。替换时保留从左上至右下的镜头顺序和调音台热区。
