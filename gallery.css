@@ -36,8 +36,8 @@ header::before { background: #090c12dc; }
 }
 .release-row a[data-local-page] { color: #d1d9e4; font-weight: 500; }
 .release-row a[data-local-page]:hover { color: white; }
-.release-row a[data-local-page] svg { width: 1.05em; }
-.project-links.release-row a[data-local-page]::after { content: none; }
+.release-row svg { width: 1.05em; }
+.project-links.release-row a::after { content: none; }
 #pc::before {
   content: "";
   position: absolute;

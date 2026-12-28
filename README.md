@@ -36,7 +36,9 @@ python -m http.server 8000 --bind 127.0.0.1
 
 在 [零点留声](games.html#dead-air) 接听红电话、调频、倒带，决定零点要播出什么。在 [本层须知](games.html#floor-protocol) 值守七楼，对照短信、电梯回放和敲门节奏，处理三通来电。两段互动序章专为展厅编写，无需登录，静音也能通关。[小游戏](games.html#mini-games)海报打开各自的公开试玩页：[RestaurantSim](https://icebearhound.github.io/RestaurantSim/)、[CardCET-6](https://icebearhound.github.io/CardCET-6/)、[雾线之上](https://icebearhound.github.io/above-the-fog/)。
 
-首页「游戏」页签旁的白熊图标和两款 PC 游戏的「启动器介绍」都打开[白熊启动器](launcher.html)独立页。页面上的 Windows 下载按钮和展厅的两个下载入口直达[启动器最新版](https://github.com/IcebearHound/icebear-launcher/releases/latest)。本站不托管安装包，WR 的下载仍需使用有仓库访问权限的 GitHub 账号。
+首页「游戏」页签旁的白熊图标、两张 PC 海报下方的启动器介绍区和展厅的「启动器介绍」都打开[白熊启动器](launcher.html)独立页。点击介绍区右侧的「下载启动器」、展厅的两个下载入口或独立页的两个下载按钮，直接从 GitHub 下载 Windows x64 安装程序。
+
+`launcher-download.js` 在下载入口接近视口时查询[最新发行版](https://github.com/IcebearHound/icebear-launcher/releases/latest)，用对应的 `IcebearSetup-版本号-x64.exe` 更新全部 `data-launcher-download` 链接。禁用 JavaScript 或 GitHub API 不可用时，使用 HTML 中的安装包直链。更新备用版本时同步修改 `index.html`、`games.html` 和 `launcher.html`。本站不托管安装包，WR 的下载仍需使用有仓库访问权限的 GitHub 账号。
 
 [游戏库预览](launcher.html#library)用单选按钮切换《跨年失败 · 末班渡》和《本层须知》，支持方向键。`assets/launcher/` 的白熊图标、极光插画、游戏卡面、场景与题字来自[白熊启动器 1.2.2](https://github.com/IcebearHound/icebear-launcher/releases/tag/launcher-1.2.2)，转为 WebP 后在 `launcher.css` 中排版。更新时同步检查[安装与导入](launcher.html#install)和[常见问题](launcher.html#help)中的菜单名称。
 

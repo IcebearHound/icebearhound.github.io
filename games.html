@@ -10,10 +10,11 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=20">
-  <link rel="stylesheet" href="./games.css?v=3">
-  <link rel="stylesheet" href="./gallery.css?v=5">
+  <link rel="stylesheet" href="./games.css?v=4">
+  <link rel="stylesheet" href="./gallery.css?v=6">
   <link rel="stylesheet" href="./prologue.css?v=2">
   <script defer src="./language.js"></script>
+  <script defer src="./launcher-download.js"></script>
   <script defer src="./site.js?v=2"></script>
   <script defer src="./landscape.js?v=9"></script>
   <script defer src="./prologue.js"></script>
@@ -27,6 +28,7 @@
     </div>
   </div>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2.5"/><path d="M12 17.5V21m-4 0h8"/></symbol>
     <symbol id="pad" viewBox="0 0 24 24"><path d="M7 5.5h10c3.2 0 4.3 4.6 5.1 9.5.7 4.8-2.3 5.8-5.2 2.6L15.5 16h-7l-1.4 1.6C4.2 20.8 1.2 19.8 1.9 15 2.7 10.1 3.8 5.5 7 5.5Z"/><path d="M5.3 11H10M7.65 8.65v4.7m7.3-1.15h.1m2.85-2.4h.1" stroke-width="2"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -76,7 +78,7 @@
           </h2>
           <p class="synopsis"><span data-en="It’s New Year’s Eve, 1999. You’re on air for the first chime of the millennium.">1999 年的最后一夜，你负责播出千禧年的第一声报时。</span> <span data-en="You’re alone on shift. So who’s on the monitor?">值班表上只有你一个人。监控里的那个人是谁？</span></p>
           <div class="project-links release-row">
-            <a href="https://github.com/IcebearHound/icebear-launcher/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Download Icebear Launcher">下载白熊启动器</a>
+            <a data-launcher-download href="https://github.com/IcebearHound/icebear-launcher/releases/download/launcher-1.2.2/IcebearSetup-1.2.2-x64.exe" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download Icebear Launcher">下载白熊启动器</span></a>
             <a href="./launcher.html" data-local-page><span data-en="About the launcher">启动器介绍</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
@@ -91,7 +93,7 @@
           </h2>
           <p class="synopsis"><span data-en="Five days on duty. Every caller sounds like someone you know.">五天值守，每一次来电都像是熟人的声音。</span> <span data-en="Check the messages, cameras and recordings. Do you open the door?">核对短信、监控和录音，再决定要不要开门。</span></p>
           <div class="project-links release-row">
-            <a href="https://github.com/IcebearHound/icebear-launcher/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Download Icebear Launcher">下载白熊启动器</a>
+            <a data-launcher-download href="https://github.com/IcebearHound/icebear-launcher/releases/download/launcher-1.2.2/IcebearSetup-1.2.2-x64.exe" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download Icebear Launcher">下载白熊启动器</span></a>
             <a href="./launcher.html" data-local-page><span data-en="About the launcher">启动器介绍</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>

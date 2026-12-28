@@ -178,7 +178,6 @@ h1:lang(en) { max-width: 9ch; font-size: clamp(4rem, 6.1vw, 7rem); line-height: 
 .guide h3 { font-size: clamp(1.16rem, 1.6vw, 1.5rem); letter-spacing: -.01em; }
 .guide h3 a, .imports h3 { display: inline-flex; align-items: center; gap: .65rem; }
 .guide h3 svg { color: var(--accent); width: 1.1em; height: 1.1em; }
-.guide a svg { rotate: -45deg; }
 .guide a:hover { color: var(--accent); }
 .guide p { color: var(--muted); margin-top: .7rem; line-height: 1.85; text-wrap: pretty; }
 .imports { background: #0a1c30; border-radius: 1.3rem; border: 1px solid var(--line); padding: clamp(1.6rem, 3vw, 3.4rem); }
