@@ -1,0 +1,55 @@
+name: Pages and launcher downloads
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      deploy: ${{ steps.links.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare static site
+        run: |
+          mkdir _site
+          git archive HEAD | tar --exclude=.github --exclude=.gitignore -x -C _site
+      - name: Verify the latest installer on SDU Cloud
+        id: links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/launcher.py _site
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && steps.links.outputs.deploy == 'true'
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.deploy == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
