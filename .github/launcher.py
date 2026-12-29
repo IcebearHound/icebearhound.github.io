@@ -124,7 +124,7 @@ def verified_link(share, installer):
 def write_site(site, share, info):
     check(expiry(info["url"], info["name"]) > time.time() + 300, "Link expired")
     source = f'data-launcher-download href="{share}" target="_blank"'
-    direct = f'data-launcher-download href="{html.escape(info["url"], quote=True)}"'
+    direct = f'data-launcher-download="{share}" href="{html.escape(info["url"], quote=True)}"'
     for file, count in PAGES.items():
         path = site / file
         page = path.read_text(encoding="utf-8")
@@ -138,7 +138,9 @@ def main(site):
           "Use the separate Pages output directory")
     share = SHARE.search((site / "launcher.html").read_text(encoding="utf-8")).group()
     current = None
-    if os.getenv("GITHUB_EVENT_NAME") == "schedule":
+    scheduled = os.getenv("GITHUB_EVENT_NAME") == "schedule"
+    pushing = os.getenv("GITHUB_EVENT_NAME") == "push" and os.getenv("GITHUB_REF") == "refs/heads/main"
+    if scheduled:
         try:
             current = read_json(build_opener(NoRedirect), SITE + MANIFEST)
         except Exception:
@@ -146,7 +148,7 @@ def main(site):
     for attempt in range(3):
         try:
             installer = latest()
-            if current and all(current.get(k) == v for k, v in installer.items()):
+            if scheduled and isinstance(current, dict) and all(current.get(k) == v for k, v in installer.items()):
                 try:
                     if expiry(current["url"], installer["name"]) > time.time() + 12 * 3600:
                         print("Verified link still current. Skipping deployment.")
@@ -157,12 +159,21 @@ def main(site):
             break
         except Exception as exc:
             # Upstream error bodies and exception messages can contain private data.
-            print(f"Download check {attempt + 1} failed ({type(exc).__name__}).", flush=True)
+            reason = type(exc).__name__
+            if isinstance(exc, HTTPError):
+                reason += f" {exc.code}"
+            print(f"Download check {attempt + 1} failed ({reason}).", flush=True)
             if attempt == 2:
-                raise SystemExit("Could not verify the latest SDU installer. Keeping the previous deployment.")
+                if not pushing:
+                    raise SystemExit("Could not verify the latest SDU installer. Keeping the previous deployment.")
+                # An outage at SDU must not block unrelated edits to the website.
+                print("::warning::SDU unavailable. Keeping the public folder links until the next check.")
+                info = None
+                break
             time.sleep(5 * (attempt + 1))
-    write_site(site, share, info)
-    print("Verified", info["name"], info["size"], info["sha256"])
+    if info:
+        write_site(site, share, info)
+        print("Verified", info["name"], info["size"], info["sha256"])
     if output := os.getenv("GITHUB_OUTPUT"):
         with open(output, "a", encoding="utf-8") as stream:
             print("deploy=true", file=stream)

@@ -2,7 +2,7 @@
 
 [中文主页](https://icebearhound.github.io/) · [English](https://icebearhound.github.io/?lang=en)
 
-原生 HTML、CSS 和 JavaScript，直接由 GitHub Pages 发布，无构建步骤或运行时依赖。插画、图标和字体都在 `assets/`。首页字体许可：[Plus Jakarta Sans](assets/jakarta-LICENSE.txt)、[Noto Sans SC](assets/sky/notosanssc-LICENSE.txt)、[Noto Serif SC](assets/sky/notoserifsc-LICENSE.txt)。
+原生 HTML、CSS 和 JavaScript，由 GitHub Actions 生成启动器下载链接后发布到 GitHub Pages，无前端框架依赖。插画、图标和字体都在 `assets/`。首页字体许可：[Plus Jakarta Sans](assets/jakarta-LICENSE.txt)、[Noto Sans SC](assets/sky/notosanssc-LICENSE.txt)、[Noto Serif SC](assets/sky/notoserifsc-LICENSE.txt)。
 
 ## 本地预览
 
@@ -36,9 +36,13 @@ python -m http.server 8000 --bind 127.0.0.1
 
 在 [零点留声](games.html#dead-air) 接听红电话、调频、倒带，决定零点要播出什么。在 [本层须知](games.html#floor-protocol) 值守七楼，对照短信、电梯回放和敲门节奏，处理三通来电。两段互动序章专为展厅编写，无需登录，静音也能通关。[小游戏](games.html#mini-games)海报打开各自的公开试玩页：[RestaurantSim](https://icebearhound.github.io/RestaurantSim/)、[CardCET-6](https://icebearhound.github.io/CardCET-6/)、[雾线之上](https://icebearhound.github.io/above-the-fog/)。
 
-首页「游戏」页签旁的白熊图标、两张 PC 海报下方的启动器介绍区和展厅的「启动器介绍」都打开[白熊启动器](launcher.html)独立页。首页、展厅和独立页共五个下载入口，均在新标签页打开[山大网盘的启动器文件夹](https://icloud.sdu.edu.cn/link/AA6F3E4C6614EF4C87A4ACEC84C7422B38)。选择最新版 Windows x64 安装程序即可下载，无需登录。
+首页「游戏」页签旁的白熊图标、两张 PC 海报下方的启动器介绍区和展厅的「启动器介绍」都打开[白熊启动器](launcher.html)独立页。首页、展厅和独立页的五个下载入口直接下载最新版 Windows x64 安装程序，文件由[山大网盘](https://icloud.sdu.edu.cn/link/AA6F3E4C6614EF4C87A4ACEC84C7422B38)提供。源文件中的链接保留公开文件夹地址，方便本地预览和直链失效时手动下载。
 
-三个页面的 `data-launcher-download` 链接使用[启动器渠道配置](https://github.com/IcebearHound/icebear-launcher/blob/main/sdu-links.json)中的 `channels.launcher.share`。发布新版时，将经过核验的 `IcebearSetup-版本号-x64.exe` 放入同一文件夹。只有更换分享地址时才需同步更新 `index.html`、`games.html` 和 `launcher.html`。本站不托管安装包，WR 的下载仍需使用有仓库访问权限的 GitHub 账号。
+[Pages 工作流](.github/workflows/pages.yml)在推送到 `main` 时构建并发布网站。每小时第 13 和 43 分钟检查[启动器最新正式版](https://github.com/IcebearHound/icebear-launcher/releases/latest)。版本未变且下载地址剩余有效期超过 12 小时时，定时检查跳过发布。需要立即更新时，在 Actions 中手动运行该工作流。若仓库连续 60 天无活动，GitHub 可能会[停用定时任务](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)，需在 Actions 中重新启用。
+
+[构建脚本](.github/launcher.py)按正式版文件名和大小在公开目录中匹配唯一的安装程序，匿名下载并比对 SHA-256，校验通过后仅在发布产物里生成附件链接和 `launcher-download.json`。`launcher-download.js` 在页面停留超过 10 分钟或链接即将过期时刷新下载地址。请勿将临时链接、会话凭据或安装包提交到仓库。新版发布后将原名安装程序上传到同一目录即可。若[启动器渠道配置](https://github.com/IcebearHound/icebear-launcher/blob/main/sdu-links.json)中的 `channels.launcher.share` 更换，需同步修改 `index.html`、`games.html` 和 `launcher.html`。
+
+本站不托管安装包，WR 的下载仍需使用有仓库访问权限的 GitHub 账号。
 
 [游戏库预览](launcher.html#library)用单选按钮切换《跨年失败 · 末班渡》和《本层须知》，支持方向键。`assets/launcher/` 的白熊图标、极光插画、游戏卡面、场景与题字来自[白熊启动器 1.2.2](https://github.com/IcebearHound/icebear-launcher/releases/tag/launcher-1.2.2)，转为 WebP 后在 `launcher.css` 中排版。更新时同步检查[安装与导入](launcher.html#install)和[常见问题](launcher.html#help)中的菜单名称。
 
@@ -60,4 +64,4 @@ python -m http.server 8000 --bind 127.0.0.1
 2. 点击 WR 心脏播放宣传片，关闭后展开「波形尺与研究工作流」，拖动 A、B 标记，检查插画光点、区间高亮和毫秒差值同步变化。点击 TabletopSceneGen 封面，检查站内音频停止、章节跳转、Esc 关闭和重新播放。打开项目演示、仓库与下载链接。
 3. 切换音乐播放器并收起，确认没有叠播；在星间回响内测试重试、退出和切换页签。检查合成手册中 4 × 4 实验布局 → 太空服四件 → 月球、火锅 → 炼狱传送器 → 炼狱的联动，以及成就切换。打开更新手记，检查三套护甲切换、拖动与方向键旋转、中英文往返。
 4. 从首页两张 PC 海报进入展厅，试用滑动和方向键切换。检查 99.9 MHz 锁频、磁带倒回第 3 秒、三个报时结局；核对独乘与双人回放、敲门停顿、三通来电的开门判断。试用静音、重试和 Esc 退出。逐一打开三款小游戏，确认与海报对应。
-5. 发布源为 `main` 分支根目录，保留 `.nojekyll`。推送后确认 Pages 部署成功并复查公开主页和展厅。
+5. Pages 的发布来源选用 GitHub Actions，保留 `.nojekyll`。推送后确认部署成功，复查首页、展厅和启动器页的下载入口，核对下载文件与最新正式版一致。
